@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>伪钞：第三十号搜查 — 打印道具</title>
+<style>
+:root{
+  --ink:#1b2a3a; --paper:#fffdf7; --line:#b9a98a;
+  --blue:#2f6f9e; --blue-l:#eaf4fa; --blue-d:#1d4f74;
+  --red:#a3272b; --red-l:#fbeeee;
+  --navy:#12283f; --navy2:#1d3f60; --gold:#c8a45c;
+  --slate:#3f5567; --crim:#7d1f24;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:var(--ink); background:#e9e6df; font-size:10pt; line-height:1.5;
+}
+.page{
+  width:210mm; min-height:297mm; background:#fff; padding:8mm;
+  margin:0 auto 6mm; position:relative; overflow:hidden;
+  page-break-after:always; break-after:page;
+}
+.page:last-child{page-break-after:auto; break-after:auto;}
+.pfoot{
+  position:absolute; left:8mm; right:8mm; bottom:3mm;
+  font-size:7pt; color:#9a9285; display:flex; justify-content:space-between;
+}
+.ph{font-size:12pt; font-weight:700; letter-spacing:.5px; margin:0 0 1mm;}
+.ph small{font-weight:400; color:#7d7568; font-size:8.5pt; letter-spacing:0;}
+.rule{height:.6mm; background:linear-gradient(90deg,var(--blue),#cbd8e2 60%,transparent); margin-bottom:4mm;}
+
+/* 徽记 */
+.badge{
+  width:11mm; height:11mm; border-radius:50%; border:.45mm solid currentColor;
+  display:grid; place-items:center; font-size:5.6mm; font-weight:700; letter-spacing:0;
+}
+
+/* ---------- 卡片网格 ---------- */
+.grid{display:grid; grid-template-columns:repeat(3,63mm); gap:2.5mm;}
+.c{
+  width:63mm; height:88mm; border-radius:2mm; position:relative;
+  overflow:hidden; page-break-inside:avoid; break-inside:avoid;
+  display:flex; flex-direction:column;
+}
+
+/* ---------- 钞票 ---------- */
+.money{
+  padding:3.6mm 4mm 3mm;
+  background:
+    repeating-linear-gradient(0deg,rgba(47,111,158,.05) 0 .25mm,transparent .25mm 3.2mm),
+    linear-gradient(160deg,#ffffff 0%,var(--blue-l) 55%,#d9eaf4 100%);
+  border:1.1mm solid var(--blue); color:var(--blue-d);
+}
+.money.v3{
+  background:
+    repeating-linear-gradient(0deg,rgba(78,127,86,.05) 0 .25mm,transparent .25mm 3.2mm),
+    linear-gradient(160deg,#ffffff 0%,#f0f6ee 55%,#dfecd9 100%);
+  border-color:#4e7f56; color:#2f5a37;
+}
+.money.v1{
+  background:
+    repeating-linear-gradient(0deg,rgba(138,116,64,.05) 0 .25mm,transparent .25mm 3.2mm),
+    linear-gradient(160deg,#ffffff 0%,#f8f4ea 55%,#eee5d0 100%);
+  border-color:#8a7440; color:#5f4c22;
+}
+.money.fake{
+  background:
+    repeating-linear-gradient(45deg,rgba(163,39,43,.07) 0 .6mm,transparent .6mm 2.4mm),
+    linear-gradient(160deg,#ffffff 0%,var(--red-l) 55%,#f4d8d8 100%);
+  border-color:var(--red); border-style:double; border-width:1.6mm; color:#7d1c20;
+}
+.mtop{display:flex; align-items:flex-start; justify-content:space-between;}
+.amt{font-size:13mm; font-weight:800; line-height:.9; letter-spacing:-.4mm;}
+.amt i{font-size:5.4mm; font-style:normal; vertical-align:super; margin-right:.3mm;}
+.flag{
+  font-size:4.8mm; font-weight:800; width:8.6mm; height:8.6mm; display:grid; place-items:center;
+  border:.45mm solid currentColor; border-radius:1mm;
+}
+.mw{flex:1; display:grid; place-items:center; position:relative;}
+.mw .ring{
+  position:absolute; width:34mm; height:34mm; border-radius:50%;
+  border:.3mm solid currentColor; opacity:.22;
+}
+.mw .ring2{
+  position:absolute; width:29mm; height:29mm; border-radius:50%;
+  border:.3mm dashed currentColor; opacity:.18;
+}
+.tw{
+  width:15mm; height:24mm; background:currentColor; opacity:.4;
+  clip-path:polygon(50% 0,56% 15%,64% 23%,58% 23%,58% 72%,73% 72%,73% 100%,27% 100%,27% 72%,42% 72%,42% 23%,36% 23%,44% 15%);
+}
+.den{font-size:5.4mm; letter-spacing:2.4mm; font-weight:600; text-align:center; margin-bottom:1.4mm; opacity:.9;}
+.mfl{font-size:6.2pt; display:flex; justify-content:space-between; opacity:.8; border-top:.25mm solid currentColor; padding-top:1.2mm;}
+.seal{
+  position:absolute; right:3.4mm; top:24mm; width:15mm; height:15mm; border-radius:50%;
+  border:.7mm solid var(--red); color:var(--red); font-size:9mm; font-weight:800;
+  display:grid; place-items:center; transform:rotate(-16deg); opacity:.55;
+}
+.spare{
+  border:.6mm dashed #c3b9a5; background:#faf8f3; color:#b4a992;
+  display:grid; place-items:center; text-align:center; font-size:8pt; line-height:1.7;
+}
+
+/* ---------- 目标卡 ---------- */
+.tgt{
+  background:linear-gradient(165deg,var(--navy2),var(--navy) 70%,#0d1f30);
+  border:.9mm solid var(--gold); color:#f7ecd4; padding:3.4mm; text-align:center;
+  align-items:center;
+}
+.tgt .kind{
+  font-size:7.2pt; letter-spacing:2.4px; color:#e2c78d; width:100%;
+  border-bottom:.25mm solid rgba(200,164,92,.45); padding-bottom:1.4mm;
+}
+.tgt .bwrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.6mm;}
+.tgt .badge{color:#f0d49a; border-color:rgba(200,164,92,.75); background:rgba(200,164,92,.08);}
+.tgt .nm{font-size:7.2mm; font-weight:700; line-height:1.22; letter-spacing:.3px; max-height:18mm;}
+.tgt .sub{font-size:6pt; color:#bfa87c; letter-spacing:1px;}
+.tgt .foot{display:flex; justify-content:space-between; align-items:flex-end; width:100%;}
+.tgt .pe{
+  font-size:6.8pt; color:#d6c191; border:.35mm solid #7a6437; border-radius:1mm;
+  padding:.8mm 1.6mm; background:rgba(255,255,255,.05);
+}
+.tgt .vp{font-size:8.6mm; font-weight:800; color:#f3d79a; line-height:1;}
+.tgt .vp small{font-size:5.6pt; font-weight:400; display:block; color:#c9b78d; letter-spacing:1px;}
+
+/* ---------- 工具卡 ---------- */
+.tool{
+  background:linear-gradient(165deg,#4a6276,var(--slate) 65%,#31424f);
+  border:.8mm solid #9fb3c1; color:#f2f7fa; padding:3.4mm; text-align:center;
+  align-items:center;
+}
+.tool .kind{font-size:7.2pt; letter-spacing:2.4px; color:#bcd0dd; width:100%; border-bottom:.25mm solid rgba(255,255,255,.22); padding-bottom:1.4mm;}
+.tool .bwrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.4mm; width:100%;}
+.tool .badge{color:#dce9f1; border-color:rgba(255,255,255,.45); background:rgba(255,255,255,.07);}
+.tool .nm{font-size:7mm; font-weight:700;}
+.tool .tx{font-size:6.6pt; line-height:1.45; color:#e6eff4; text-align:left; padding:1.6mm 1.8mm; background:rgba(0,0,0,.18); border-radius:1mm; width:100%;}
+.tool .flv{font-size:6.1pt; font-style:italic; line-height:1.45; color:#b9cbd7; border-top:.2mm dotted rgba(255,255,255,.22); padding-top:1.4mm; width:100%;}
+.tool .foot{font-size:6.4pt; color:#bcd0dd; width:100%; text-align:right;}
+.tool .foot b{font-size:7.6mm; color:#fff; vertical-align:-.8mm;}
+
+/* ---------- 陷阱卡 ---------- */
+.trap{
+  background:linear-gradient(165deg,#9b2a2f,var(--crim) 70%,#5e1418);
+  border:.8mm solid #e0b3a7; color:#ffeceb; padding:3.4mm; text-align:center;
+  align-items:center;
+}
+.trap .kind{font-size:6.8pt; letter-spacing:3px; color:#f0c3bb; width:100%; border-bottom:.25mm solid rgba(255,255,255,.22); padding-bottom:1.2mm;}
+.trap .bwrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.8mm; width:100%;}
+.trap .badge{color:#ffd9cf; border-color:rgba(255,217,207,.6); background:rgba(0,0,0,.12); font-size:4.6mm;}
+.trap .nm{font-size:7.4mm; font-weight:800; line-height:1.18;}
+.trap .tx{font-size:6.8pt; line-height:1.45; text-align:left; background:rgba(0,0,0,.2); padding:1.8mm; border-radius:1mm; width:100%;}
+.trap .flv{font-size:6.1pt; font-style:italic; line-height:1.45; color:#e8bcb2; border-top:.2mm dotted rgba(255,255,255,.22); padding-top:1.4mm; width:100%;}
+.trap .bar{height:1mm; width:100%; background:repeating-linear-gradient(45deg,#ffd9cf 0 1mm,transparent 1mm 2mm); opacity:.45;}
+
+/* ---------- 区卡 ---------- */
+.rgrid{display:grid; grid-template-columns:repeat(3,60mm); gap:5mm; justify-content:center;}
+.reg{
+  width:60mm; height:60mm; border-radius:2.5mm; padding:4mm;
+  background:linear-gradient(160deg,#fffdf6,#f3ecdd); border:.8mm solid #b9a06a;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.8mm;
+  text-align:center;
+}
+.reg .badge{width:13mm; height:13mm; font-size:6.6mm; color:#7a5f2a; border-color:#b9a06a; background:#fff;}
+.reg .nm{font-size:7.4mm; font-weight:800; letter-spacing:1px; color:#4a3f2c;}
+.reg .tx{font-size:7pt; line-height:1.45; color:#5d5344;}
+
+/* ---------- 玩家板 ---------- */
+.board{
+  width:194mm; height:132mm; border:.8mm solid var(--line); border-radius:3mm;
+  background:linear-gradient(170deg,#fffdf8,#f7f2e6); padding:5mm;
+  display:grid; grid-template-columns:1fr 62mm; gap:5mm;
+  page-break-inside:avoid; break-inside:avoid;
+}
+.board h4{margin:0 0 1.6mm; font-size:8.4pt; letter-spacing:1.4px; color:#6b5f4a;}
+.rep{display:flex; margin-bottom:3mm;}
+.rep b{
+  flex:1; height:11mm; border:.35mm solid #b9a06a; display:grid; place-items:center;
+  font-size:7.4mm; font-weight:700; color:#6b5f4a; background:#fff;
+}
+.rep b:first-child{border-radius:1.2mm 0 0 1.2mm; background:#fbeceb; color:#a3272b;}
+.rep b:last-child{border-radius:0 1.2mm 1.2mm 0;}
+.rowline{display:grid; grid-template-columns:1fr 1fr; gap:2.5mm; margin-bottom:2.5mm;}
+.lensbox{display:flex; align-items:center; gap:2mm;}
+.lens{
+  width:11mm; height:11mm; border:.4mm dashed #7f9aae; border-radius:50%;
+  display:grid; place-items:center; background:#fff; position:relative;
+}
+.lens::before{content:""; width:4.4mm; height:4.4mm; border:.55mm solid #7f9aae; border-radius:50%;}
+.lens::after{content:""; position:absolute; width:3mm; height:.55mm; background:#7f9aae; transform:rotate(45deg); margin-left:5.6mm; margin-top:5.2mm; border-radius:.3mm;}
+.zone{border:.4mm dashed #c3b9a5; border-radius:1.6mm; padding:2.4mm; background:rgba(255,255,255,.6);}
+.zone .zt{font-size:7pt; color:#8a7f6b; letter-spacing:1px;}
+.zone .zh{font-size:7.2pt; color:#b0a48d; margin-top:1mm; line-height:1.4;}
+.moneyzone{flex:1; display:flex; flex-direction:column; margin-bottom:0;}
+.slots{display:grid; grid-template-columns:repeat(6,1fr); gap:1.6mm; margin-top:2mm;}
+.slots i{display:block; height:15mm; border:.25mm dashed #d9cfbb; border-radius:1mm; background:#fdfbf5;}
+.score{border:.4mm solid #d8cdb5; border-radius:1.6mm; padding:2.6mm; background:#fff;}
+.score table{width:100%; border-collapse:collapse; font-size:7.2pt;}
+.score td{padding:1.1mm 0; border-bottom:.25mm dotted #ded4bf;}
+.score td:last-child{text-align:right; font-weight:700; color:#2f6f9e; width:22mm;}
+.score .tt{font-size:7.8pt; font-weight:700; color:#6b5f4a; margin-bottom:1.4mm; letter-spacing:1.4px;}
+.wklog{margin-top:2.6mm; border:.4mm solid #d8cdb5; border-radius:1.6mm; padding:2.2mm; background:#fff;}
+.wklog table{width:100%; border-collapse:collapse; font-size:6.6pt; text-align:center;}
+.wklog th,.wklog td{border:.2mm solid #e0d7c4; padding:.9mm .4mm;}
+.wklog th{background:#f6f0e3; color:#7d7057;}
+
+/* ---------- 标记页 ---------- */
+.tokgrid{display:grid; grid-template-columns:repeat(5,32mm); gap:4.5mm; justify-content:center;}
+.tok{
+  width:32mm; height:32mm; border-radius:50%; border:.6mm dashed #9a8f78;
+  display:grid; place-items:center; text-align:center; font-size:7.4pt; color:#6b5f4a;
+  background:#fffdf6;
+}
+.mag{width:32mm; height:32mm; border-radius:50%; border:.5mm solid #7f9aae; background:#f4f9fc;
+     display:grid; place-items:center; position:relative;}
+.mag::before{content:""; width:12mm; height:12mm; border:1.1mm solid #2f6f9e; border-radius:50%;}
+.mag::after{content:""; position:absolute; width:8mm; height:1.1mm; background:#2f6f9e;
+            transform:rotate(45deg); margin-left:11mm; margin-top:10mm; border-radius:.5mm;}
+.pawn{
+  width:32mm; height:32mm; border-radius:50%; display:grid; place-items:center;
+  color:#fff; font-size:11mm; font-weight:800; box-shadow:inset 0 -1.8mm 0 rgba(0,0,0,.18);
+}
+
+/* ---------- 速查 ---------- */
+.qk{display:grid; grid-template-columns:1fr 1fr; gap:3.5mm;}
+.qk .box{border:.45mm solid #cfc4ae; border-radius:1.8mm; padding:3mm; background:#fffdf7;}
+.qk h5{margin:0 0 2mm; font-size:8.6pt; color:#2f6f9e; letter-spacing:1.4px;}
+.qk ol,.qk ul{margin:0; padding-left:4.6mm; font-size:7.8pt; line-height:1.6;}
+.qk table{width:100%; border-collapse:collapse; font-size:7.4pt;}
+.qk th,.qk td{border:.22mm solid #d8cdb5; padding:1mm 1.4mm; text-align:left;}
+.qk th{background:#f2ece0; color:#6b5f4a;}
+.formula{
+  font-family:Consolas,"Courier New",monospace; font-size:7.4pt; background:#12283f; color:#f3d79a;
+  padding:2.6mm; border-radius:1.2mm; line-height:1.62; white-space:pre-wrap; margin:0;
+}
+
+/* ---------- 封面 ---------- */
+.cover{
+  background:linear-gradient(155deg,#0d1f30,#16324f 55%,#0a1723); color:#f4ead6;
+  display:flex; flex-direction:column; justify-content:space-between; padding:18mm 20mm;
+}
+.cover .kicker{font-size:8.6pt; letter-spacing:5.4px; color:#c8a45c;}
+.cover h1{font-size:28mm; line-height:1; margin:4mm 0 0; letter-spacing:2px; font-weight:800;}
+.cover h2{font-size:9.4pt; letter-spacing:4.4px; color:#c8a45c; font-weight:400; margin:4mm 0 0;}
+.cover .lead{font-size:9.6pt; line-height:1.9; color:#d9cdb6; max-width:118mm; margin-top:7mm;}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin:8mm 0 0; max-width:150mm;}
+.steps div{border-top:.35mm solid rgba(200,164,92,.45); padding-top:3mm;}
+
+.steps b{display:block; font-size:8pt; letter-spacing:1.6px; color:#c8a45c; margin-bottom:1.6mm;}
+.pull{border-top:.35mm solid rgba(200,164,92,.4); border-bottom:.35mm solid rgba(200,164,92,.4);
+      padding:5mm 0; margin-top:9mm; font-size:11pt; line-height:1.8; color:#efe3cb; letter-spacing:.6px;}
+.pull em{font-style:normal; color:#c8a45c;}
+.fan{display:flex; justify-content:center; align-items:flex-end; margin-top:10mm;}
+.mini{width:37mm; height:52mm; overflow:hidden; position:relative; margin:0 -2mm;
+      box-shadow:0 2mm 6mm rgba(0,0,0,.45); border-radius:1.4mm;}
+.mini .c{transform:scale(.587); transform-origin:top left; position:absolute; left:0; top:0;}
+.fan .mini:nth-child(1){transform:rotate(-7deg) translateY(3mm);}
+.fan .mini:nth-child(2){transform:rotate(-2deg);}
+.fan .mini:nth-child(3){transform:rotate(3deg) translateY(2mm);}
+.fan .mini:nth-child(4){transform:rotate(8deg) translateY(5mm);}
+
+.steps p{margin:0; font-size:7.8pt; line-height:1.6; color:#c6bba5;}
+.cover .meta{display:flex; gap:9mm; font-size:8pt; color:#b9ac93; border-top:.3mm solid rgba(200,164,92,.35); padding-top:4.5mm;}
+.cover .meta b{display:block; color:#f4ead6; font-size:10.5pt;}
+.seal-big{
+  position:absolute; right:20mm; top:46mm; width:44mm; height:44mm; border-radius:50%;
+  border:1.6mm solid rgba(200,164,92,.3); color:rgba(200,164,92,.3);
+  display:grid; place-items:center; font-size:22mm; font-weight:800; transform:rotate(-14deg);
+}
+
+/* ---------- 屏幕提示 ---------- */
+.print-hint{
+  border:.6mm solid #d9a441; background:#fff9ec; border-radius:3mm; padding:6mm;
+  font-size:9.2pt; line-height:1.85; color:#5d4a24;
+}
+.print-hint h3{margin:0 0 3mm; font-size:12pt; color:#a06a10;}
+.print-hint ul{margin:0 0 4mm; padding-left:5mm;}
+.tbl{width:100%; border-collapse:collapse; font-size:8.4pt; margin-top:3mm;}
+.tbl th,.tbl td{border:.3mm solid #d8cdb5; padding:2mm 2.5mm; text-align:left;}
+.tbl th{background:#f3ecdd;}
+
+#quickref .qk{gap:2.6mm;}
+#quickref .qk .box{padding:2.4mm 2.8mm;}
+#quickref .qk h5{font-size:8pt; margin-bottom:1.4mm;}
+#quickref .formula{font-size:6.7pt; line-height:1.55; padding:2.2mm;}
+#quickref .qk table{font-size:6.9pt;}
+#quickref .qk th,#quickref .qk td{padding:.8mm 1.2mm;}
+#quickref .qk ol,#quickref .qk ul{font-size:7.2pt; line-height:1.55;}
+.tokgrid.tight{grid-template-columns:repeat(7,24mm); gap:2.5mm;}
+.tokgrid.tight .tok,.tokgrid.tight .mag{width:24mm; height:24mm;}
+.tokgrid.tight .mag::before{width:8.6mm; height:8.6mm; border-width:.9mm;}
+.tokgrid.tight .mag::after{width:6mm; height:.9mm; margin-left:8mm; margin-top:7.4mm;}
+.tokgrid.tight .pawn{width:24mm; height:24mm; font-size:8.6mm;}
+@media print{
+  *{
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body{background:#fff;}
+  .page{margin:0;}
+  .print-hint{display:none;}
+}
+@page{size:A4; margin:0;}
+</style>
+</head>
+<body>
+
+<!-- ================= 1 封面 ================= -->
+<section class="page cover">
+  <div>
+    <div class="kicker">C A R D &nbsp; G A M E &nbsp; · &nbsp; 3 - 5 &nbsp; P L A Y E R S</div>
+    <h1>伪钞</h1>
+    <h2>第 三 十 号 搜 查</h2>
+    <div class="lead">
+      六周时间，一张新版万元钞，一座东都塔。<br>
+      所有玩家同时扣下钞票——张数公开，面额保密。<br>
+      你要查清伪钞从哪来，顺便，从中赚一笔。
+    </div>
+    <div class="steps">
+      <div><b>壹 · 扣 钞</b><p>每人同时把棋子放到一个区，扣下 0-3 张钞，面朝下。</p></div>
+      <div><b>贰 · 比 张 数</b><p>同区比谁扣得多，赢的人拿卡——但他得把钞票一张张交出来。</p></div>
+      <div><b>叁 · 抽 检</b><p>输的人花一个放大镜，翻他一张。翻出伪钞，卡就归你。</p></div>
+    </div>
+    <div class="pull">
+      「你扣 3 张，对手也扣 3 张。<br>
+      谁的 3 张更值钱？<em>没人知道。</em>」
+    </div>
+    <div class="fan">
+      <div class="mini"><div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-01</span></div></div></div>
+      <div class="mini"><div class="c tgt"><div class="kind">名 画</div><div class="bwrap"><span class="badge">画</span><div class="nm">《东都夜》</div><div class="sub">洗 钱 之 器</div></div><div class="foot"><span class="pe">价签 ¥8</span><span class="vp">9<small>分</small></span></div></div></div>
+      <div class="mini"><div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-01</span></div><span class="seal">伪</span></div></div>
+      <div class="mini"><div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">机</span><div class="nm">验钞机</div><div class="tx">把 1 张伪钞洗白。</div></div><div class="foot">计分 <b>3</b></div></div></div>
+    </div>
+  </div>
+  <div class="seal-big">伪</div>
+  <div>
+    <div class="meta">
+      <div><b>40-55</b>分钟</div>
+      <div><b>12+</b>岁</div>
+      <div><b>6</b>周 / 局</div>
+      <div><b>108</b>张卡牌</div>
+    </div>
+    <div style="margin-top:5mm;font-size:7.8pt;color:#9c917c;line-height:1.8">
+      打印设置：A4 · 边距「无 / 最小」· 缩放 100% · <b style="color:#c8a45c">务必勾选「背景图形」</b><br>
+      建议 200g 以上卡纸；切卡后塑封，钞票卡会被反复摩擦。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 打印说明（屏幕专用） ================= -->
+<section class="page">
+  <div class="print-hint">
+    <h3>这一页不会被打出来 —— 打印前请先读完</h3>
+    <ul>
+      <li>纸张：<b>A4</b>，缩放 <b>100%</b>（不要「适应页面」，否则卡片尺寸会跑掉）</li>
+      <li>边距：选 <b>「无」或「最小」</b>；页眉页脚全部<b>关闭</b></li>
+      <li>在打印对话框的「更多设置」里，<b>务必勾选「背景图形 / Background graphics」</b>，否则钞票的蓝/红底纹、目标卡的金框会全部消失，变成白纸黑字</li>
+      <li>卡牌建议用 <b>200g 以上卡纸</b>；地图与速查用普通 A4 即可</li>
+      <li>卡片之间已留 2.5mm 间距，沿边线裁切即可；裁完立刻塑封</li>
+    </ul>
+
+    <table class="tbl">
+      <tr><th>页序</th><th>内容</th><th>张数</th><th>建议纸张</th></tr>
+      <tr><td>1</td><td>封面</td><td>—</td><td>普通 A4 / 可跳过</td></tr>
+      <tr><td>3</td><td>东都地图</td><td>1</td><td>A4 或 A3 放大</td></tr>
+      <tr><td>4-10</td><td>钞票卡（真钞 40 / 伪钞 20）</td><td>60 + 3 备用</td><td>卡纸</td></tr>
+      <tr><td>11-12</td><td>目标卡</td><td>18</td><td>卡纸</td></tr>
+      <tr><td>13-14</td><td>工具卡</td><td>18</td><td>卡纸</td></tr>
+      <tr><td>15-16</td><td>陷阱卡</td><td>12</td><td>卡纸</td></tr>
+      <tr><td>17</td><td>区卡</td><td>6</td><td>卡纸</td></tr>
+      <tr><td>18-20</td><td>玩家板</td><td>5</td><td>普通 A4 即可</td></tr>
+      <tr><td>21</td><td>放大镜 / 棋子 / 声誉标记</td><td>一整套</td><td>卡纸</td></tr>
+      <tr><td>22</td><td>一页速查</td><td>1</td><td>普通 A4</td></tr>
+    </table>
+
+    <h3 style="margin-top:5mm">常见打印问题排查</h3>
+    <table class="tbl">
+      <tr><th>现象</th><th>原因</th><th>解决</th></tr>
+      <tr><td>卡片全是白底黑字</td><td>没勾「背景图形」</td><td>打印对话框 → 更多设置 → 勾选背景图形</td></tr>
+      <tr><td>卡片被裁掉一截</td><td>缩放映设为「适应页面」</td><td>缩放改回 100%，边距改「无」</td></tr>
+      <tr><td>一张纸只印了半页卡</td><td>浏览器插入了分页</td><td>边距改「无」，或改用 Chrome 打印</td></tr>
+      <tr><td>伪钞和真钞分不清</td><td>打印机偏色</td><td>伪钞是<b>双线边框 + 朱印</b>，不靠颜色也能认出</td></tr>
+      <tr><td>卡太薄、一洗就翘</td><td>用了 70g 复印纸</td><td>换 200g 卡纸，或打印后塞进卡套</td></tr>
+    </table>
+  </div>
+
+  <div style="margin-top:7mm" class="qk">
+    <div class="box">
+      <h5>零 件 核 对</h5>
+      <ul>
+        <li>钞票卡 <b>60</b> 张：真 ¥5×8、¥3×12、¥1×20；伪 ¥5×8、¥3×6、¥1×6</li>
+        <li>目标卡 <b>18</b> 张（6 类 × 3）</li>
+        <li>工具卡 <b>18</b> 张（放大镜 4 / 紫外灯 4 / 验钞机 3 / 线人 4 / 律师 3）</li>
+        <li>陷阱卡 <b>12</b> 张 · 区卡 <b>6</b> 张</li>
+        <li>玩家板 <b>5</b> 张 · 棋子 <b>5</b> 枚 · 放大镜标记 <b>20</b> 枚</li>
+        <li>地图 <b>1</b> 张 · 一页速查 <b>1</b> 张</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h5>裁 切 提 示</h5>
+      <ul>
+        <li>卡牌实际尺寸 <b>63 × 88mm</b>（标准扑克），可直接塞进卡套</li>
+        <li>沿卡片边线外侧裁切，保留 1mm 出血</li>
+        <li>先裁<b>长边</b>再裁短边，用钢尺 + 美工刀比剪刀整齐</li>
+        <li>区卡 58×58mm，切下后建议过塑</li>
+        <li>玩家板 <b>不用裁</b>，整张 A4 直接用</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pfoot"><span>伪钞：第三十号搜查 · 打印说明（屏幕内容，不会打印）</span><span>2</span></div>
+</section>
+
+<!-- ================= 3 地图 ================= -->
+<section class="page">
+  <div class="ph">东都地图 <small>· 每周抽 4 张区卡放到对应位置，再把目标卡压上去</small></div>
+  <div class="rule"></div>
+  <svg viewBox="0 0 194 262" style="width:194mm;height:262mm" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7f2e5"/><stop offset="1" stop-color="#e7dfc8"/>
+      </linearGradient>
+      <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3578a8"/><stop offset="1" stop-color="#1b4a6d"/></linearGradient>
+      <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a52e33"/><stop offset="1" stop-color="#6b1a1e"/></linearGradient>
+      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5145"/><stop offset="1" stop-color="#1a2f28"/></linearGradient>
+      <linearGradient id="d4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94712f"/><stop offset="1" stop-color="#5c4420"/></linearGradient>
+      <linearGradient id="d5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#50697e"/><stop offset="1" stop-color="#2f404c"/></linearGradient>
+      <linearGradient id="d6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#714056"/><stop offset="1" stop-color="#411f2e"/></linearGradient>
+    </defs>
+
+    <rect x="0" y="0" width="194" height="262" fill="url(#bg)" rx="3"/>
+    <rect x="3" y="3" width="188" height="256" fill="none" stroke="#b9a06a" stroke-width=".8" rx="2"/>
+
+    <text x="97" y="12.5" text-anchor="middle" font-size="6" fill="#8a7a5a" letter-spacing="3.4">東 都 · 第 三 十 号 搜 查</text>
+
+    <path d="M97 24 L97 210" stroke="#d8cbab" stroke-width="1" stroke-dasharray="1 1.8"/>
+    <path d="M12 118 L182 118" stroke="#d8cbab" stroke-width="1" stroke-dasharray="1 1.8"/>
+
+    <!-- ① 印刷局 -->
+    <rect x="10" y="22" width="82" height="50" rx="2.5" fill="url(#d1)" stroke="#123c58" stroke-width=".45"/>
+    <text x="15" y="31" font-size="4.4" fill="#bcd8ea" letter-spacing="1.4">① 印 刷 局</text>
+    <circle cx="82" cy="31.5" r="5" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".3"/>
+    <text x="82" y="33.3" text-anchor="middle" font-size="4.6" fill="#ffffff" fill-opacity=".9">印</text>
+    <text x="15" y="45" font-size="8.4" fill="#ffffff" font-weight="bold">返现</text>
+    <text x="15" y="52.6" font-size="3.5" fill="#d5e7f2">结清后，取回钞堆中面额最大的 1 张真钞</text>
+    <text x="15" y="58.4" font-size="3.5" fill="#c2dcec">适合用大钞硬砸——砸完还能捞回一张</text>
+    <text x="15" y="66" font-size="3.2" fill="#9dc0d6">每周 500 张 · 东都塔水印印制</text>
+
+    <!-- ② 警视厅 -->
+    <rect x="102" y="22" width="82" height="50" rx="2.5" fill="url(#d2)" stroke="#4d1316" stroke-width=".45"/>
+    <text x="107" y="31" font-size="4.4" fill="#f0c3bb" letter-spacing="1.4">② 警 视 厅</text>
+    <circle cx="174" cy="31.5" r="5" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".3"/>
+    <text x="174" y="33.3" text-anchor="middle" font-size="4.6" fill="#ffffff" fill-opacity=".9">警</text>
+    <text x="107" y="45" font-size="8.4" fill="#ffffff" font-weight="bold">免费抽检</text>
+    <text x="107" y="52.6" font-size="3.5" fill="#f7ddd8">不花放大镜，每人仍只翻 1 张</text>
+    <text x="107" y="58.4" font-size="3.5" fill="#eec9c3">所有人都敢查你——别在这儿带伪钞</text>
+    <text x="107" y="66" font-size="3.2" fill="#d9aca4">搜查一课 · 第三十号专案组</text>
+
+    <!-- ③ 黑市 -->
+    <rect x="10" y="76" width="82" height="50" rx="2.5" fill="url(#d3)" stroke="#0f221b" stroke-width=".45"/>
+    <text x="15" y="85" font-size="4.4" fill="#b3d0c2" letter-spacing="1.4">③ 黑 市</text>
+    <circle cx="82" cy="85.5" r="5" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".3"/>
+    <text x="82" y="87.3" text-anchor="middle" font-size="4.6" fill="#ffffff" fill-opacity=".9">市</text>
+    <text x="15" y="99" font-size="8.4" fill="#ffffff" font-weight="bold">伪钞可结清</text>
+    <text x="15" y="106.6" font-size="3.5" fill="#d6e6dd">伪钞按面额计入；每张 -1 声誉并作证据</text>
+    <text x="15" y="112.4" font-size="3.5" fill="#c3dbcf">本区任何人不可抽检——没有警察</text>
+    <text x="15" y="120" font-size="3.2" fill="#a8c2b6">手里伪钞多的人，唯一出路</text>
+
+    <!-- ④ 国库 -->
+    <rect x="102" y="76" width="82" height="50" rx="2.5" fill="url(#d4)" stroke="#3d2c10" stroke-width=".45"/>
+    <text x="107" y="85" font-size="4.4" fill="#e8d3a8" letter-spacing="1.4">④ 国 库</text>
+    <circle cx="174" cy="85.5" r="5" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".3"/>
+    <text x="174" y="87.3" text-anchor="middle" font-size="4.6" fill="#ffffff" fill-opacity=".9">库</text>
+    <text x="107" y="99" font-size="8.4" fill="#ffffff" font-weight="bold">+2 分 · 禁伪钞</text>
+    <text x="107" y="106.6" font-size="3.5" fill="#f0e0c0">含任何伪钞即整笔作废，且 -3 声誉</text>
+    <text x="107" y="112.4" font-size="3.5" fill="#e3cfa6">全场最诱人的 2 分，也是最贵的 2 分</text>
+    <text x="107" y="120" font-size="3.2" fill="#c9b083">只在你手牌全干净时去</text>
+
+    <!-- ⑤ 大阪站 -->
+    <rect x="10" y="130" width="82" height="40" rx="2.5" fill="url(#d5)" stroke="#22303a" stroke-width=".45"/>
+    <text x="15" y="139" font-size="4.4" fill="#c3d4e0" letter-spacing="1.4">⑤ 大 阪 站</text>
+    <circle cx="82" cy="143.5" r="5" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".3"/>
+    <text x="82" y="145.3" text-anchor="middle" font-size="4.6" fill="#ffffff" fill-opacity=".9">站</text>
+    <text x="15" y="153" font-size="8" fill="#ffffff" font-weight="bold">抽 2 弃 1</text>
+    <text x="15" y="160.6" font-size="3.5" fill="#dde8ef">中标后从钞票堆抽 2 张、再弃 1 张</text>
+    <text x="15" y="166.4" font-size="3.2" fill="#b0c4d2">手牌结构不好时，来这儿翻新</text>
+
+    <!-- ⑥ 地下印版 -->
+    <rect x="102" y="130" width="82" height="40" rx="2.5" fill="url(#d6)" stroke="#2c1420" stroke-width=".45"/>
+    <text x="107" y="139" font-size="4.4" fill="#dcc0cf" letter-spacing="1.4">⑥ 地 下 印 版</text>
+    <circle cx="174" cy="143.5" r="5" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".3"/>
+    <text x="174" y="145.3" text-anchor="middle" font-size="4.6" fill="#ffffff" fill-opacity=".9">版</text>
+    <text x="107" y="153" font-size="8" fill="#ffffff" font-weight="bold">半价 + 送伪钞</text>
+    <text x="107" y="160.6" font-size="3.5" fill="#ecd8e3">价签减半（向下取整）；额外得 1 张 ¥5 伪钞</text>
+    <text x="107" y="166.4" font-size="3.2" fill="#c8a4b6">弹药库：便宜，但手会脏</text>
+
+    <!-- 中央 -->
+    <rect x="40" y="180" width="114" height="38" rx="3.5" fill="#12283f" stroke="#c8a45c" stroke-width=".9"/>
+    <text x="97" y="193" text-anchor="middle" font-size="4.8" fill="#c8a45c" letter-spacing="4">专 案 组 会 议 室</text>
+    <text x="97" y="201" text-anchor="middle" font-size="3.6" fill="#d9cdb6">回合标记 → 第 1 - 6 周 &nbsp;·&nbsp; 稽查堆（第 2 / 4 / 6 周翻 1 张）</text>
+    <text x="97" y="210" text-anchor="middle" font-size="3.6" fill="#93a9bc">弃牌区 · 钞票堆 · 目标堆 · 工具堆</text>
+
+    <!-- 两侧提示 -->
+    <rect x="10" y="182" width="26" height="36" rx="1.8" fill="#fffdf6" stroke="#cfc0a0" stroke-width=".35"/>
+    <text x="23" y="190" text-anchor="middle" font-size="3.2" fill="#8a7a5a">终 局</text>
+    <text x="23" y="196" text-anchor="middle" font-size="3.2" fill="#8a7a5a">卡分</text>
+    <text x="23" y="202" text-anchor="middle" font-size="3.2" fill="#8a7a5a">+ 声誉</text>
+    <text x="23" y="208" text-anchor="middle" font-size="3.2" fill="#8a7a5a">+ 现金/3</text>
+    <text x="23" y="214" text-anchor="middle" font-size="3.2" fill="#a3272b">- 证据×2</text>
+
+    <rect x="158" y="182" width="26" height="36" rx="1.8" fill="#fffdf6" stroke="#cfc0a0" stroke-width=".35"/>
+    <text x="171" y="190" text-anchor="middle" font-size="3.2" fill="#8a7a5a">六 区</text>
+    <text x="171" y="196" text-anchor="middle" font-size="3.2" fill="#8a7a5a">每周</text>
+    <text x="171" y="202" text-anchor="middle" font-size="3.2" fill="#8a7a5a">只开</text>
+    <text x="171" y="208" text-anchor="middle" font-size="3.2" fill="#8a7a5a">4 个</text>
+    <text x="171" y="214" text-anchor="middle" font-size="3.2" fill="#a3272b">- 停职×3</text>
+
+    <!-- 底部条 -->
+    <rect x="10" y="224" width="174" height="30" rx="2" fill="#fffdf6" stroke="#cfc0a0" stroke-width=".4"/>
+    <text x="16" y="232" font-size="3.6" fill="#7a6a4a" letter-spacing="1.4">每 周 开 盘 摆 放</text>
+    <text x="16" y="239" font-size="3.4" fill="#5d5344">① 洗混 6 张区卡，抽 4 张摆到对应位置　② 按从左到右：前 3 个区各放 1 张目标卡</text>
+    <text x="16" y="245" font-size="3.4" fill="#5d5344">③ 第 4 个区放 1 张工具卡　④ 没有卡的区本周关闭，不能放棋子</text>
+    <text x="16" y="251" font-size="3.2" fill="#a3272b">⚠ 区卡只决定「你要付多少、谁能查你」，不改变卡片本身的分值。</text>
+  </svg>
+  <div class="pfoot"><span>东都地图 · 建议 A3 放大打印</span><span>3</span></div>
+</section>
+
+<!-- ================= 4-10 钞票卡 ================= -->
+<section class="page">
+  <div class="ph">钞票卡 1/7 <small>· 真钞 ¥5 ×8（Z-01 ~ Z-08）</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-01</span></div></div>
+    <div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-02</span></div></div>
+    <div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-03</span></div></div>
+    <div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-04</span></div></div>
+    <div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-05</span></div></div>
+    <div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-06</span></div></div>
+    <div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-07</span></div></div>
+    <div class="c money"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>Z-08</span></div></div>
+    <div class="c spare">备用空卡<br>SPARE<br><span style="font-size:7pt">丢了卡时用这一张顶上</span></div>
+  </div>
+  <div class="pfoot"><span>钞票卡 · 真 ¥5</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">钞票卡 2/7 <small>· 真钞 ¥3 ×9（Z-09 ~ Z-17）</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-09</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-10</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-11</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-12</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-13</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-14</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-15</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-16</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-17</span></div></div>
+  </div>
+  <div class="pfoot"><span>钞票卡 · 真 ¥3</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">钞票卡 3/7 <small>· 真钞 ¥3 ×3（Z-18 ~ Z-20）+ 真钞 ¥1 ×6（Z-21 ~ Z-26）</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-18</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-19</span></div></div>
+    <div class="c money v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-20</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-21</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-22</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-23</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-24</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-25</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-26</span></div></div>
+  </div>
+  <div class="pfoot"><span>钞票卡 · 真 ¥3 / ¥1</span><span>6</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">钞票卡 4/7 <small>· 真钞 ¥1 ×9（Z-27 ~ Z-35）</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-27</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-28</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-29</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-30</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-31</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-32</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-33</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-34</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-35</span></div></div>
+  </div>
+  <div class="pfoot"><span>钞票卡 · 真 ¥1</span><span>7</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">钞票卡 5/7 <small>· 真钞 ¥1 ×5（Z-36 ~ Z-40）+ 伪钞 ¥5 ×4（W-01 ~ W-04）</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-36</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-37</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-38</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-39</span></div></div>
+    <div class="c money v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">真</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>Z-40</span></div></div>
+    <div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-01</span></div><span class="seal">伪</span></div>
+    <div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-02</span></div><span class="seal">伪</span></div>
+    <div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-03</span></div><span class="seal">伪</span></div>
+    <div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-04</span></div><span class="seal">伪</span></div>
+  </div>
+  <div class="pfoot"><span>钞票卡 · 真 ¥1 / 伪 ¥5</span><span>8</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">钞票卡 6/7 <small>· 伪钞 ¥5 ×4（W-05 ~ W-08）+ 伪钞 ¥3 ×5（W-09 ~ W-13）</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-05</span></div><span class="seal">伪</span></div>
+    <div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-06</span></div><span class="seal">伪</span></div>
+    <div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-07</span></div><span class="seal">伪</span></div>
+    <div class="c money fake"><div class="mtop"><span class="amt"><i>¥</i>5</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 萬 元</div><div class="mfl"><span>東都銀行</span><span>W-08</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>W-09</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>W-10</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>W-11</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>W-12</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>W-13</span></div><span class="seal">伪</span></div>
+  </div>
+  <div class="pfoot"><span>钞票卡 · 伪 ¥5 / ¥3</span><span>9</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">钞票卡 7/7 <small>· 伪钞 ¥3 ×1（W-14）+ 伪钞 ¥1 ×6（W-15 ~ W-20）</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c money fake v3"><div class="mtop"><span class="amt"><i>¥</i>3</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">五 千 元</div><div class="mfl"><span>東都銀行</span><span>W-14</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>W-15</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>W-16</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>W-17</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>W-18</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>W-19</span></div><span class="seal">伪</span></div>
+    <div class="c money fake v1"><div class="mtop"><span class="amt"><i>¥</i>1</span><span class="flag">伪</span></div><div class="mw"><span class="ring"></span><span class="ring2"></span><span class="tw"></span></div><div class="den">壹 千 元</div><div class="mfl"><span>東都銀行</span><span>W-20</span></div><span class="seal">伪</span></div>
+    <div class="c spare">备用空卡<br>SPARE</div>
+    <div class="c spare">备用空卡<br>SPARE</div>
+  </div>
+  <div class="pfoot"><span>钞票卡 · 伪 ¥3 / ¥1</span><span>10</span></div>
+</section>
+
+<!-- ================= 11-12 目标卡 ================= -->
+<section class="page">
+  <div class="ph">目标卡 1/2 <small>· 18 张 · 价签是结清门槛，分数是终局得分</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c tgt"><div class="kind">印 版</div><div class="bwrap"><span class="badge">印</span><div class="nm">万元钞印版</div><div class="sub">残 缺 · 制 伪 之 源</div></div><div class="foot"><span class="pe">价签 ¥7</span><span class="vp">9<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">印 版</div><div class="bwrap"><span class="badge">印</span><div class="nm">双色凹印滚筒</div><div class="sub">制 伪 之 源</div></div><div class="foot"><span class="pe">价签 ¥6</span><span class="vp">8<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">印 版</div><div class="bwrap"><span class="badge">印</span><div class="nm">特种棉纸一令</div><div class="sub">制 伪 之 源</div></div><div class="foot"><span class="pe">价签 ¥5</span><span class="vp">6<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">样 张</div><div class="bwrap"><span class="badge">样</span><div class="nm">东都塔水印原稿</div><div class="sub">辨 伪 之 本</div></div><div class="foot"><span class="pe">价签 ¥6</span><span class="vp">8<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">样 张</div><div class="bwrap"><span class="badge">样</span><div class="nm">序列号打码机</div><div class="sub">辨 伪 之 本</div></div><div class="foot"><span class="pe">价签 ¥5</span><span class="vp">7<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">样 张</div><div class="bwrap"><span class="badge">样</span><div class="nm">变色油墨样本</div><div class="sub">辨 伪 之 本</div></div><div class="foot"><span class="pe">价签 ¥4</span><span class="vp">5<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">护 照</div><div class="bwrap"><span class="badge">照</span><div class="nm">掮客的护照</div><div class="sub">脱 身 之 路</div></div><div class="foot"><span class="pe">价签 ¥4</span><span class="vp">4<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">护 照</div><div class="bwrap"><span class="badge">照</span><div class="nm">海关通行贴</div><div class="sub">脱 身 之 路</div></div><div class="foot"><span class="pe">价签 ¥3</span><span class="vp">4<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">护 照</div><div class="bwrap"><span class="badge">照</span><div class="nm">户籍抄本</div><div class="sub">脱 身 之 路</div></div><div class="foot"><span class="pe">价签 ¥5</span><span class="vp">6<small>分</small></span></div></div>
+  </div>
+  <div class="pfoot"><span>目标卡 · 印版 / 样张 / 护照</span><span>11</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">目标卡 2/2 <small>· 账簿 / 名画 / 保险箱</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c tgt"><div class="kind">账 簿</div><div class="bwrap"><span class="badge">账</span><div class="nm">黑市账簿</div><div class="sub">上 册 · 分 账 之 据</div></div><div class="foot"><span class="pe">价签 ¥7</span><span class="vp">8<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">账 簿</div><div class="bwrap"><span class="badge">账</span><div class="nm">洗钱路线图</div><div class="sub">分 账 之 据</div></div><div class="foot"><span class="pe">价签 ¥6</span><span class="vp">7<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">账 簿</div><div class="bwrap"><span class="badge">账</span><div class="nm">分账备忘录</div><div class="sub">分 账 之 据</div></div><div class="foot"><span class="pe">价签 ¥4</span><span class="vp">5<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">名 画</div><div class="bwrap"><span class="badge">画</span><div class="nm">《东都夜》</div><div class="sub">洗 钱 之 器</div></div><div class="foot"><span class="pe">价签 ¥8</span><span class="vp">9<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">名 画</div><div class="bwrap"><span class="badge">画</span><div class="nm">失窃的浮世绘</div><div class="sub">洗 钱 之 器</div></div><div class="foot"><span class="pe">价签 ¥6</span><span class="vp">7<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">名 画</div><div class="bwrap"><span class="badge">画</span><div class="nm">拍卖行存根</div><div class="sub">洗 钱 之 器</div></div><div class="foot"><span class="pe">价签 ¥3</span><span class="vp">3<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">保 险 箱</div><div class="bwrap"><span class="badge">锁</span><div class="nm">保险箱钥匙</div><div class="sub">藏 赃 之 处</div></div><div class="foot"><span class="pe">价签 ¥5</span><span class="vp">6<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">保 险 箱</div><div class="bwrap"><span class="badge">锁</span><div class="nm">金库平面图</div><div class="sub">藏 赃 之 处</div></div><div class="foot"><span class="pe">价签 ¥7</span><span class="vp">8<small>分</small></span></div></div>
+    <div class="c tgt"><div class="kind">保 险 箱</div><div class="bwrap"><span class="badge">锁</span><div class="nm">保管箱凭条</div><div class="sub">藏 赃 之 处</div></div><div class="foot"><span class="pe">价签 ¥3</span><span class="vp">4<small>分</small></span></div></div>
+  </div>
+  <div class="pfoot"><span>目标卡 · 账簿 / 名画 / 保险箱</span><span>12</span></div>
+</section>
+
+<!-- ================= 13-14 工具卡 ================= -->
+<section class="page">
+  <div class="ph">工具卡 1/2 <small>· 18 张 · 价签视为 ¥0，中标直接拿</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">镜</span><div class="nm">放大镜</div><div class="tx">立即获得 <b>2 枚</b>放大镜标记。</div><div class="flv">真的假不了——但得先看得清。</div></div><div class="foot">计分 <b>1</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">镜</span><div class="nm">放大镜</div><div class="tx">立即获得 <b>2 枚</b>放大镜标记。</div><div class="flv">真的假不了——但得先看得清。</div></div><div class="foot">计分 <b>1</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">镜</span><div class="nm">放大镜</div><div class="tx">立即获得 <b>2 枚</b>放大镜标记。</div><div class="flv">真的假不了——但得先看得清。</div></div><div class="foot">计分 <b>1</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">镜</span><div class="nm">放大镜</div><div class="tx">立即获得 <b>2 枚</b>放大镜标记。</div><div class="flv">真的假不了——但得先看得清。</div></div><div class="foot">计分 <b>1</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">灯</span><div class="nm">紫外灯</div><div class="tx">稽查阶段，陷阱卡对你的<b>全部惩罚减半</b>（向下取整）。也可当放大镜用（+1 枚）。</div><div class="flv">灯下没有秘密，只有还没照到的地方。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">灯</span><div class="nm">紫外灯</div><div class="tx">稽查阶段，陷阱卡对你的<b>全部惩罚减半</b>（向下取整）。也可当放大镜用（+1 枚）。</div><div class="flv">灯下没有秘密，只有还没照到的地方。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">灯</span><div class="nm">紫外灯</div><div class="tx">稽查阶段，陷阱卡对你的<b>全部惩罚减半</b>（向下取整）。也可当放大镜用（+1 枚）。</div><div class="flv">灯下没有秘密，只有还没照到的地方。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">灯</span><div class="nm">紫外灯</div><div class="tx">稽查阶段，陷阱卡对你的<b>全部惩罚减半</b>（向下取整）。也可当放大镜用（+1 枚）。</div><div class="flv">灯下没有秘密，只有还没照到的地方。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">机</span><div class="nm">验钞机</div><div class="tx">结清时，把钞堆里的 <b>1 张伪钞洗白</b>：按面额计入、不作证据、不扣声誉。</div><div class="flv">机器不会说谎，人才会。</div></div><div class="foot">计分 <b>3</b> 分</div></div>
+  </div>
+  <div class="pfoot"><span>工具卡 · 放大镜 / 紫外灯 / 验钞机</span><span>13</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">工具卡 2/2 <small>· 验钞机 / 线人 / 律师</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">机</span><div class="nm">验钞机</div><div class="tx">结清时，把钞堆里的 <b>1 张伪钞洗白</b>：按面额计入、不作证据、不扣声誉。</div><div class="flv">机器不会说谎，人才会。</div></div><div class="foot">计分 <b>3</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">机</span><div class="nm">验钞机</div><div class="tx">结清时，把钞堆里的 <b>1 张伪钞洗白</b>：按面额计入、不作证据、不扣声誉。</div><div class="flv">机器不会说谎，人才会。</div></div><div class="foot">计分 <b>3</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">人</span><div class="nm">线人</div><div class="tx">开盘后、布局前，<b>私看任意一名对手手牌中的 1 张</b>（由对手摊开给你看）。</div><div class="flv">消息不是免费的，但比罚金便宜。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">人</span><div class="nm">线人</div><div class="tx">开盘后、布局前，<b>私看任意一名对手手牌中的 1 张</b>（由对手摊开给你看）。</div><div class="flv">消息不是免费的，但比罚金便宜。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">人</span><div class="nm">线人</div><div class="tx">开盘后、布局前，<b>私看任意一名对手手牌中的 1 张</b>（由对手摊开给你看）。</div><div class="flv">消息不是免费的，但比罚金便宜。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">人</span><div class="nm">线人</div><div class="tx">开盘后、布局前，<b>私看任意一名对手手牌中的 1 张</b>（由对手摊开给你看）。</div><div class="flv">消息不是免费的，但比罚金便宜。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">律</span><div class="nm">律师</div><div class="tx">抵消<b>一次</b>声誉损失，最多抵消 <b>3 点</b>。</div><div class="flv">条文是给懂它的人用的。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">律</span><div class="nm">律师</div><div class="tx">抵消<b>一次</b>声誉损失，最多抵消 <b>3 点</b>。</div><div class="flv">条文是给懂它的人用的。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+    <div class="c tool"><div class="kind">工 具</div><div class="bwrap"><span class="badge">律</span><div class="nm">律师</div><div class="tx">抵消<b>一次</b>声誉损失，最多抵消 <b>3 点</b>。</div><div class="flv">条文是给懂它的人用的。</div></div><div class="foot">计分 <b>2</b> 分</div></div>
+  </div>
+  <div class="pfoot"><span>工具卡 · 验钞机 / 线人 / 律师</span><span>14</span></div>
+</section>
+
+<!-- ================= 15-16 陷阱卡 ================= -->
+<section class="page">
+  <div class="ph">陷阱卡 1/2 <small>· 12 张 · 第 2 / 4 / 6 周各翻 1 张，全场立即执行</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">临时抽查</div><div class="tx">手牌中<b>伪钞最多</b>的玩家 <b>-2 声誉</b>。并列则全部受罚。</div><div class="flv">专案组的车停在楼下，谁都没动。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">钓鱼执法</div><div class="tx">面前<b>目标卡最多</b>的玩家 <b>-1 声誉</b>。并列全部受罚。</div><div class="flv">鱼饵是他自己放的。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">同伙反咬</div><div class="tx">面前<b>证据最多</b>的玩家 <b>-2 声誉</b>。并列全部受罚。</div><div class="flv">先说的人，少判两年。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">账户冻结</div><div class="tx"><b>手牌最多</b>的玩家 <b>-2 声誉</b>。并列全部受罚。</div><div class="flv">钱还在，只是取不出来。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">印刷局盘点</div><div class="tx">手牌中持有 <b>¥5 伪钞</b>的玩家各 <b>-2 声誉</b>（有几张也只罚一次）。</div><div class="flv">一万张里少了三张，谁都说不清。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">媒体曝光</div><div class="tx"><b>声誉最高</b>的玩家 <b>-1 声誉</b>。并列全部受罚（枪打出头鸟）。</div><div class="flv">名字上了早报，生意就没了。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">线人失踪</div><div class="tx"><b>放大镜最多</b>的玩家失去 <b>2 枚</b>标记。并列全部受罚。</div><div class="flv">他昨天还在，今天电话不通。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">伪钞集中销毁</div><div class="tx"><b>所有玩家</b>各弃 1 张伪钞（没有则无事）。弃掉的牌进弃牌区，不作证据。</div><div class="flv">烧掉的是纸，也是把柄。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">黑市查封</div><div class="tx"><b>黑市永久关闭</b>：区卡不再抽到黑市，已开放的黑市立即失效。</div><div class="flv">卷帘门拉下来的那天，没人围观。</div></div><div class="bar"></div></div>
+  </div>
+  <div class="pfoot"><span>陷阱卡 1/2</span><span>15</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">陷阱卡 2/2 <small>· 最后 3 张（含 2 张正面效果）</small></div>
+  <div class="rule"></div>
+  <div class="grid">
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">冤案</div><div class="tx"><b>声誉最低</b>的玩家 <b>+1 声誉</b>。并列全部 +1（专案组总得有人背锅）。</div><div class="flv">总得有人签字。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">专案组增援</div><div class="tx"><b>所有玩家 +1 枚</b>放大镜标记（无上限）。</div><div class="flv">上头终于批了经费。</div></div><div class="bar"></div></div>
+    <div class="c trap"><div class="kind">稽 查</div><div class="bwrap"><span class="badge">查</span><div class="nm">顶罪</div><div class="tx"><b>证据最多</b>的玩家把 <b>1 张证据</b>转给<b>声誉最低</b>的玩家。若为同一人则无事。</div><div class="flv">你替我进去，我替你养家。</div></div><div class="bar"></div></div>
+  </div>
+
+  <div style="margin-top:8mm" class="qk">
+    <div class="box">
+      <h5>稽 查 卡 的 使 用 方 式</h5>
+      <ul>
+        <li>第 2、4、6 周结束（补牌之前）翻开 1 张</li>
+        <li>朗读效果 → 全场立即执行 → 弃入弃牌区</li>
+        <li>「最多 / 最高 / 最低」一律按<b>当前公开信息</b>比较</li>
+        <li>一局只出现 3 张，其余 9 张下次换一局</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h5>为 什 么 按 公 开 信 息 比</h5>
+      <p style="font-size:7.8pt;line-height:1.7;margin:0">
+        手牌<b>张数</b>、面前<b>卡数</b>、<b>证据</b>、<b>声誉</b>、<b>放大镜</b>都是公开的；
+        手牌<b>内容</b>不是。所以「临时抽查」看的是你手里有几张伪钞——这个信息只有你自己知道，
+        因此每周你都得自己先数一遍：<b>我会不会被打？要不要这周把伪钞花出去？</b>
+      </p>
+    </div>
+  </div>
+  <div class="pfoot"><span>陷阱卡 2/2</span><span>16</span></div>
+</section>
+
+<!-- ================= 17 区卡 ================= -->
+<section class="page">
+  <div class="ph">区卡 <small>· 6 张 · 每周洗混抽 4 张，放到地图对应位置</small></div>
+  <div class="rule"></div>
+  <div class="rgrid">
+    <div class="reg"><span class="badge">印</span><div class="nm">印刷局</div><div class="tx">结清后取回钞堆中<br>面额最大的 1 张真钞</div></div>
+    <div class="reg"><span class="badge">警</span><div class="nm">警视厅</div><div class="tx">抽检免费<br>（每人仍只翻 1 张）</div></div>
+    <div class="reg"><span class="badge">市</span><div class="nm">黑市</div><div class="tx">伪钞按面额结清<br>本区不可抽检</div></div>
+    <div class="reg"><span class="badge">库</span><div class="nm">国库</div><div class="tx">中标 +2 分<br>含伪钞即作废</div></div>
+    <div class="reg"><span class="badge">站</span><div class="nm">大阪站</div><div class="tx">中标后抽 2 张钞<br>再弃 1 张</div></div>
+    <div class="reg"><span class="badge">版</span><div class="nm">地下印版</div><div class="tx">价签减半（向下取整）<br>额外得 1 张 ¥5 伪钞</div></div>
+  </div>
+
+  <div style="margin-top:7mm" class="qk">
+    <div class="box">
+      <h5>每 周 开 盘 的 摆 放 顺 序</h5>
+      <ol>
+        <li>洗混 6 张区卡，抽 4 张，翻开摆到地图对应位置</li>
+        <li>按<b>从左到右</b>的顺序，前 3 个区各放 1 张<b>目标卡</b></li>
+        <li>第 4 个区放 1 张<b>工具卡</b></li>
+        <li>没有卡的区本周<b>关闭</b>：不能放棋子</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h5>区 卡 被 「黑 市 查 封」 后</h5>
+      <ul>
+        <li>把黑市区卡<b>移出游戏</b>（不再参与洗混）</li>
+        <li>本周若黑市已经开盘，该区立即作废，卡弃掉</li>
+        <li>之后每周只从 5 张区卡里抽 4 张</li>
+      </ul>
+    </div>
+    <div class="box" style="grid-column:1 / -1">
+      <h5>什 么 时 候 去 哪 个 区</h5>
+      <table>
+        <tr><th style="width:20%">区</th><th style="width:40%">首选时机</th><th>为什么不选它</th></tr>
+        <tr><td>印 · 印刷局</td><td>手上有大额真钞，想抢 8-9 分卡</td><td>返现只退 1 张，付得多仍然亏得多</td></tr>
+        <tr><td>警 · 警视厅</td><td>你手牌全干净，想让别人不敢来</td><td>免费抽检意味着你带一张伪钞就必被抓</td></tr>
+        <tr><td>市 · 黑市</td><td>手里攒了 2 张以上伪钞，急着洗掉</td><td>每张伪钞都要 -1 声誉，洗一次掉一次血</td></tr>
+        <tr><td>库 · 国库</td><td>手牌确认全真，且卡值 8 分以上</td><td>含一张伪钞就整笔作废，还额外 -3 声誉</td></tr>
+        <tr><td>站 · 大阪站</td><td>手牌结构畸形（全是大钞或全是小钞）</td><td>卡本身不加分，纯属周转</td></tr>
+        <tr><td>版 · 地下印版</td><td>想要半价捡卡，且能承受多一张伪钞</td><td>价签减半只省 ¥2-4，却多一颗雷</td></tr>
+      </table>
+    </div>
+    <div class="box" style="grid-column:1 / -1">
+      <h5>为 什 么 要 有 「 区 」</h5>
+      <p style="font-size:8pt;line-height:1.7;margin:0">
+        同一张 9 分的「万元钞印版」，落在<b>国库</b>就是 11 分（但有伪钞就归零），落在<b>地下印版</b>只要付 ¥3（还白送一张伪钞），
+        落在<b>警视厅</b>则所有落标者都能免费查你。<b>区不改变卡片的分值，只改变「你要付多少、谁能查你」</b>——
+        所以每个区都是一道新的选择题，而不是换个地方放同一场赌局。
+      </p>
+    </div>
+  </div>
+  <div class="pfoot"><span>区卡 · 6 张</span><span>17</span></div>
+</section>
+
+<!-- ================= 18-20 玩家板 ================= -->
+<section class="page">
+  <div class="ph">玩家板 <small>· 5 张 · 不用裁剪，整张 A4 直接用</small></div>
+  <div class="rule"></div>
+
+  <div class="board">
+    <div style="display:flex;flex-direction:column">
+      <h4>声 誉 轨（0 - 8，起始放 4）</h4>
+      <div class="rep"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b></div>
+      <div class="rowline">
+        <div><h4 style="margin-bottom:1.4mm">放 大 镜（开局 4 枚）</h4>
+          <div class="lensbox"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="lens"></span><span style="font-size:6.6pt;color:#b0a48d;margin-left:1mm">+</span></div>
+        </div>
+        <div><h4 style="margin-bottom:1.4mm">证 据（每张 -2 分）</h4>
+          <div class="zone" style="height:11mm"></div>
+        </div>
+      </div>
+      <div class="zone moneyzone">
+        <div class="zt">钱 区 —— 手牌摊在这里，张数公开 / 内容不公开</div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2.6mm">
+      <div class="score">
+        <div class="tt">终 局 结 算</div>
+        <table>
+          <tr><td>目标卡分数</td><td></td></tr>
+          <tr><td>工具卡分数</td><td></td></tr>
+          <tr><td>声誉</td><td></td></tr>
+          <tr><td>现金（真钞 ÷ 3）</td><td></td></tr>
+          <tr><td>证据 × -2</td><td></td></tr>
+          <tr><td>停职 × -3</td><td></td></tr>
+          <tr><td style="font-weight:700;color:#12283f;border-bottom:none">合 计</td><td style="border-bottom:none"></td></tr>
+        </table>
+      </div>
+      <div class="wklog">
+        <div style="font-size:7pt;color:#7d7057;letter-spacing:1.2px;margin-bottom:1.2mm">每 周 记 录</div>
+        <table>
+          <tr><th>周</th><th>区</th><th>得卡</th><th>声誉</th></tr>
+          <tr><td>1</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td></td></tr>
+          <tr><td>6</td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div style="font-size:6.6pt;color:#8a7f6b;line-height:1.6;margin-top:auto">
+        平手：① 目标卡多者<br>② 证据少者　③ 声誉高者
+      </div>
+    </div>
+  </div>
+
+  <div style="height:5mm"></div>
+
+  <div class="board">
+    <div style="display:flex;flex-direction:column">
+      <h4>声 誉 轨（0 - 8，起始放 4）</h4>
+      <div class="rep"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b></div>
+      <div class="rowline">
+        <div><h4 style="margin-bottom:1.4mm">放 大 镜（开局 4 枚）</h4>
+          <div class="lensbox"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="lens"></span><span style="font-size:6.6pt;color:#b0a48d;margin-left:1mm">+</span></div>
+        </div>
+        <div><h4 style="margin-bottom:1.4mm">证 据（每张 -2 分）</h4>
+          <div class="zone" style="height:11mm"></div>
+        </div>
+      </div>
+      <div class="zone moneyzone">
+        <div class="zt">钱 区 —— 手牌摊在这里，张数公开 / 内容不公开</div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2.6mm">
+      <div class="score">
+        <div class="tt">终 局 结 算</div>
+        <table>
+          <tr><td>目标卡分数</td><td></td></tr>
+          <tr><td>工具卡分数</td><td></td></tr>
+          <tr><td>声誉</td><td></td></tr>
+          <tr><td>现金（真钞 ÷ 3）</td><td></td></tr>
+          <tr><td>证据 × -2</td><td></td></tr>
+          <tr><td>停职 × -3</td><td></td></tr>
+          <tr><td style="font-weight:700;color:#12283f;border-bottom:none">合 计</td><td style="border-bottom:none"></td></tr>
+        </table>
+      </div>
+      <div class="wklog">
+        <div style="font-size:7pt;color:#7d7057;letter-spacing:1.2px;margin-bottom:1.2mm">每 周 记 录</div>
+        <table>
+          <tr><th>周</th><th>区</th><th>得卡</th><th>声誉</th></tr>
+          <tr><td>1</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td></td></tr>
+          <tr><td>6</td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div style="font-size:6.6pt;color:#8a7f6b;line-height:1.6;margin-top:auto">
+        平手：① 目标卡多者<br>② 证据少者　③ 声誉高者
+      </div>
+    </div>
+  </div>
+  <div class="pfoot"><span>玩家板 1/3（第 1-2 号玩家）</span><span>18</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">玩家板 <small>· 第 3-4 号玩家</small></div>
+  <div class="rule"></div>
+
+  <div class="board">
+    <div style="display:flex;flex-direction:column">
+      <h4>声 誉 轨（0 - 8，起始放 4）</h4>
+      <div class="rep"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b></div>
+      <div class="rowline">
+        <div><h4 style="margin-bottom:1.4mm">放 大 镜（开局 4 枚）</h4>
+          <div class="lensbox"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="lens"></span><span style="font-size:6.6pt;color:#b0a48d;margin-left:1mm">+</span></div>
+        </div>
+        <div><h4 style="margin-bottom:1.4mm">证 据（每张 -2 分）</h4>
+          <div class="zone" style="height:11mm"></div>
+        </div>
+      </div>
+      <div class="zone moneyzone">
+        <div class="zt">钱 区 —— 手牌摊在这里，张数公开 / 内容不公开</div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2.6mm">
+      <div class="score">
+        <div class="tt">终 局 结 算</div>
+        <table>
+          <tr><td>目标卡分数</td><td></td></tr>
+          <tr><td>工具卡分数</td><td></td></tr>
+          <tr><td>声誉</td><td></td></tr>
+          <tr><td>现金（真钞 ÷ 3）</td><td></td></tr>
+          <tr><td>证据 × -2</td><td></td></tr>
+          <tr><td>停职 × -3</td><td></td></tr>
+          <tr><td style="font-weight:700;color:#12283f;border-bottom:none">合 计</td><td style="border-bottom:none"></td></tr>
+        </table>
+      </div>
+      <div class="wklog">
+        <div style="font-size:7pt;color:#7d7057;letter-spacing:1.2px;margin-bottom:1.2mm">每 周 记 录</div>
+        <table>
+          <tr><th>周</th><th>区</th><th>得卡</th><th>声誉</th></tr>
+          <tr><td>1</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td></td></tr>
+          <tr><td>6</td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div style="font-size:6.6pt;color:#8a7f6b;line-height:1.6;margin-top:auto">
+        平手：① 目标卡多者<br>② 证据少者　③ 声誉高者
+      </div>
+    </div>
+  </div>
+
+  <div style="height:5mm"></div>
+
+  <div class="board">
+    <div style="display:flex;flex-direction:column">
+      <h4>声 誉 轨（0 - 8，起始放 4）</h4>
+      <div class="rep"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b></div>
+      <div class="rowline">
+        <div><h4 style="margin-bottom:1.4mm">放 大 镜（开局 4 枚）</h4>
+          <div class="lensbox"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="lens"></span><span style="font-size:6.6pt;color:#b0a48d;margin-left:1mm">+</span></div>
+        </div>
+        <div><h4 style="margin-bottom:1.4mm">证 据（每张 -2 分）</h4>
+          <div class="zone" style="height:11mm"></div>
+        </div>
+      </div>
+      <div class="zone moneyzone">
+        <div class="zt">钱 区 —— 手牌摊在这里，张数公开 / 内容不公开</div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2.6mm">
+      <div class="score">
+        <div class="tt">终 局 结 算</div>
+        <table>
+          <tr><td>目标卡分数</td><td></td></tr>
+          <tr><td>工具卡分数</td><td></td></tr>
+          <tr><td>声誉</td><td></td></tr>
+          <tr><td>现金（真钞 ÷ 3）</td><td></td></tr>
+          <tr><td>证据 × -2</td><td></td></tr>
+          <tr><td>停职 × -3</td><td></td></tr>
+          <tr><td style="font-weight:700;color:#12283f;border-bottom:none">合 计</td><td style="border-bottom:none"></td></tr>
+        </table>
+      </div>
+      <div class="wklog">
+        <div style="font-size:7pt;color:#7d7057;letter-spacing:1.2px;margin-bottom:1.2mm">每 周 记 录</div>
+        <table>
+          <tr><th>周</th><th>区</th><th>得卡</th><th>声誉</th></tr>
+          <tr><td>1</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td></td></tr>
+          <tr><td>6</td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div style="font-size:6.6pt;color:#8a7f6b;line-height:1.6;margin-top:auto">
+        平手：① 目标卡多者<br>② 证据少者　③ 声誉高者
+      </div>
+    </div>
+  </div>
+  <div class="pfoot"><span>玩家板 2/3（第 3-4 号玩家）</span><span>19</span></div>
+</section>
+
+<section class="page">
+  <div class="ph">玩家板 <small>· 第 5 号玩家（5 人局用）</small></div>
+  <div class="rule"></div>
+
+  <div class="board">
+    <div style="display:flex;flex-direction:column">
+      <h4>声 誉 轨（0 - 8，起始放 4）</h4>
+      <div class="rep"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b></div>
+      <div class="rowline">
+        <div><h4 style="margin-bottom:1.4mm">放 大 镜（开局 4 枚）</h4>
+          <div class="lensbox"><span class="lens"></span><span class="lens"></span><span class="lens"></span><span class="lens"></span><span style="font-size:6.6pt;color:#b0a48d;margin-left:1mm">+</span></div>
+        </div>
+        <div><h4 style="margin-bottom:1.4mm">证 据（每张 -2 分）</h4>
+          <div class="zone" style="height:11mm"></div>
+        </div>
+      </div>
+      <div class="zone moneyzone">
+        <div class="zt">钱 区 —— 手牌摊在这里，张数公开 / 内容不公开</div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2.6mm">
+      <div class="score">
+        <div class="tt">终 局 结 算</div>
+        <table>
+          <tr><td>目标卡分数</td><td></td></tr>
+          <tr><td>工具卡分数</td><td></td></tr>
+          <tr><td>声誉</td><td></td></tr>
+          <tr><td>现金（真钞 ÷ 3）</td><td></td></tr>
+          <tr><td>证据 × -2</td><td></td></tr>
+          <tr><td>停职 × -3</td><td></td></tr>
+          <tr><td style="font-weight:700;color:#12283f;border-bottom:none">合 计</td><td style="border-bottom:none"></td></tr>
+        </table>
+      </div>
+      <div class="wklog">
+        <div style="font-size:7pt;color:#7d7057;letter-spacing:1.2px;margin-bottom:1.2mm">每 周 记 录</div>
+        <table>
+          <tr><th>周</th><th>区</th><th>得卡</th><th>声誉</th></tr>
+          <tr><td>1</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td></td></tr>
+          <tr><td>6</td><td></td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div style="font-size:6.6pt;color:#8a7f6b;line-height:1.6;margin-top:auto">
+        平手：① 目标卡多者<br>② 证据少者　③ 声誉高者
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:7mm" class="qk">
+    <div class="box">
+      <h5>开 局 布 置（照 做 即 可）</h5>
+      <ol>
+        <li>地图摊中央，6 张区卡洗混扣放</li>
+        <li>目标堆 18 张、工具堆 18 张、钞票堆 60 张、稽查堆 12 张，各自洗混扣放</li>
+        <li>每人从钞票堆抽 <b>5 张</b>，摊在自己钱区</li>
+        <li>每人拿 <b>1 张玩家板 + 1 枚棋子 + 4 枚放大镜标记</b></li>
+        <li>声誉标记放在 <b>4</b></li>
+        <li>回合标记放第 1 周，最近用过现金的人先手</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h5>停 职 规 则</h5>
+      <p style="font-size:7.8pt;line-height:1.7;margin:0">
+        声誉不能低于 0。当一次扣减会让它<b>低于 0</b> 时：<br>
+        ① 声誉标记放到 <b>0</b>；<br>
+        ② <b>下一周不能竞标</b>（可以抽检别人）；<br>
+        ③ 那一周结束时恢复到 <b>2</b>；<br>
+        ④ 在玩家板「停职」处画一道，终局 <b>-3 分</b>。
+      </p>
+    </div>
+  </div>
+  <div class="pfoot"><span>玩家板 3/3 · 开局布置</span><span>20</span></div>
+</section>
+
+<!-- ================= 21 标记 ================= -->
+<section class="page">
+  <div class="ph">标记与棋子 <small>· 放大镜 20 枚 / 棋子 5 枚 / 声誉标记 5 枚 / 回合标记 1 枚</small></div>
+  <div class="rule"></div>
+
+  <div style="font-size:8.2pt;color:#8a7f6b;margin-bottom:2mm">放 大 镜 标 记（每人 4 枚，共 20 枚）—— 沿圆边裁剪，背面糊胶水可当硬片</div>
+  <div class="tokgrid tight">
+    <div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div>
+    <div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div>
+    <div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div><div class="mag"></div>
+  </div>
+
+  <div style="font-size:8.2pt;color:#8a7f6b;margin:5mm 0 2mm">玩 家 棋 子（一人一枚，放在地图上表示本周所在区）</div>
+  <div class="tokgrid tight" style="grid-template-columns:repeat(5,24mm)">
+    <div class="pawn" style="background:#2f6f9e">1</div>
+    <div class="pawn" style="background:#2c7a55">2</div>
+    <div class="pawn" style="background:#8a6a2f">3</div>
+    <div class="pawn" style="background:#9b2a2f">4</div>
+    <div class="pawn" style="background:#5b3a86">5</div>
+  </div>
+
+  <div style="font-size:8.2pt;color:#8a7f6b;margin:5mm 0 2mm">声 誉 标 记（一人一枚，放在玩家板 0-8 轨上）</div>
+  <div class="tokgrid tight" style="grid-template-columns:repeat(5,24mm)">
+    <div class="tok" style="background:#fbeceb;border-color:#a3272b;color:#a3272b;font-weight:700;font-size:7.4pt">声 誉</div>
+    <div class="tok" style="background:#eef4f8;border-color:#2f6f9e;color:#2f6f9e;font-weight:700;font-size:7.4pt">声 誉</div>
+    <div class="tok" style="background:#eef6f0;border-color:#2c7a55;color:#2c7a55;font-weight:700;font-size:7.4pt">声 誉</div>
+    <div class="tok" style="background:#fbf4e6;border-color:#8a6a2f;color:#8a6a2f;font-weight:700;font-size:7.4pt">声 誉</div>
+    <div class="tok" style="background:#f3eefa;border-color:#5b3a86;color:#5b3a86;font-weight:700;font-size:7.4pt">声 誉</div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:6mm;margin:5mm 0 0">
+    <div style="font-size:8.2pt;color:#8a7f6b;width:52mm;line-height:1.6">回 合 标 记<br>（第 1-6 周）<br><span style="font-size:7pt">用白板笔写周数，<br>或用一颗骰子代替</span></div>
+    <div class="tok" style="width:34mm;height:34mm;background:#12283f;color:#f3d79a;border:.6mm solid #c8a45c;font-size:7.4mm;font-weight:800;letter-spacing:1px">
+      第 周
+    </div>
+    <div style="font-size:7pt;color:#9a9285;line-height:1.8;flex:1">
+      每周结束时把它推进一格。<br>第 6 周结束即为游戏结束。
+    </div>
+  </div>
+
+  <div style="margin-top:6mm" class="qk">
+    <div class="box" style="grid-column:1 / -1">
+      <h5>替 代 方 案（没时间打印全部零件时）</h5>
+      <table>
+        <tr><th style="width:32%">零件</th><th>可以这样替代</th></tr>
+        <tr><td>放大镜标记</td><td>任意硬币 20 枚（正面朝上 = 未使用，翻面 = 已花掉）</td></tr>
+        <tr><td>棋子</td><td>每人一枚不同颜色的骰子 / 棋子 / 瓶盖</td></tr>
+        <tr><td>区卡</td><td>掷 1 颗六面骰决定工具卡落在哪个区，其余 3 张目标卡顺时针依次摆放</td></tr>
+        <tr><td>玩家板</td><td>一张纸画 9 格声誉轨 + 6 行结算表即可</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="pfoot"><span>标记与棋子</span><span>21</span></div>
+</section>
+
+<section class="page" id="quickref">
+  <div class="ph">一页速查 <small>· 摊在桌上，随时查</small></div>
+  <div class="rule"></div>
+
+  <div class="qk">
+    <div class="box" style="grid-column:1 / -1">
+      <h5>每 周 七 步</h5>
+      <div class="formula">1 开盘  抽 4 张区卡 → 前 3 个区各放 1 张目标卡，第 4 个区放 1 张工具卡
+2 布局  同时：放棋子 + 扣 0-3 张钞（张数公开，面额保密）
+3 揭标  同区比张数，最多者中标；落标者取回自己的钞，不损失
+4 抽检  同区落标者花 1 枚放大镜，指定翻 1 张
+        伪钞 → 中标作废 · 卡归查者 · 中标者 -2 声誉 · 伪钞作证据
+        真钞 → 查者赔 ¥1（弃 1 张最小真钞，无真钞则 -1 声誉）
+5 兑付  真钞面额 vs 价签｜差额 -1 声誉/¥｜伪钞 -1 声誉/张
+        全真钞且足额结清 → 声誉 +1（上限 8）
+6 稽查  第 2 / 4 / 6 周翻 1 张陷阱卡，全场立即执行
+7 补牌  每人从钞票堆抽 1 张</div>
+    </div>
+
+    <div class="box">
+      <h5>六 区 速 查</h5>
+      <table>
+        <tr><th>区</th><th>一句话</th></tr>
+        <tr><td>印 · 印刷局</td><td>返现 1 张最大额真钞</td></tr>
+        <tr><td>警 · 警视厅</td><td>抽检免费（每人仍 1 张）</td></tr>
+        <tr><td>市 · 黑市</td><td>伪钞可结清 / 不可抽检</td></tr>
+        <tr><td>库 · 国库</td><td>+2 分 / 含伪钞即作废</td></tr>
+        <tr><td>站 · 大阪站</td><td>抽 2 弃 1</td></tr>
+        <tr><td>版 · 地下印版</td><td>价签减半 + 得 1 张 ¥5 伪钞</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h5>终 局 公 式</h5>
+      <div class="formula">卡牌分（目标 + 工具）
++ 声誉（0 - 8）
++ 真钞面额 ÷ 3（向下取整）
+- 证据 × 2
+- 停职 × 3
+────────────────
+      最 高 分 胜</div>
+      <p style="font-size:7.4pt;color:#8a7f6b;margin:1.6mm 0 0">
+        平手：① 目标卡多者 → ② 证据少者 → ③ 声誉高者
+      </p>
+    </div>
+
+    <div class="box">
+      <h5>容 易 忘 记 的 四 件 事</h5>
+      <ul>
+        <li>扣出的钞<b>你自己也不能再翻看</b></li>
+        <li>落标者<b>取回</b>全部扣出的钞，不损失</li>
+        <li>平手看<b>手牌少</b>者，再看<b>声誉低</b>者</li>
+        <li>工具卡<b>不付价签</b>，但伪钞照样扣声誉</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h5>三 条 心 法</h5>
+      <ol>
+        <li><b>张数骗人，金额骗命</b>——比的是张数，活的是面额</li>
+        <li><b>独占区 = 免费谎言</b>——没人跟你抢，就没人能查你</li>
+        <li><b>声誉是血条，不是分数</b>——4 点起步，一次 -4 就废</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h5>一 局 的 节 奏</h5>
+      <table>
+        <tr><th>阶段</th><th>玩家在做什么</th></tr>
+        <tr><td>第 1 周</td><td>试水：抢小卡，摸清谁的牌风</td></tr>
+        <tr><td>第 2 周</td><td>第一次稽查，开始清手牌伪钞</td></tr>
+        <tr><td>第 3-4 周</td><td>主战场：8-9 分卡出现，抽检最频繁</td></tr>
+        <tr><td>第 5 周</td><td>声誉见底，靠「干净结清」回血</td></tr>
+        <tr><td>第 6 周</td><td>最后稽查 + 最后一击，没补牌</td></tr>
+      </table>
+    </div>
+
+    <div class="box" style="grid-column:1 / -1">
+      <h5>常 见 判 定</h5>
+      <table>
+        <tr><th style="width:34%">问题</th><th>判定</th></tr>
+        <tr><td>扣 0 张能不能抽检？</td><td>能。扣 0 张 = 围观，仍是落标者，可正常抽检</td></tr>
+        <tr><td>中标者被查作废，他扣的钞去哪？</td><td>全部进弃牌区；其中伪钞变成他的证据，摆在面前</td></tr>
+        <tr><td>黑市为什么不能抽检？</td><td>设计上的安全阀——伪钞多的人唯一的出路，不能被堵死</td></tr>
+        <tr><td>终局手牌里的伪钞怎么算？</td><td>不算分也不罚分，只是占着位置，让你少了几张真钞的现金分</td></tr>
+        <tr><td>5 人局第 6 周没牌补？</td><td>就是不补。60 张钞 / 5 人 / (5 起始 + 6 补牌) = 55，余 5 张为余量</td></tr>
+        <tr><td>声誉扣到负数？</td><td>触发停职：降到 0，下周不能竞标，周末恢复正常到 2，终局 -3 分</td></tr>
+        <tr><td>印刷局被抽检作废了还返现吗？</td><td>不返现。作废 = 该区不发生结清</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="pfoot"><span>伪钞：第三十号搜查 · 一页速查</span><span>22</span></div>
+</section>
+
+</body>
+</html>
