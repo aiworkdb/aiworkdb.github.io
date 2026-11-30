@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>超级马力欧银河：星屑回路 · 打印道具</title>
+<style>
+:root { --ink:#1c1b2e; --muted:#5a5870; --gold:#f0b429; --paper:#f6f4ee; --line:#d8d4c8; }
+* { box-sizing:border-box; }
+body { margin:0; padding:8mm 0 14mm; background:#e9e6dd; color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif; -webkit-font-smoothing:antialiased; }
+.page { width:210mm; height:297mm; margin:0 auto 6mm; padding:7mm 6mm 6mm; background:var(--paper);
+  position:relative; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.16); page-break-after:always; break-after:page; }
+.page:last-child { page-break-after:auto; }
+h2.ph { font-size:5mm; margin:0 0 3mm; letter-spacing:.5px; border-left:3px solid var(--gold); padding-left:3mm; }
+h2.ph.sm { font-size:4mm; margin-bottom:2mm; }
+h3.sh { font-size:3.6mm; margin:5mm 0 2mm; color:#2b2a45; }
+table.tbl { width:100%; border-collapse:collapse; font-size:2.9mm; }
+table.tbl th { background:#242347; color:#fff; padding:1.6mm 2mm; text-align:left; font-weight:600; }
+table.tbl td { padding:1.4mm 2mm; border-bottom:1px solid var(--line); vertical-align:top; }
+table.tbl tr:nth-child(even) td { background:#efece3; }
+table.tbl td.c { text-align:center; }
+table.tbl.compact td, table.tbl.compact th { padding:1.2mm 1.8mm; }
+.tiny-note { font-size:2.5mm; color:var(--muted); margin:2mm 0 0; line-height:1.55; }
+.cols2 { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-top:4mm; }
+.note { border:1px solid var(--line); border-left:3px solid var(--gold); padding:2.5mm 3mm; background:#fbfaf6; }
+.note h3 { margin:0 0 1.5mm; font-size:3.1mm; }
+.note p { margin:0; font-size:2.7mm; line-height:1.6; color:#3b3a52; }
+.print-hint { background:#fff4d6; border:1px solid #e8c46a; border-left:4px solid var(--gold); padding:3mm 3.5mm; font-size:2.9mm; line-height:1.65; margin-bottom:4mm; }
+.print-hint strong { color:#8a5b00; }
+.print-hint ul { margin:1.5mm 0 0; padding-left:5mm; }
+.print-hint li { margin-bottom:1mm; }
+
+.cover-page { background:radial-gradient(circle at 50% 36%, #2e2a63 0%, #14122e 56%, #06051a 100%); color:#fff; }
+.cov-orbit { position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,.10); pointer-events:none; }
+.o1 { width:230mm; height:230mm; left:-40mm; top:34mm; }
+.o2 { width:160mm; height:160mm; left:35mm; top:72mm; border-color:rgba(240,180,41,.14); }
+.o3 { width:290mm; height:290mm; left:-70mm; top:2mm; border-style:dashed; border-color:rgba(255,255,255,.07); }
+.cover { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.cover-kicker { font-size:3mm; letter-spacing:3px; color:#ffd76a; border:1px solid rgba(255,215,106,.45); padding:1.5mm 4mm; border-radius:20mm; }
+.cover-title { font-size:13.5mm; margin:9mm 0 1mm; letter-spacing:2px; text-shadow:0 0 20px rgba(240,180,41,.4); }
+.cover-sub { font-size:9.5mm; letter-spacing:11px; color:#ffd76a; margin-bottom:3.5mm; text-indent:11px; }
+.cover-en { font-size:2.5mm; letter-spacing:2.6px; color:#9aa4d6; margin-bottom:9mm; }
+.cover-badges { display:flex; gap:2mm; flex-wrap:wrap; justify-content:center; margin-bottom:9mm; max-width:150mm; }
+.cover-badges span { font-size:2.4mm; padding:1.2mm 2.6mm; border:1px solid rgba(255,255,255,.24); border-radius:1.5mm; color:#cdd3f5; }
+.cover-quote { font-size:3.2mm; line-height:2; color:#dfe3ff; max-width:132mm; border-top:1px solid rgba(255,255,255,.15); border-bottom:1px solid rgba(255,255,255,.15); padding:5mm 0; }
+.cover-nums { display:flex; gap:14mm; margin:9mm 0 0; }
+.cover-nums div { display:flex; flex-direction:column; align-items:center; gap:1.5mm; }
+.cover-nums b { font-size:11mm; color:#ffd76a; line-height:1; }
+.cover-nums i { font-size:2.4mm; font-style:normal; color:#9aa4d6; letter-spacing:.8px; }
+.cover-foot { position:absolute; bottom:3mm; left:0; right:0; font-size:2.5mm; color:#8b92bf; line-height:1.8; }
+.cover-foot .tiny { font-size:2.1mm; color:#6a7099; }
+
+.map-page { padding:5mm; }
+.map-head { margin-bottom:1mm; }
+.map-head .ph { margin-bottom:1.5mm; }
+.map-lede { font-size:2.7mm; color:#42405c; margin:0; line-height:1.55; }
+.map-wrap { width:100%; }
+.map-svg { width:100%; height:auto; display:block; border-radius:2mm; }
+.legend { display:flex; flex-wrap:wrap; gap:1.5mm 4mm; font-size:2.5mm; color:#3b3a52; margin-top:1.5mm; }
+.legend span { display:flex; align-items:center; gap:1.2mm; }
+.lg { width:3mm; height:3mm; border-radius:50%; display:inline-block; }
+.lg.g1 { background:#3f7f6a; border:1px solid #8fe6c0; }
+.lg.g2 { background:#3c6ea8; border:1px solid #8fd0ff; }
+.lg.g3 { background:#5b4b9e; border:1px solid #c3a4ff; }
+.lg.cliff { background:#ff6b5e; border-radius:1mm; }
+.lg.slot { background:#0b0a1c; border:1px solid #7d7d7d; border-radius:.6mm; }
+.map-notes { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2.5mm; margin-top:3mm; }
+.mn { border:1px solid var(--line); border-top:3px solid var(--gold); padding:2.2mm 2.6mm; background:#fbfaf6; }
+.mn h4 { margin:0 0 1.2mm; font-size:2.9mm; color:#242347; }
+.mn p { margin:0; font-size:2.4mm; line-height:1.55; color:#3b3a52; }
+
+.grid { display:grid; grid-template-columns:repeat(3, 63mm); grid-auto-rows:88mm; gap:2.5mm; justify-content:center; }
+.card { width:63mm; height:88mm; border-radius:2.2mm; padding:2.8mm 3.2mm; display:flex; flex-direction:column;
+  position:relative; overflow:hidden; color:#fff; background:linear-gradient(158deg,#232052 0%, #1b1940 46%, #100e26 100%);
+  border:.5mm solid rgba(255,255,255,.14); }
+.card::after { content:""; position:absolute; right:-15mm; top:-15mm; width:36mm; height:36mm; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.14), rgba(255,255,255,0) 68%); }
+.card .chead { display:flex; justify-content:space-between; align-items:center; font-size:2.1mm; letter-spacing:.4px; }
+.card .cnum { color:#b9c1e8; }
+.card .tag { font-size:1.9mm; padding:.5mm 1.4mm; border-radius:1mm; border:1px solid currentColor; }
+.card .cname { font-size:4.6mm; font-weight:700; margin-top:1.3mm; letter-spacing:.6px; line-height:1.25; }
+.card .csub { font-size:2.2mm; margin-top:.6mm; opacity:.82; letter-spacing:.3px; }
+.card .csig { display:flex; justify-content:center; margin:2.2mm 0 2mm; }
+.card .med { width:21mm; height:21mm; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:9.6mm; font-weight:700; color:#12112b;
+  background:radial-gradient(circle at 34% 30%, #fff6d0, #f0b429 62%, #b07a12);
+  box-shadow:0 0 0 .55mm rgba(255,255,255,.26), inset 0 0 3mm rgba(255,255,255,.35); }
+.card .cbody { font-size:3mm; line-height:1.6; color:#e6e9ff; flex:0 0 auto; }
+.card .ctip { margin-top:2mm; padding:1.6mm 2mm; background:rgba(255,255,255,.06); border-left:1.2mm solid 	#f0b429;
+  font-size:2.6mm; line-height:1.58; color:#cfd5f5; }
+.card .ctip b { display:inline-block; color:#ffd76a; font-size:2.1mm; margin-right:1.4mm; letter-spacing:.5px; }
+.card .cflavor { font-size:2.2mm; line-height:1.5; color:#98a0ca; font-style:italic; margin-top:auto;
+  padding-top:1.4mm; border-top:1px dashed rgba(255,255,255,.14); }
+.card .cfoot { display:flex; justify-content:space-between; align-items:center; font-size:2mm; padding-top:1.3mm; margin-top:1.3mm;
+  border-top:1px solid rgba(255,255,255,.16); color:#c3c9ee; }
+.card .cost { font-weight:700; font-size:2.5mm; color:#ffd76a; }
+.card.tool { background:linear-gradient(158deg,#2b2350 0%, #201a3c 48%, #120f24 100%); }
+.card.tool .med { background:radial-gradient(circle at 34% 30%, #fffbe0, #f0b429 60%, #a87410); }
+.card.tool .tag { color:#ffd76a; }
+.card.minion { background:linear-gradient(158deg,#3a1c26 0%, #2a1420 48%, #150a11 100%); }
+.card.minion .med { background:radial-gradient(circle at 34% 30%, #ffd9d2, #e0554b 62%, #8d2420); color:#2a0b09; }
+.card.minion .tag { color:#ff9a90; }
+.card.treasure { background:linear-gradient(158deg,#12303e 0%, #0d2432 48%, #071620 100%); }
+.card.treasure .med { background:radial-gradient(circle at 34% 30%, #e6fbff, #6ad3f0 60%, #1d7f9c); color:#04222c; }
+.card.treasure .tag { color:#8fe6f8; }
+.card.event { background:linear-gradient(158deg,#2c1a44 0%, #211233 48%, #120820 100%); }
+.card.event .med { background:radial-gradient(circle at 34% 30%, #f3e6ff, #b06ef0 60%, #6b2fa8); color:#1c0830; }
+.card.event .tag { color:#cfa8ff; }
+
+.filler { margin-top:4mm; border:1px solid var(--line); border-left:3px solid var(--gold); padding:3mm 3.5mm; background:#fbfaf6; }
+.filler h3 { margin:0 0 1.8mm; font-size:3.2mm; }
+.filler p { margin:0 0 1.6mm; font-size:2.8mm; line-height:1.65; color:#3b3a52; }
+.filler p:last-child { margin-bottom:0; }
+
+.flow { display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; }
+.flow .step { background:#242347; color:#fff; border-radius:1.5mm; padding:2.5mm; display:flex; flex-direction:column; gap:.8mm; }
+.flow .step b { font-size:5mm; color:#ffd76a; line-height:1; }
+.flow .step span { font-size:3mm; font-weight:700; }
+.flow .step i { font-size:2.3mm; font-style:normal; color:#b9c1e8; line-height:1.45; }
+.two-col { display:grid; grid-template-columns:1.55fr 1fr; gap:3mm; align-items:start; }
+.side-note { border:1px solid var(--line); border-left:3px solid #e0554b; padding:2.5mm 3mm; background:#fdf6f4; }
+.side-note p { margin:0; font-size:2.7mm; line-height:1.6; }
+.example { border:1px solid var(--line); background:#fbfaf6; padding:3mm 3.5mm; }
+.ex-state { font-size:2.7mm; color:#3b3a52; background:#efece3; padding:1.8mm 2.4mm; border-radius:1mm; margin-bottom:2.2mm; }
+.ex-steps { margin:0 0 2.2mm; padding-left:5mm; font-size:2.75mm; line-height:1.7; color:#2b2a45; }
+.ex-steps li { margin-bottom:1.4mm; }
+.ex-end { font-size:2.75mm; color:#2b2a45; border-top:1px dashed #cfcaba; padding-top:1.8mm; }
+.bad { color:#c0392b; font-weight:700; }
+.good { color:#1e7a4d; font-weight:700; }
+.checklist { display:grid; grid-template-columns:1fr 1fr; gap:1.6mm 5mm; font-size:2.75mm; color:#3b3a52; }
+.checklist span { padding:1mm 0; border-bottom:1px dotted #d8d4c8; }
+
+.boards { display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+.pboard { border:1px solid #b9b4a4; border-radius:1.5mm; padding:2.5mm 3mm; background:#fffdf7; }
+.pb-title { font-size:2.9mm; font-weight:700; color:#242347; margin-bottom:1.8mm; letter-spacing:.6px; }
+.pb-row { display:flex; align-items:center; gap:2mm; margin-bottom:1.5mm; }
+.pb-lab { font-size:2.4mm; width:9mm; color:#5a5870; }
+.pb-boxes { display:flex; gap:1.2mm; }
+.pb-boxes i { width:4.6mm; height:4.6mm; border:1px solid #b9b4a4; border-radius:.8mm; background:#f2efe5; display:block; }
+.pb-boxes.star i { border-radius:50%; border-color:#d9a520; background:#fff8e0; }
+.pb-slots { font-size:3mm; color:#8a7a3a; letter-spacing:1mm; }
+.pb-tip { font-size:2.2mm; color:#8a8778; border-top:1px dashed #d8d4c8; padding-top:1.2mm; }
+
+.pawns { display:flex; gap:8mm; justify-content:center; margin-top:2mm; }
+.pawn-wrap { display:flex; flex-direction:column; align-items:center; }
+.pawn { width:30mm; height:46mm; border-radius:15mm 15mm 2mm 2mm; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1mm; color:#fff; border:.6mm solid rgba(255,255,255,.5);
+  box-shadow:inset 0 0 8mm rgba(0,0,0,.28); }
+.pawn-ch { font-size:12mm; font-weight:700; line-height:1; text-shadow:0 1mm 2mm rgba(0,0,0,.35); }
+.pawn-lab { font-size:2.4mm; letter-spacing:1.4px; opacity:.9; }
+.ptab { display:flex; gap:2mm; margin-top:1mm; }
+.ptab span { width:11mm; height:7mm; border:1px dashed #8a8778; border-radius:1mm; background:#f2efe5; }
+.pfoot { font-size:2.1mm; color:#8a8778; margin-top:1.4mm; }
+
+.mk-block { margin-bottom:3.2mm; }
+.mk-lab { font-size:2.5mm; color:#5a5870; margin-bottom:1.4mm; }
+.mk-row { display:flex; flex-wrap:wrap; gap:1.2mm; }
+.mk { width:7mm; height:7mm; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.4mm; font-weight:700; }
+.mk.star { background:radial-gradient(circle at 35% 30%, #fff3c4, #f0b429 65%, #b07a12); color:#5a3a00; border:.4mm solid #ffdf8a; }
+.mk.dust { background:radial-gradient(circle at 35% 30%, #e6fbff, #6ad3f0 65%, #2a8ba8); color:#04222c; border:.4mm solid #a8ecf8; }
+.mk.tok { border-radius:1mm; background:#242347; color:#ffd76a; border:.4mm solid #6d739b; }
+.raid-track { display:grid; grid-template-columns:repeat(4, 1fr) 2.2fr; gap:2.5mm; align-items:stretch; }
+.raid-cell { border:1px solid #b9b4a4; border-radius:1.5mm; background:#fffdf7; padding:2.5mm; display:flex; flex-direction:column; align-items:center; gap:1mm; }
+.raid-cell b { font-size:8mm; color:#242347; line-height:1; }
+.raid-cell i { font-size:2.3mm; font-style:normal; color:#8a8778; }
+.raid-note { border:1px solid var(--line); border-left:3px solid var(--gold); background:#fbfaf6; padding:2.4mm 3mm; }
+.raid-note p { margin:0 0 1.4mm; font-size:2.5mm; line-height:1.55; }
+.raid-note p:last-child { margin-bottom:0; }
+
+.quick { display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+.qbox { border:1px solid #b9b4a4; border-radius:1.5mm; padding:3mm; background:#fffdf7; }
+.qbox.wide { grid-column:1 / -1; }
+.qbox h3 { margin:0 0 2mm; font-size:3.2mm; color:#242347; border-bottom:2px solid #f0b429; padding-bottom:1mm; }
+.qbox ol, .qbox ul { margin:0; padding-left:5mm; font-size:2.8mm; line-height:1.72; }
+.qbox li { margin-bottom:.8mm; }
+.qbox p { margin:0 0 1.6mm; font-size:2.8mm; line-height:1.62; }
+.qbox p:last-child { margin-bottom:0; }
+.bignum { font-size:9mm; font-weight:700; color:#242347; letter-spacing:2mm; text-align:center; margin:1mm 0 2.5mm !important; }
+
+@page { size:A4; margin:0; }
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body { background:#fff; padding:0; margin:0; }
+  .page { margin:0; box-shadow:none; }
+  .print-hint { display:none; }
+}
+</style>
+</head>
+<body>
+<section class="page cover-page">
+
+<div class="cov-orbit o1"></div><div class="cov-orbit o2"></div><div class="cov-orbit o3"></div>
+<div class="cover">
+  <div class="cover-kicker">1 - 4 人 · 策略桌游 · 60 - 80 分钟</div>
+  <h1 class="cover-title">超级马力欧银河</h1>
+  <div class="cover-sub">星屑回路</div>
+  <div class="cover-en">SUPER MARIO GALAXY &nbsp;·&nbsp; STARDUST CIRCUIT</div>
+  <div class="cover-badges">
+    <span>环形星图 ×1</span><span>工具卡 ×18</span><span>爪牙卡 ×12</span>
+    <span>宝藏卡 ×12</span><span>事件卡 ×12</span><span>标记 ×74</span>
+  </div>
+  <div class="cover-quote">
+    “库巴把大星打碎成星屑，撒在十颗星球的环带上。<br>
+     谁先凑齐五枚大星，谁就先一步抵达桃花公主的牢笼。”
+  </div>
+  <div class="cover-nums">
+    <div><b>3</b><i>行动点 / 回合</i></div>
+    <div><b>6</b><i>星屑 / 一枚大星</i></div>
+    <div><b>5</b><i>大星 / 获胜</i></div>
+  </div>
+  <div class="cover-foot">
+    打印版 · A4 · 纯静态 HTML &nbsp;|&nbsp; 完整规则书见 README.md<br>
+    <span class="tiny">非官方同人作品，仅供家庭与朋友娱乐使用</span>
+  </div>
+</div>
+</section><section class="page ">
+
+<h2 class="ph">打印与组装说明</h2>
+<div class="print-hint">
+  <strong>重要打印提示：</strong>
+  <ul>
+    <li>使用 <strong>A4 纸</strong>打印，边距设为<strong>最小</strong>或「无」。</li>
+    <li>打印对话框中务必勾选 <strong>「背景图形 / Background graphics」</strong>，否则卡片会变成白底黑字，星空底纹全部丢失。</li>
+    <li>缩放请选 <strong>100%（实际大小）</strong>，不要选「适合页面」，否则卡片尺寸会缩水。</li>
+    <li>卡牌、棋子与玩家板建议用 <strong>200g 以上卡纸</strong>；普通纸打印后夹入卡套也可。</li>
+  </ul>
+</div>
+<table class="tbl">
+  <tr><th>页码</th><th>内容</th><th>建议纸张</th><th>数量</th></tr>
+  <tr><td>3</td><td>环形星图（主棋盘）</td><td>A4 卡纸</td><td>1</td></tr>
+  <tr><td>4</td><td>星球参考表 · 回合流程 · 突袭概率 · 结算示例</td><td>普通 A4</td><td>1（每桌 1 张）</td></tr>
+  <tr><td>5-6</td><td>工具卡 T-01 ~ T-18</td><td>卡纸</td><td>18</td></tr>
+  <tr><td>7-8</td><td>爪牙卡 M-01 ~ M-12</td><td>卡纸</td><td>12</td></tr>
+  <tr><td>9-10</td><td>宝藏卡 S-01 ~ S-12</td><td>卡纸</td><td>12</td></tr>
+  <tr><td>11-12</td><td>事件卡 E-01 ~ E-12</td><td>卡纸</td><td>12</td></tr>
+  <tr><td>13</td><td>玩家板 ×4 + 棋子 ×4 + 标记 + 突袭难度轨</td><td>卡纸（棋子用厚卡）</td><td>4 板 + 4 棋 + 74 标记</td></tr>
+  <tr><td>14</td><td>规则速查一页流</td><td>普通 A4</td><td>1（每桌 1 张）</td></tr>
+</table>
+<div class="cols2">
+  <div class="note">
+    <h3>卡牌尺寸</h3>
+    <p>标准卡 <strong>63 × 88 mm</strong>，每页 3 × 3 共 9 张，间距 2.5 mm。裁剪沿卡边外侧约 1 mm 下刀，可保留完整圆角，手感接近商用卡牌。</p>
+  </div>
+  <div class="note">
+    <h3>没有卡纸怎么办</h3>
+    <p>普通 A4 打印后<strong>对折夹入 63×88 卡套</strong>，或在背面贴一张废卡纸增加厚度。卡背无需打印——本作只有爪牙卡需要面朝下暗置，其余都是明牌堆。</p>
+  </div>
+  <div class="note">
+    <h3>棋子怎么立起来</h3>
+    <p>第 13 页棋子沿虚线<strong>对折</strong>，两层黏合后剪下轮廓；再把底部两条<strong>卡舌</strong>向外折 90°，即可自立。没有胶水可把棋子插进一枚回形针底座。</p>
+  </div>
+  <div class="note">
+    <h3>标记替代方案</h3>
+    <p>星屑 ↔ 硬币 / 豆子；大星 ↔ 黄色棋子；采集标记 ↔ 任意小方块。只要同桌能一眼数清数量，任何替代品都行，不影响任何规则。</p>
+  </div>
+</div>
+
+<h3 class="sh">本作组件清单</h3>
+<table class="tbl compact">
+  <tr><th>组件</th><th>数量</th><th>页码</th><th>备注</th></tr>
+  <tr><td>环形星图</td><td class="c">1</td><td class="c">3</td><td>十星球环带 + 中央观测台，唯一棋盘</td></tr>
+  <tr><td>玩家板 / 棋子</td><td class="c">4 / 4</td><td class="c">13</td><td>棋子对折黏合自立，可用同色小物件替代</td></tr>
+  <tr><td>星屑 / 大星 / 采集标记</td><td class="c">44 / 20 / 10</td><td class="c">13</td><td>1 枚星屑 = 1 星屑；大星每人 5 枚</td></tr>
+  <tr><td>工具卡</td><td class="c">18</td><td class="c">5-6</td><td>9 种各 2 张，明牌堆</td></tr>
+  <tr><td>爪牙卡</td><td class="c">12</td><td class="c">7-8</td><td>6 种各 2 张，需面朝下暗置</td></tr>
+  <tr><td>宝藏卡 / 事件卡</td><td class="c">12 / 12</td><td class="c">9-12</td><td>高引力星球抽宝藏；每回合翻 1 张事件</td></tr>
+  <tr><td>突袭难度轨 / 骰子</td><td class="c">1 / 2</td><td class="c">13 / 自备</td><td>难度 9/11/13/15，骰子可用手机替代</td></tr>
+</table>
+
+<h3 class="sh">打印自检清单</h3>
+<div class="checklist">
+  <span>□ 拿尺量第一张卡，确认是 <b>63 × 88 mm</b></span>
+  <span>□ 深色卡面有星空底色（若全白 = 没勾选「背景图形」）</span>
+  <span>□ 星图上能看见 <b>4 条红色断崖</b>：P1-P2 / P2-P3 / P5-P6 / P8-P9</span>
+  <span>□ 四叠卡牌分别是 <b>18 / 12 / 12 / 12</b> 张</span>
+</div>
+</section><section class="page map-page">
+
+<div class="map-head">
+  <h2 class="ph">环形星图 · 十星球环带</h2>
+  <p class="map-lede">沿着圆环航行。环上相邻星球之间是「引力航线」：<strong>灰色细线</strong> 花 1 AP，<strong>红色粗线</strong>是「引力断崖」，跨过去要花 2 AP。中央是彗星观测台，随时可以用 6 星屑兑换 1 大星。</p>
+</div>
+<div class="map-wrap"><svg viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" class="map-svg">
+<defs><radialGradient id="bg" cx="50%" cy="45%" r="72%"><stop offset="0%" stop-color="#26244f"/><stop offset="70%" stop-color="#12112b"/><stop offset="100%" stop-color="#07061a"/></radialGradient><radialGradient id="core" cx="50%" cy="42%" r="62%"><stop offset="0%" stop-color="#fff3c4"/><stop offset="52%" stop-color="#f0b429"/><stop offset="100%" stop-color="#a86b12"/></radialGradient><radialGradient id="pl3" cx="35%" cy="28%" r="78%"><stop offset="0%" stop-color="#6755b3"/><stop offset="100%" stop-color="#241d4a"/></radialGradient><radialGradient id="pl2" cx="35%" cy="28%" r="78%"><stop offset="0%" stop-color="#4076b4"/><stop offset="100%" stop-color="#132740"/></radialGradient><radialGradient id="pl1" cx="35%" cy="28%" r="78%"><stop offset="0%" stop-color="#448870"/><stop offset="100%" stop-color="#112822"/></radialGradient></defs>
+<rect width="720" height="720" fill="url(#bg)" rx="10"/>
+<circle cx="326.3" cy="402.3" r="1.7" fill="#fff" opacity="0.72"/>
+<circle cx="365.6" cy="421.9" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="452.0" cy="567.4" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="220.8" cy="70.2" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="689.0" cy="469.0" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="594.8" cy="50.7" r="0.7" fill="#fff" opacity="0.38"/>
+<circle cx="628.7" cy="430.5" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="317.9" cy="602.4" r="0.9" fill="#fff" opacity="0.52"/>
+<circle cx="359.8" cy="475.0" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="294.0" cy="396.3" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="229.2" cy="168.6" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="55.7" cy="548.5" r="1.7" fill="#fff" opacity="0.22"/>
+<circle cx="605.4" cy="279.7" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="157.2" cy="662.3" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="271.8" cy="507.9" r="1.7" fill="#fff" opacity="0.22"/>
+<circle cx="406.9" cy="146.5" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="67.7" cy="241.5" r="1.7" fill="#fff" opacity="0.22"/>
+<circle cx="101.3" cy="506.6" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="335.2" cy="350.7" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="366.3" cy="703.6" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="461.8" cy="88.5" r="1.7" fill="#fff" opacity="0.38"/>
+<circle cx="6.3" cy="617.9" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="155.2" cy="285.1" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="706.4" cy="157.0" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="553.1" cy="238.9" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="58.0" cy="69.8" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="431.7" cy="269.2" r="1.7" fill="#fff" opacity="0.38"/>
+<circle cx="685.1" cy="348.5" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="135.4" cy="115.1" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="519.6" cy="118.2" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="630.6" cy="433.3" r="1.7" fill="#fff" opacity="0.22"/>
+<circle cx="79.5" cy="33.4" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="529.8" cy="283.3" r="1.7" fill="#fff" opacity="0.72"/>
+<circle cx="213.8" cy="130.2" r="0.7" fill="#fff" opacity="0.38"/>
+<circle cx="167.7" cy="402.0" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="156.4" cy="653.8" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="196.6" cy="321.6" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="130.8" cy="267.1" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="262.4" cy="636.8" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="423.6" cy="659.9" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="502.3" cy="687.6" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="347.4" cy="523.2" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="713.5" cy="59.3" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="643.3" cy="527.9" r="0.9" fill="#fff" opacity="0.52"/>
+<circle cx="255.1" cy="491.1" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="674.5" cy="27.4" r="1.7" fill="#fff" opacity="0.22"/>
+<circle cx="448.5" cy="276.7" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="62.8" cy="458.7" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="521.6" cy="281.0" r="1.7" fill="#fff" opacity="0.72"/>
+<circle cx="333.5" cy="389.2" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="431.7" cy="346.5" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="358.1" cy="441.1" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="640.7" cy="266.5" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="373.0" cy="539.7" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="358.8" cy="177.0" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="146.5" cy="311.1" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="278.2" cy="418.8" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="102.4" cy="357.5" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="678.6" cy="202.0" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="325.1" cy="200.8" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="276.8" cy="374.1" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="232.8" cy="592.7" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="486.2" cy="205.0" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="465.7" cy="405.3" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="328.0" cy="23.5" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="557.7" cy="570.2" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="83.2" cy="385.1" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="490.6" cy="147.1" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="132.5" cy="13.6" r="1.7" fill="#fff" opacity="0.22"/>
+<circle cx="132.8" cy="198.8" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="284.6" cy="566.7" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="296.6" cy="638.0" r="1.7" fill="#fff" opacity="0.38"/>
+<circle cx="325.0" cy="145.4" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="395.4" cy="468.1" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="237.1" cy="701.5" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="157.0" cy="643.2" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="386.2" cy="565.9" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="650.3" cy="611.9" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="32.3" cy="248.2" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="351.1" cy="26.1" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="572.3" cy="128.4" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="339.2" cy="713.9" r="1.7" fill="#fff" opacity="0.72"/>
+<circle cx="415.9" cy="493.9" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="378.9" cy="211.4" r="0.9" fill="#fff" opacity="0.52"/>
+<circle cx="226.7" cy="275.9" r="0.9" fill="#fff" opacity="0.52"/>
+<circle cx="608.3" cy="691.7" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="148.3" cy="385.4" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="25.7" cy="692.3" r="1.7" fill="#fff" opacity="0.22"/>
+<circle cx="353.7" cy="495.2" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="299.0" cy="683.5" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="180.4" cy="355.1" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="643.8" cy="668.5" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="82.9" cy="303.0" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="97.7" cy="557.7" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="143.4" cy="166.9" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="518.3" cy="179.1" r="1.7" fill="#fff" opacity="0.22"/>
+<circle cx="359.8" cy="418.2" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="502.6" cy="628.1" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="454.2" cy="590.2" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="617.6" cy="384.1" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="608.7" cy="439.1" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="653.7" cy="450.5" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="229.6" cy="229.0" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="557.0" cy="143.7" r="0.7" fill="#fff" opacity="0.38"/>
+<circle cx="635.4" cy="99.8" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="280.6" cy="313.8" r="1.7" fill="#fff" opacity="0.38"/>
+<circle cx="148.1" cy="450.6" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="148.3" cy="489.1" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="504.9" cy="455.3" r="1.2" fill="#fff" opacity="0.38"/>
+<circle cx="574.4" cy="347.3" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="545.5" cy="440.3" r="1.7" fill="#fff" opacity="0.38"/>
+<circle cx="140.2" cy="87.4" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="707.1" cy="662.2" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="101.2" cy="488.1" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="237.4" cy="336.6" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="154.7" cy="270.2" r="0.7" fill="#fff" opacity="0.38"/>
+<circle cx="134.3" cy="327.4" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="658.7" cy="434.2" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="235.2" cy="66.1" r="1.7" fill="#fff" opacity="0.38"/>
+<circle cx="363.0" cy="701.7" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="651.2" cy="533.1" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="100.3" cy="239.6" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="547.8" cy="293.3" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="570.5" cy="219.6" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="634.7" cy="707.3" r="0.7" fill="#fff" opacity="0.38"/>
+<circle cx="199.3" cy="686.7" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="159.0" cy="293.5" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="281.8" cy="713.9" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="545.3" cy="699.9" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="441.7" cy="529.1" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="290.3" cy="41.7" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="13.6" cy="189.1" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="395.4" cy="365.5" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="579.1" cy="59.9" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="664.5" cy="119.2" r="1.7" fill="#fff" opacity="0.38"/>
+<circle cx="611.8" cy="389.7" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="675.3" cy="303.9" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="264.8" cy="208.3" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="475.8" cy="535.4" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="552.9" cy="420.8" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="540.3" cy="282.1" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="41.5" cy="706.0" r="1.2" fill="#fff" opacity="0.22"/>
+<circle cx="570.7" cy="164.4" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="695.0" cy="178.5" r="0.7" fill="#fff" opacity="0.72"/>
+<circle cx="108.2" cy="685.6" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="41.7" cy="301.3" r="0.7" fill="#fff" opacity="0.38"/>
+<circle cx="615.7" cy="258.5" r="0.9" fill="#fff" opacity="0.22"/>
+<circle cx="263.2" cy="105.0" r="1.7" fill="#fff" opacity="0.72"/>
+<circle cx="431.5" cy="458.8" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="556.8" cy="381.8" r="0.9" fill="#fff" opacity="0.52"/>
+<circle cx="525.9" cy="174.8" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="561.3" cy="448.5" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="198.2" cy="491.0" r="0.9" fill="#fff" opacity="0.52"/>
+<circle cx="539.4" cy="140.4" r="0.9" fill="#fff" opacity="0.38"/>
+<circle cx="628.2" cy="34.0" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="197.8" cy="307.0" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="163.6" cy="203.0" r="0.7" fill="#fff" opacity="0.38"/>
+<circle cx="395.8" cy="452.8" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="344.8" cy="155.1" r="1.2" fill="#fff" opacity="0.72"/>
+<circle cx="533.3" cy="599.7" r="0.7" fill="#fff" opacity="0.22"/>
+<circle cx="322.7" cy="588.0" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="306.4" cy="188.7" r="0.9" fill="#fff" opacity="0.52"/>
+<circle cx="114.7" cy="598.1" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="394.4" cy="534.2" r="0.9" fill="#fff" opacity="0.72"/>
+<circle cx="468.9" cy="417.1" r="1.7" fill="#fff" opacity="0.52"/>
+<circle cx="61.6" cy="64.8" r="1.7" fill="#fff" opacity="0.72"/>
+<circle cx="217.6" cy="555.1" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="157.0" cy="474.8" r="0.7" fill="#fff" opacity="0.52"/>
+<circle cx="356.3" cy="547.0" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="630.3" cy="160.9" r="1.2" fill="#fff" opacity="0.52"/>
+<circle cx="360.0" cy="360.0" r="252.0" fill="none" stroke="#8fa6d8" stroke-opacity="0.22" stroke-width="1.6" stroke-dasharray="3 8"/>
+<circle cx="360.0" cy="360.0" r="160.0" fill="none" stroke="#8fa6d8" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="2 10"/>
+<line x1="360.0" y1="108.0" x2="508.1" y2="156.1" stroke="#ff6b5e" stroke-width="7" stroke-opacity="0.9" stroke-linecap="round"/>
+<line x1="508.1" y1="156.1" x2="599.7" y2="282.1" stroke="#ff6b5e" stroke-width="7" stroke-opacity="0.9" stroke-linecap="round"/>
+<line x1="599.7" y1="282.1" x2="599.7" y2="437.9" stroke="#9fb6e6" stroke-width="3" stroke-opacity="0.5"/>
+<line x1="599.7" y1="437.9" x2="508.1" y2="563.9" stroke="#9fb6e6" stroke-width="3" stroke-opacity="0.5"/>
+<line x1="508.1" y1="563.9" x2="360.0" y2="612.0" stroke="#ff6b5e" stroke-width="7" stroke-opacity="0.9" stroke-linecap="round"/>
+<line x1="360.0" y1="612.0" x2="211.9" y2="563.9" stroke="#9fb6e6" stroke-width="3" stroke-opacity="0.5"/>
+<line x1="211.9" y1="563.9" x2="120.3" y2="437.9" stroke="#9fb6e6" stroke-width="3" stroke-opacity="0.5"/>
+<line x1="120.3" y1="437.9" x2="120.3" y2="282.1" stroke="#ff6b5e" stroke-width="7" stroke-opacity="0.9" stroke-linecap="round"/>
+<line x1="120.3" y1="282.1" x2="211.9" y2="156.1" stroke="#9fb6e6" stroke-width="3" stroke-opacity="0.5"/>
+<line x1="211.9" y1="156.1" x2="360.0" y2="108.0" stroke="#9fb6e6" stroke-width="3" stroke-opacity="0.5"/>
+<circle cx="360.0" cy="360.0" r="88" fill="#0d0c22" stroke="#f0b429" stroke-width="2.5" stroke-opacity="0.85"/>
+<circle cx="360.0" cy="360.0" r="66" fill="url(#core)"/>
+<circle cx="360.0" cy="360.0" r="66" fill="none" stroke="#fff3c4" stroke-width="1.4" stroke-opacity="0.65"/>
+<text x="360.0" y="344.0" font-size="17" fill="#3a2400" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">彗星观测台</text>
+<text x="360.0" y="366.0" font-size="13" fill="#4a2f00" text-anchor="middle" font-family="Microsoft YaHei">6 星屑 = 1 大星</text>
+<text x="360.0" y="385.0" font-size="10.5" fill="#5a3a00" text-anchor="middle" font-family="Microsoft YaHei">任何时候可兑换 · 1 AP</text>
+<circle cx="360.0" cy="108.0" r="60" fill="url(#pl1)" stroke="#8fe6c0" stroke-width="2.6"/>
+<text x="360.0" y="77.0" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P1</text>
+<text x="360.0" y="96.0" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">蘑菇王国港</text>
+<circle cx="401.0" cy="67.0" r="15" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.8"/>
+<text x="401.0" y="72.5" font-size="15" fill="#8fe6c0" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">1</text>
+<rect x="333.0" y="111.0" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="352.0" y="111.0" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="371.0" y="111.0" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="360.0" y="151.0" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">起点 · 安全港</text>
+<circle cx="508.1" cy="156.1" r="60" fill="url(#pl3)" stroke="#c3a4ff" stroke-width="2.6"/>
+<text x="508.1" y="125.1" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P2</text>
+<text x="508.1" y="144.1" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">蜂巢银河</text>
+<circle cx="549.1" cy="115.1" r="15" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.8"/>
+<text x="549.1" y="120.6" font-size="15" fill="#c3a4ff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">3</text>
+<rect x="481.1" y="159.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="500.1" y="159.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="519.1" y="159.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="508.1" y="199.1" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">两侧断崖 · 孤岛</text>
+<circle cx="599.7" cy="282.1" r="60" fill="url(#pl1)" stroke="#8fe6c0" stroke-width="2.6"/>
+<text x="599.7" y="251.1" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P3</text>
+<text x="599.7" y="270.1" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">沙丘银河</text>
+<circle cx="640.7" cy="241.1" r="15" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.8"/>
+<text x="640.7" y="246.6" font-size="15" fill="#8fe6c0" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">1</text>
+<rect x="572.7" y="285.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="591.7" y="285.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="610.7" y="285.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="599.7" y="325.1" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">低产 · 稳定</text>
+<circle cx="599.7" cy="437.9" r="60" fill="url(#pl2)" stroke="#8fd0ff" stroke-width="2.6"/>
+<text x="599.7" y="406.9" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P4</text>
+<text x="599.7" y="425.9" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">冰晶环</text>
+<circle cx="640.7" cy="396.9" r="15" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.8"/>
+<text x="640.7" y="402.4" font-size="15" fill="#8fd0ff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">2</text>
+<rect x="572.7" y="440.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="591.7" y="440.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="610.7" y="440.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="599.7" y="480.9" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">中产 · 枢纽</text>
+<circle cx="508.1" cy="563.9" r="60" fill="url(#pl3)" stroke="#c3a4ff" stroke-width="2.6"/>
+<text x="508.1" y="532.9" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P5</text>
+<text x="508.1" y="551.9" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">熔岩要塞</text>
+<circle cx="549.1" cy="522.9" r="15" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.8"/>
+<text x="549.1" y="528.4" font-size="15" fill="#c3a4ff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">3</text>
+<rect x="481.1" y="566.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="500.1" y="566.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="519.1" y="566.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="508.1" y="606.9" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">单侧断崖 · 高危</text>
+<circle cx="360.0" cy="612.0" r="60" fill="url(#pl1)" stroke="#8fe6c0" stroke-width="2.6"/>
+<text x="360.0" y="581.0" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P6</text>
+<text x="360.0" y="600.0" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">云海牧场</text>
+<circle cx="401.0" cy="571.0" r="15" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.8"/>
+<text x="401.0" y="576.5" font-size="15" fill="#8fe6c0" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">1</text>
+<rect x="333.0" y="615.0" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="352.0" y="615.0" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="371.0" y="615.0" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="360.0" y="655.0" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">低产 · 中转</text>
+<circle cx="211.9" cy="563.9" r="60" fill="url(#pl2)" stroke="#8fd0ff" stroke-width="2.6"/>
+<text x="211.9" y="532.9" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P7</text>
+<text x="211.9" y="551.9" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">深海回廊</text>
+<circle cx="252.9" cy="522.9" r="15" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.8"/>
+<text x="252.9" y="528.4" font-size="15" fill="#8fd0ff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">2</text>
+<rect x="184.9" y="566.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="203.9" y="566.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="222.9" y="566.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="211.9" y="606.9" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">中产 · 安静</text>
+<circle cx="120.3" cy="437.9" r="60" fill="url(#pl1)" stroke="#8fe6c0" stroke-width="2.6"/>
+<text x="120.3" y="406.9" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P8</text>
+<text x="120.3" y="425.9" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">玩具箱</text>
+<circle cx="161.3" cy="396.9" r="15" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.8"/>
+<text x="161.3" y="402.4" font-size="15" fill="#8fe6c0" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">1</text>
+<rect x="93.3" y="440.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="112.3" y="440.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="131.3" y="440.9" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fe6c0" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="120.3" y="480.9" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">低产 · 断崖口</text>
+<circle cx="120.3" cy="282.1" r="60" fill="url(#pl3)" stroke="#c3a4ff" stroke-width="2.6"/>
+<text x="120.3" y="251.1" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P9</text>
+<text x="120.3" y="270.1" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">库巴旗舰</text>
+<circle cx="161.3" cy="241.1" r="15" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.8"/>
+<text x="161.3" y="246.6" font-size="15" fill="#c3a4ff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">3</text>
+<rect x="93.3" y="285.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="112.3" y="285.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="131.3" y="285.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#c3a4ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="120.3" y="325.1" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">突袭点 · 断崖</text>
+<circle cx="211.9" cy="156.1" r="60" fill="url(#pl2)" stroke="#8fd0ff" stroke-width="2.6"/>
+<text x="211.9" y="125.1" font-size="10" fill="#fff" opacity="0.6" text-anchor="middle" font-family="Microsoft YaHei">P10</text>
+<text x="211.9" y="144.1" font-size="15" fill="#fff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">幽灵船坞</text>
+<circle cx="252.9" cy="115.1" r="15" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.8"/>
+<text x="252.9" y="120.6" font-size="15" fill="#8fd0ff" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">2</text>
+<rect x="184.9" y="159.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="203.9" y="159.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<rect x="222.9" y="159.1" width="15" height="15" rx="2.5" fill="#0b0a1c" stroke="#8fd0ff" stroke-width="1.4" stroke-opacity="0.9"/>
+<text x="211.9" y="199.1" font-size="9.5" fill="#fff" opacity="0.7" text-anchor="middle" font-family="Microsoft YaHei">中产 · 幽灵出没</text>
+<circle cx="434.1" cy="132.1" r="14" fill="#2a0f14" stroke="#ff6b5e" stroke-width="2"/>
+<text x="434.1" y="137.1" font-size="14" fill="#ffb0a8" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">2</text>
+<circle cx="553.9" cy="219.1" r="14" fill="#2a0f14" stroke="#ff6b5e" stroke-width="2"/>
+<text x="553.9" y="224.1" font-size="14" fill="#ffb0a8" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">2</text>
+<circle cx="434.1" cy="587.9" r="14" fill="#2a0f14" stroke="#ff6b5e" stroke-width="2"/>
+<text x="434.1" y="592.9" font-size="14" fill="#ffb0a8" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">2</text>
+<circle cx="120.3" cy="360.0" r="14" fill="#2a0f14" stroke="#ff6b5e" stroke-width="2"/>
+<text x="120.3" y="365.0" font-size="14" fill="#ffb0a8" text-anchor="middle" font-family="Microsoft YaHei" font-weight="bold">2</text>
+</svg></div>
+<div class="legend">
+  <span><i class="lg g1"></i>引力 1 · 采 1 星屑</span>
+  <span><i class="lg g2"></i>引力 2 · 采 2 星屑</span>
+  <span><i class="lg g3"></i>引力 3 · 采 3 星屑</span>
+  <span><i class="lg cliff"></i>断崖（2 AP）</span>
+  <span><i class="lg slot"></i>丰饶轨 3 格</span>
+</div>
+<div class="map-notes">
+  <div class="mn"><h4>三条航线规则</h4>
+    <p>① 只能沿环走，顺时针逆时针都行。<br>
+       ② 相邻且引力差 ≤1：1 AP。<br>
+       ③ 引力差 ≥2：断崖，2 AP（火花陀螺可抵消）。</p></div>
+  <div class="mn"><h4>丰饶轨怎么走</h4>
+    <p>每次采集把该星球丰饶轨向右挪 1 格。3 格耗尽后该星球当回合不能再采。每逢<strong>偶数回合结束</strong>，所有星球恢复 1 格（上限 3）。</p></div>
+  <div class="mn"><h4>P2 为什么是孤岛</h4>
+    <p>蜂巢银河两侧都是断崖：进 2 AP、出 2 AP。但住满 3 回合能拿 9 星屑，还顺手抽 3 张宝藏卡。<strong>问题从来不是值不值，而是你出不出得来。</strong></p></div>
+</div>
+<p class="tiny-note">开局摆法：四枚棋子全部放在 P1 蘑菇王国港；星屑、大星、采集标记按类堆放桌边；工具 / 爪牙 / 宝藏 / 事件四叠牌洗匀后分开放置，爪牙卡叠放时面朝下。</p>
+</section><section class="page ">
+
+<h2 class="ph">星球参考表</h2>
+<table class="tbl compact">
+  <tr><th>编号</th><th>星球</th><th>引力</th><th>单次产出</th><th>特点与战术价值</th></tr>
+  <tr><td class="c">P1</td><td><strong>蘑菇王国港</strong></td><td class="c">1</td><td class="c">1</td><td>所有玩家从此出发。低引力，人人可停靠。</td></tr>
+<tr><td class="c">P2</td><td><strong>蜂巢银河</strong></td><td class="c">3</td><td class="c">3</td><td>进出都要跨断崖（2 AP），但一次可采 3 星屑。</td></tr>
+<tr><td class="c">P3</td><td><strong>沙丘银河</strong></td><td class="c">1</td><td class="c">1</td><td>只出 1 星屑。适合路过补格，不适合扎营。</td></tr>
+<tr><td class="c">P4</td><td><strong>冰晶环</strong></td><td class="c">2</td><td class="c">2</td><td>环带中段，向两侧都只差 1 引力，通行便宜。</td></tr>
+<tr><td class="c">P5</td><td><strong>熔岩要塞</strong></td><td class="c">3</td><td class="c">3</td><td>与云海牧场之间是断崖；高引力高产出。</td></tr>
+<tr><td class="c">P6</td><td><strong>云海牧场</strong></td><td class="c">1</td><td class="c">1</td><td>从熔岩要塞下来要跨断崖，上去也一样。</td></tr>
+<tr><td class="c">P7</td><td><strong>深海回廊</strong></td><td class="c">2</td><td class="c">2</td><td>两端都是 1 引力差，移动最顺滑的一段。</td></tr>
+<tr><td class="c">P8</td><td><strong>玩具箱</strong></td><td class="c">1</td><td class="c">1</td><td>与库巴旗舰相邻，是突袭前的最后补给站。</td></tr>
+<tr><td class="c">P9</td><td><strong>库巴旗舰</strong></td><td class="c">3</td><td class="c">3</td><td>唯一可以「突袭库巴」的星球，2 AP 赌 1 大星。</td></tr>
+<tr><td class="c">P10</td><td><strong>幽灵船坞</strong></td><td class="c">2</td><td class="c">2</td><td>爪牙卡最常被暗置的地方，采集前先猜一猜。</td></tr>
+</table>
+<p class="tiny-note">※ 单次产出 = 在该星球执行 1 次采集得到的星屑数，同时丰饶轨 -1 格。引力值同时决定移动成本：与相邻星球相差 ≥2 即为断崖。</p>
+
+<h3 class="sh">一回合的四步</h3>
+<div class="flow">
+  <div class="step"><b>1</b><span>翻事件卡</span><i>每回合翻开 1 张，本回合全场生效</i></div>
+  <div class="step"><b>2</b><span>获得 3 AP</span><i>行动点，回合结束未用完即作废</i></div>
+  <div class="step"><b>3</b><span>执行行动</span><i>采集 / 移动 / 建造 / 兑换 / 突袭 / 暗置</i></div>
+  <div class="step"><b>4</b><span>结算恢复</span><i>偶数回合末，所有星球丰饶轨 +1 格</i></div>
+</div>
+
+<h3 class="sh">行动速查</h3>
+<table class="tbl compact">
+  <tr><th>行动</th><th>AP</th><th>条件</th><th>结果</th></tr>
+  <tr><td>采集</td><td class="c">1</td><td>所在星球丰饶轨 ≥1，且本回合未被任何人采过</td><td>+引力值 星屑，丰饶轨 -1，放采集标记</td></tr>
+  <tr><td>移动</td><td class="c">1 / 2</td><td>走到环上相邻星球</td><td>普通航线 1 AP；引力断崖 2 AP</td></tr>
+  <tr><td>建造</td><td class="c">1</td><td>星屑 ≥ 卡片成本，工具上限 2 件</td><td>支付成本，工具常驻生效</td></tr>
+  <tr><td>兑换</td><td class="c">1</td><td>星屑 ≥ 6</td><td>支付 6 星屑，得 1 枚大星</td></tr>
+  <tr><td>突袭</td><td class="c">2</td><td>站在 P9 库巴旗舰</td><td>2d6 + 工具数 ≥ 难度，得 1 大星</td></tr>
+  <tr><td>暗置爪牙</td><td class="c">1</td><td>支付 1 星屑</td><td>在任意星球背面放 1 张爪牙卡</td></tr>
+</table>
+
+<h3 class="sh">突袭概率表（2d6 + 工具数）</h3>
+<div class="two-col">
+<table class="tbl compact">
+  <tr><th>第几次突袭</th><th>难度</th><th>0 件工具</th><th>1 件</th><th>2 件</th></tr>
+  <tr><td>第 1 次</td><td class="c">9</td><td class="c">27.8%</td><td class="c">41.7%</td><td class="c"><strong>58.3%</strong></td></tr>
+  <tr><td>第 2 次</td><td class="c">11</td><td class="c">8.3%</td><td class="c">16.7%</td><td class="c">27.8%</td></tr>
+  <tr><td>第 3 次</td><td class="c">13</td><td class="c">—</td><td class="c">2.8%</td><td class="c">8.3%</td></tr>
+</table>
+<div class="side-note">
+  <p><strong>难度是全场共享的</strong>：只要有玩家成功一次，全桌的突袭难度都从 9 升到 11。所以第一个吃螃蟹的人最赚。</p>
+</div>
+</div>
+
+<h3 class="sh">示例：红方第 3 回合，3 点 AP 怎么花</h3>
+<div class="example">
+  <div class="ex-state">局面：棋子停在 <b>P2 蜂巢银河</b>；手上 <b>8 星屑、1 枚大星</b>，尚无工具；P2 丰饶轨剩 2 格。</div>
+  <ol class="ex-steps">
+    <li><b>采集（1 AP）</b>：+3 星屑 → 11 星屑，P2 丰饶轨剩 1 格。因为在引力 3 星球采集，抽 1 张宝藏卡——翻出「黑洞」，<span class="bad">-2 星屑</span> → 9 星屑。</li>
+    <li><b>兑换（1 AP）</b>：支付 6 星屑 → 3 星屑，大星 1 → <span class="good">2 枚</span>。</li>
+    <li><b>暗置爪牙（1 AP + 1 星屑）</b>：花 2 星屑把「铁锤兄弟」面朝下放在 P5 熔岩要塞——那里是全场最高产的星球，迟早有人去。</li>
+  </ol>
+  <div class="ex-end">回合结束：<b>2 星屑 / 2 大星 / P5 有 1 张暗置爪牙</b>。第 3 回合是奇数回合，星球不恢复。</div>
+</div>
+<p class="tiny-note">※ 注意这里的选择顺序：先采集再兑换，是为了让「黑洞」的扣分发生在兑换之前——如果只有 6 星屑就去兑换，黑洞会让你当场换不成大星。</p>
+</section><section class="page ">
+<h2 class="ph sm">工具卡 · 第一组（T-01 ~ T-09）</h2><div class="grid">
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-01</span><span class="tag">常驻</span></div>
+  <div class="cname">火花陀螺</div>
+  <div class="csub">移动无视断崖</div>
+  <div class="csig"><span class="med">陀</span></div>
+  <div class="cbody">你移动时不计算引力断崖：跨越断崖仍只花 1 AP。</div>
+  <div class="ctip"><b>提示</b>断崖密集的 P2、P9 最吃这件。每跨一次省 1 AP，早晚回本。</div>
+  <div class="cflavor">转起来的时候，世界是斜的。</div>
+  <div class="cfoot"><span class="cost">5 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-02</span><span class="tag">常驻</span></div>
+  <div class="cname">蜜蜂装</div>
+  <div class="csub">采集 +1</div>
+  <div class="csig"><span class="med">蜂</span></div>
+  <div class="cbody">你每次采集额外获得 1 星屑（抽宝藏卡不受影响）。</div>
+  <div class="ctip"><b>提示</b>采满 6 次之后才开始净赚。抢高引力星球的人优先造。</div>
+  <div class="cflavor">嗡嗡。你开始理解花的心情。</div>
+  <div class="cfoot"><span class="cost">6 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-03</span><span class="tag">常驻</span></div>
+  <div class="cname">云朵帽</div>
+  <div class="csub">每回合 +1 AP</div>
+  <div class="csig"><span class="med">云</span></div>
+  <div class="cbody">你的回合行动点从 3 点变为 4 点。</div>
+  <div class="ctip"><b>提示</b>多出的 1 AP 可以多采一次或跨一道断崖，全场最稳的引擎。</div>
+  <div class="cflavor">踩上去软软的，时间也多了一点。</div>
+  <div class="cfoot"><span class="cost">8 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-04</span><span class="tag">常驻</span></div>
+  <div class="cname">引力锚</div>
+  <div class="csub">采集后回血</div>
+  <div class="csig"><span class="med">锚</span></div>
+  <div class="cbody">回合结束时，若你本回合采集过，+1 星屑。</div>
+  <div class="ctip"><b>提示</b>必须采集过才生效——它在逼你每回合都落在有产出的星球上。</div>
+  <div class="cflavor">把锚钉进星球，星屑自己会靠过来。</div>
+  <div class="cfoot"><span class="cost">6 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-05</span><span class="tag">即时</span></div>
+  <div class="cname">生命蘑菇</div>
+  <div class="csub">立即 +3 星屑</div>
+  <div class="csig"><span class="med">菇</span></div>
+  <div class="cbody">建造时立刻获得 3 星屑，之后卡牌留在面前。</div>
+  <div class="ctip"><b>提示</b>当场回血 3 星屑，等于半枚大星，适合冲刺阶段补最后一脚。</div>
+  <div class="cflavor">吃下去，伤口结痂，口袋变沉。</div>
+  <div class="cfoot"><span class="cost">4 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-06</span><span class="tag">常驻</span></div>
+  <div class="cname">冰之花</div>
+  <div class="csub">突袭 +2 判定</div>
+  <div class="csig"><span class="med">冰</span></div>
+  <div class="cbody">你突袭库巴时，判定值 +2。</div>
+  <div class="ctip"><b>提示</b>配 2 件工具时，首次突袭成功率从 27.8% 拉到 58.3%。</div>
+  <div class="cflavor">库巴的火焰，也会结霜。</div>
+  <div class="cfoot"><span class="cost">5 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-07</span><span class="tag">一次性</span></div>
+  <div class="cname">星星弹弓</div>
+  <div class="csub">一次性瞬移</div>
+  <div class="csig"><span class="med">弓</span></div>
+  <div class="cbody">一次性：花 1 AP 直接跳到任意星球，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>跨半张星图只要 1 AP，专治「被孤立在孤岛上」。</div>
+  <div class="cflavor">瞄准天空，然后放手。</div>
+  <div class="cfoot"><span class="cost">6 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-08</span><span class="tag">常驻</span></div>
+  <div class="cname">罗塞塔星图</div>
+  <div class="csub">宝藏二选一</div>
+  <div class="csig"><span class="med">图</span></div>
+  <div class="cbody">你抽宝藏卡时多抽 1 张，选 1 张结算，其余放回牌堆底。</div>
+  <div class="ctip"><b>提示</b>把抽到黑洞的概率压掉一半，是赌宝藏最便宜的保险。</div>
+  <div class="cflavor">她把银河折成一张纸给你看。</div>
+  <div class="cfoot"><span class="cost">7 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-09</span><span class="tag">常驻</span></div>
+  <div class="cname">彗星勋章</div>
+  <div class="csub">同星球采两次</div>
+  <div class="csig"><span class="med">彗</span></div>
+  <div class="cbody">你可以在同一回合对同一星球采集 2 次（丰饶轨照扣）。</div>
+  <div class="ctip"><b>提示</b>同回合采两次，等于把一颗 3 引力星球当场变现 6 星屑。</div>
+  <div class="cflavor">一道光划过，同一颗星球可以再采一次。</div>
+  <div class="cfoot"><span class="cost">9 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+</div>
+</section><section class="page ">
+<h2 class="ph sm">工具卡 · 第二组（T-10 ~ T-18）</h2><div class="grid">
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-10</span><span class="tag">常驻</span></div>
+  <div class="cname">火花陀螺</div>
+  <div class="csub">移动无视断崖</div>
+  <div class="csig"><span class="med">陀</span></div>
+  <div class="cbody">你移动时不计算引力断崖：跨越断崖仍只花 1 AP。</div>
+  <div class="ctip"><b>提示</b>断崖密集的 P2、P9 最吃这件。每跨一次省 1 AP，早晚回本。</div>
+  <div class="cflavor">转起来的时候，世界是斜的。</div>
+  <div class="cfoot"><span class="cost">5 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-11</span><span class="tag">常驻</span></div>
+  <div class="cname">蜜蜂装</div>
+  <div class="csub">采集 +1</div>
+  <div class="csig"><span class="med">蜂</span></div>
+  <div class="cbody">你每次采集额外获得 1 星屑（抽宝藏卡不受影响）。</div>
+  <div class="ctip"><b>提示</b>采满 6 次之后才开始净赚。抢高引力星球的人优先造。</div>
+  <div class="cflavor">嗡嗡。你开始理解花的心情。</div>
+  <div class="cfoot"><span class="cost">6 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-12</span><span class="tag">常驻</span></div>
+  <div class="cname">云朵帽</div>
+  <div class="csub">每回合 +1 AP</div>
+  <div class="csig"><span class="med">云</span></div>
+  <div class="cbody">你的回合行动点从 3 点变为 4 点。</div>
+  <div class="ctip"><b>提示</b>多出的 1 AP 可以多采一次或跨一道断崖，全场最稳的引擎。</div>
+  <div class="cflavor">踩上去软软的，时间也多了一点。</div>
+  <div class="cfoot"><span class="cost">8 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-13</span><span class="tag">常驻</span></div>
+  <div class="cname">引力锚</div>
+  <div class="csub">采集后回血</div>
+  <div class="csig"><span class="med">锚</span></div>
+  <div class="cbody">回合结束时，若你本回合采集过，+1 星屑。</div>
+  <div class="ctip"><b>提示</b>必须采集过才生效——它在逼你每回合都落在有产出的星球上。</div>
+  <div class="cflavor">把锚钉进星球，星屑自己会靠过来。</div>
+  <div class="cfoot"><span class="cost">6 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-14</span><span class="tag">即时</span></div>
+  <div class="cname">生命蘑菇</div>
+  <div class="csub">立即 +3 星屑</div>
+  <div class="csig"><span class="med">菇</span></div>
+  <div class="cbody">建造时立刻获得 3 星屑，之后卡牌留在面前。</div>
+  <div class="ctip"><b>提示</b>当场回血 3 星屑，等于半枚大星，适合冲刺阶段补最后一脚。</div>
+  <div class="cflavor">吃下去，伤口结痂，口袋变沉。</div>
+  <div class="cfoot"><span class="cost">4 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-15</span><span class="tag">常驻</span></div>
+  <div class="cname">冰之花</div>
+  <div class="csub">突袭 +2 判定</div>
+  <div class="csig"><span class="med">冰</span></div>
+  <div class="cbody">你突袭库巴时，判定值 +2。</div>
+  <div class="ctip"><b>提示</b>配 2 件工具时，首次突袭成功率从 27.8% 拉到 58.3%。</div>
+  <div class="cflavor">库巴的火焰，也会结霜。</div>
+  <div class="cfoot"><span class="cost">5 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-16</span><span class="tag">一次性</span></div>
+  <div class="cname">星星弹弓</div>
+  <div class="csub">一次性瞬移</div>
+  <div class="csig"><span class="med">弓</span></div>
+  <div class="cbody">一次性：花 1 AP 直接跳到任意星球，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>跨半张星图只要 1 AP，专治「被孤立在孤岛上」。</div>
+  <div class="cflavor">瞄准天空，然后放手。</div>
+  <div class="cfoot"><span class="cost">6 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-17</span><span class="tag">常驻</span></div>
+  <div class="cname">罗塞塔星图</div>
+  <div class="csub">宝藏二选一</div>
+  <div class="csig"><span class="med">图</span></div>
+  <div class="cbody">你抽宝藏卡时多抽 1 张，选 1 张结算，其余放回牌堆底。</div>
+  <div class="ctip"><b>提示</b>把抽到黑洞的概率压掉一半，是赌宝藏最便宜的保险。</div>
+  <div class="cflavor">她把银河折成一张纸给你看。</div>
+  <div class="cfoot"><span class="cost">7 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+<div class="card tool">
+  <div class="chead"><span class="cnum">T-18</span><span class="tag">常驻</span></div>
+  <div class="cname">彗星勋章</div>
+  <div class="csub">同星球采两次</div>
+  <div class="csig"><span class="med">彗</span></div>
+  <div class="cbody">你可以在同一回合对同一星球采集 2 次（丰饶轨照扣）。</div>
+  <div class="ctip"><b>提示</b>同回合采两次，等于把一颗 3 引力星球当场变现 6 星屑。</div>
+  <div class="cflavor">一道光划过，同一颗星球可以再采一次。</div>
+  <div class="cfoot"><span class="cost">9 星屑</span><span class="ctype">工具卡</span></div>
+</div>
+</div>
+</section><section class="page ">
+<h2 class="ph sm">爪牙卡 · 第一组（M-01 ~ M-09）</h2><div class="grid">
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-01</span></div>
+  <div class="cname">栗宝宝</div>
+  <div class="csub">踩一下</div>
+  <div class="csig"><span class="med">栗</span></div>
+  <div class="cbody">采集者失去 1 星屑，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>成本 1 星屑，收益 1 星屑加对手 1 AP。亏的是节奏，不是钱。</div>
+  <div class="cflavor">它只是走过来，你就掉了一枚星屑。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-02</span></div>
+  <div class="cname">铁锤兄弟</div>
+  <div class="csub">重击</div>
+  <div class="csig"><span class="med">锤</span></div>
+  <div class="cbody">采集者失去 2 星屑，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>唯一能净赚 1 星屑的爪牙，放在 P2、P5 这类必去星球上。</div>
+  <div class="cflavor">两下。它只用两下。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-03</span></div>
+  <div class="cname">库巴雕像</div>
+  <div class="csub">封采集</div>
+  <div class="csig"><span class="med">像</span></div>
+  <div class="cbody">本次采集完全无效（丰饶轨仍然 -1），然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>不扣分但浪费对手 1 AP 与 1 格丰饶轨，后期特别毒。</div>
+  <div class="cflavor">石头不会动，但它会挡路。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-04</span></div>
+  <div class="cname">电球</div>
+  <div class="csub">带电栅栏</div>
+  <div class="csig"><span class="med">电</span></div>
+  <div class="cbody">进入此星球的玩家额外支付 1 AP，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>放在断崖另一侧，等于给对手再加一道墙。</div>
+  <div class="cflavor">噼啪。路变长了。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-05</span></div>
+  <div class="cname">幽灵</div>
+  <div class="csub">缠住</div>
+  <div class="csig"><span class="med">幽</span></div>
+  <div class="cbody">采集者本回合不能再采集，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>封锁整回合采集，伤害最高，但对手可以绕开不踩。</div>
+  <div class="cflavor">它笑着穿过你的采集袋。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-06</span></div>
+  <div class="cname">大嘴花</div>
+  <div class="csub">反哺</div>
+  <div class="csig"><span class="med">花</span></div>
+  <div class="cbody">采集者失去 1 星屑，放置此卡的玩家获得 1 星屑，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>自己回 1 星屑，等于零成本放置——最划算的一张。</div>
+  <div class="cflavor">它吃了你的，也吐给了放它的人。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-07</span></div>
+  <div class="cname">栗宝宝</div>
+  <div class="csub">踩一下</div>
+  <div class="csig"><span class="med">栗</span></div>
+  <div class="cbody">采集者失去 1 星屑，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>成本 1 星屑，收益 1 星屑加对手 1 AP。亏的是节奏，不是钱。</div>
+  <div class="cflavor">它只是走过来，你就掉了一枚星屑。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-08</span></div>
+  <div class="cname">铁锤兄弟</div>
+  <div class="csub">重击</div>
+  <div class="csig"><span class="med">锤</span></div>
+  <div class="cbody">采集者失去 2 星屑，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>唯一能净赚 1 星屑的爪牙，放在 P2、P5 这类必去星球上。</div>
+  <div class="cflavor">两下。它只用两下。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-09</span></div>
+  <div class="cname">库巴雕像</div>
+  <div class="csub">封采集</div>
+  <div class="csig"><span class="med">像</span></div>
+  <div class="cbody">本次采集完全无效（丰饶轨仍然 -1），然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>不扣分但浪费对手 1 AP 与 1 格丰饶轨，后期特别毒。</div>
+  <div class="cflavor">石头不会动，但它会挡路。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+</div>
+</section><section class="page ">
+<h2 class="ph sm">爪牙卡 · 第二组（M-10 ~ M-12）</h2><div class="grid">
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-10</span></div>
+  <div class="cname">电球</div>
+  <div class="csub">带电栅栏</div>
+  <div class="csig"><span class="med">电</span></div>
+  <div class="cbody">进入此星球的玩家额外支付 1 AP，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>放在断崖另一侧，等于给对手再加一道墙。</div>
+  <div class="cflavor">噼啪。路变长了。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-11</span></div>
+  <div class="cname">幽灵</div>
+  <div class="csub">缠住</div>
+  <div class="csig"><span class="med">幽</span></div>
+  <div class="cbody">采集者本回合不能再采集，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>封锁整回合采集，伤害最高，但对手可以绕开不踩。</div>
+  <div class="cflavor">它笑着穿过你的采集袋。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+<div class="card minion">
+  <div class="chead"><span class="cnum">M-12</span></div>
+  <div class="cname">大嘴花</div>
+  <div class="csub">反哺</div>
+  <div class="csig"><span class="med">花</span></div>
+  <div class="cbody">采集者失去 1 星屑，放置此卡的玩家获得 1 星屑，然后弃掉此卡。</div>
+  <div class="ctip"><b>提示</b>自己回 1 星屑，等于零成本放置——最划算的一张。</div>
+  <div class="cflavor">它吃了你的，也吐给了放它的人。</div>
+  <div class="cfoot"><span class="ctype">爪牙卡</span></div>
+</div>
+</div>
+<div class="filler">
+  <h3>爪牙卡怎么用</h3>
+  <p><strong>① 放置：</strong>轮到自己时支付 <strong>1 AP + 1 星屑</strong>，把 1 张爪牙卡<strong>面朝下</strong>放在任意星球上（也可以放自己脚下虚张声势）。每颗星球最多同时存在 1 张爪牙卡。</p>
+  <p><strong>② 触发：</strong>有玩家在该星球<strong>采集或进入</strong>时（按卡面文字），立刻翻开并结算，然后弃掉该卡。触发是<strong>被动</strong>的——你没得选。</p>
+  <p><strong>③ 侦察：</strong>任何玩家花 1 AP 可以「侦察」一颗星球的爪牙卡，秘密查看后放回原位。不上钩的人，也能逼对手白扔一张牌。</p>
+  <p><strong>④ 回收：</strong>若爪牙卡在游戏结束时仍未触发，放置者把它收回——但 1 星屑不退。</p>
+</div>
+<h3 class="sh">爪牙最佳投放位置</h3>
+<table class="tbl compact">
+  <tr><th>爪牙</th><th>最该放在</th><th>为什么</th></tr>
+  <tr><td><strong>栗宝宝</strong></td><td>P5 熔岩要塞</td><td>全场产出最高的必去点，1 星屑稳赚</td></tr>
+  <tr><td><strong>铁锤兄弟</strong></td><td>P2 蜂巢银河</td><td>孤岛进出都贵，受害者不会为躲牌绕路</td></tr>
+  <tr><td><strong>库巴雕像</strong></td><td>丰饶轨只剩 1 格的星球</td><td>让他白费最后那一格，节奏伤害最大</td></tr>
+  <tr><td><strong>电球</strong></td><td>P8 玩具箱（通往 P9 的门口）</td><td>断崖之外再加 1 AP，突袭计划直接破产</td></tr>
+  <tr><td><strong>幽灵</strong></td><td>对手脚下</td><td>掐掉他这一轮全部采集，最直接的封锁</td></tr>
+  <tr><td><strong>大嘴花</strong></td><td>任意</td><td>自己回 1 星屑，等于零成本，随便放不亏</td></tr>
+</table>
+<div class="filler">
+  <h3>卡背与收纳</h3>
+  <p>本页 12 张爪牙卡<strong>不需要印卡背</strong>：暗置时把卡面朝下即可，卡背留白反而不易与明牌混淆。若想统一手感，可在背面刷一层纯深红卡纸再黏合。</p>
+  <p>收纳建议：工具 / 爪牙 / 宝藏 / 事件四叠分别用橡皮筋束好，标注在侧面；星图对折放进 A4 文件袋，开箱 2 分钟即可开局。</p>
+</div>
+</section><section class="page ">
+<h2 class="ph sm">宝藏卡 · 第一组（S-01 ~ S-09）</h2><div class="grid">
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-01</span></div>
+  <div class="cname">大星碎片</div>
+  <div class="csub">立即 +1 大星</div>
+  <div class="csig"><span class="med">星</span></div>
+  <div class="cbody">你立刻获得 1 枚大星标记。</div>
+  <div class="ctip"><b>提示</b>抽到就是净赚 1 大星，这是高引力星球的头奖。</div>
+  <div class="cflavor">碎片拼起来的时候，会有钟声。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-02</span></div>
+  <div class="cname">星屑雨</div>
+  <div class="csub">立即 +4 星屑</div>
+  <div class="csig"><span class="med">雨</span></div>
+  <div class="cbody">你立刻获得 4 星屑。</div>
+  <div class="ctip"><b>提示</b>4 星屑够换三分之二枚大星，比多数工具更直接。</div>
+  <div class="cflavor">抬头，张开袋子。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-03</span></div>
+  <div class="cname">蘑菇云</div>
+  <div class="csub">本回合 +1 AP</div>
+  <div class="csig"><span class="med">云</span></div>
+  <div class="cbody">本回合你立刻多执行 1 个行动。</div>
+  <div class="ctip"><b>提示</b>多 1 AP，可以立刻再采一次，或跨一道断崖逃出去。</div>
+  <div class="cflavor">云里多出一小段时间。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-04</span></div>
+  <div class="cname">大星碎片</div>
+  <div class="csub">立即 +1 大星</div>
+  <div class="csig"><span class="med">星</span></div>
+  <div class="cbody">你立刻获得 1 枚大星标记。</div>
+  <div class="ctip"><b>提示</b>抽到就是净赚 1 大星，这是高引力星球的头奖。</div>
+  <div class="cflavor">碎片拼起来的时候，会有钟声。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-05</span></div>
+  <div class="cname">星屑雨</div>
+  <div class="csub">立即 +4 星屑</div>
+  <div class="csig"><span class="med">雨</span></div>
+  <div class="cbody">你立刻获得 4 星屑。</div>
+  <div class="ctip"><b>提示</b>4 星屑够换三分之二枚大星，比多数工具更直接。</div>
+  <div class="cflavor">抬头，张开袋子。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-06</span></div>
+  <div class="cname">罗塞塔的祝福</div>
+  <div class="csub">免费建工具</div>
+  <div class="csig"><span class="med">祝</span></div>
+  <div class="cbody">免费建造 1 件成本不超过 6 星屑的工具。</div>
+  <div class="ctip"><b>提示</b>白拿一件工具，等于省下 4-6 星屑；优先挑云朵帽。</div>
+  <div class="cflavor">她说：这次不算你的钱。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-07</span></div>
+  <div class="cname">大星碎片</div>
+  <div class="csub">立即 +1 大星</div>
+  <div class="csig"><span class="med">星</span></div>
+  <div class="cbody">你立刻获得 1 枚大星标记。</div>
+  <div class="ctip"><b>提示</b>抽到就是净赚 1 大星，这是高引力星球的头奖。</div>
+  <div class="cflavor">碎片拼起来的时候，会有钟声。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-08</span></div>
+  <div class="cname">星屑雨</div>
+  <div class="csub">立即 +4 星屑</div>
+  <div class="csig"><span class="med">雨</span></div>
+  <div class="cbody">你立刻获得 4 星屑。</div>
+  <div class="ctip"><b>提示</b>4 星屑够换三分之二枚大星，比多数工具更直接。</div>
+  <div class="cflavor">抬头，张开袋子。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-09</span></div>
+  <div class="cname">蘑菇云</div>
+  <div class="csub">本回合 +1 AP</div>
+  <div class="csig"><span class="med">云</span></div>
+  <div class="cbody">本回合你立刻多执行 1 个行动。</div>
+  <div class="ctip"><b>提示</b>多 1 AP，可以立刻再采一次，或跨一道断崖逃出去。</div>
+  <div class="cflavor">云里多出一小段时间。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+</div>
+</section><section class="page ">
+<h2 class="ph sm">宝藏卡 · 第二组（S-10 ~ S-12）</h2><div class="grid">
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-10</span></div>
+  <div class="cname">罗塞塔的祝福</div>
+  <div class="csub">免费建工具</div>
+  <div class="csig"><span class="med">祝</span></div>
+  <div class="cbody">免费建造 1 件成本不超过 6 星屑的工具。</div>
+  <div class="ctip"><b>提示</b>白拿一件工具，等于省下 4-6 星屑；优先挑云朵帽。</div>
+  <div class="cflavor">她说：这次不算你的钱。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-11</span></div>
+  <div class="cname">黑洞</div>
+  <div class="csub">陷阱！</div>
+  <div class="csig"><span class="med">洞</span></div>
+  <div class="cbody">你失去 2 星屑。这也是宝藏——宇宙从不偏心。</div>
+  <div class="ctip"><b>提示</b>抽到就亏 2 星屑。高引力星球的高产出，风险就藏在这。</div>
+  <div class="cflavor">宝藏也会咬人。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+<div class="card treasure">
+  <div class="chead"><span class="cnum">S-12</span></div>
+  <div class="cname">黑洞</div>
+  <div class="csub">陷阱！</div>
+  <div class="csig"><span class="med">洞</span></div>
+  <div class="cbody">你失去 2 星屑。这也是宝藏——宇宙从不偏心。</div>
+  <div class="ctip"><b>提示</b>抽到就亏 2 星屑。高引力星球的高产出，风险就藏在这。</div>
+  <div class="cflavor">宝藏也会咬人。</div>
+  <div class="cfoot"><span class="ctype">宝藏卡</span></div>
+</div>
+</div>
+<div class="filler">
+  <h3>什么时候抽宝藏</h3>
+  <p>当你在<strong>引力 3 的星球</strong>（P2 蜂巢银河、P5 熔岩要塞、P9 库巴旗舰）完成一次采集时，立刻抽 1 张宝藏卡并结算。每回合<strong>最多抽 1 张</strong>，与采集次数无关。</p>
+  <p>牌堆抽空后，把弃牌堆洗匀作为新牌堆继续抽。宝藏卡里既有「大星碎片」这种一步登天的奖励，也有「黑洞」这种当场扣分的陷阱——这正是高引力星球的风险定价：<strong>产出 3 星屑的地方，也最容易踩雷。</strong></p>
+  <h3>牌面速览</h3>
+  <p>大星碎片 ×3（+1 大星）· 星屑雨 ×3（+4 星屑）· 蘑菇云 ×2（+1 AP）· 罗塞塔的祝福 ×2（免费建工具）· 黑洞 ×2（-2 星屑）</p>
+</div>
+<h3 class="sh">宝藏牌堆的价值表</h3>
+<table class="tbl compact">
+  <tr><th>卡牌</th><th>张数</th><th>折算星屑</th><th>说明</th></tr>
+  <tr><td>大星碎片</td><td class="c">3</td><td class="c">+6 × 3</td><td>1 大星按 6 星屑折算，是牌堆里的头奖</td></tr>
+  <tr><td>星屑雨</td><td class="c">3</td><td class="c">+4 × 3</td><td>直接进账，可立刻参与兑换</td></tr>
+  <tr><td>罗塞塔的祝福</td><td class="c">2</td><td class="c">+5 × 2</td><td>免费工具，按中位成本折算</td></tr>
+  <tr><td>蘑菇云</td><td class="c">2</td><td class="c">+2 × 2</td><td>1 AP 大约值 2 星屑</td></tr>
+  <tr><td>黑洞</td><td class="c">2</td><td class="c">-2 × 2</td><td>唯一一张会咬人的宝藏</td></tr>
+  <tr><td><strong>合计</strong></td><td class="c"><strong>12</strong></td><td class="c"><strong>约 +40</strong></td><td>平均每抽 ≈ <strong>+3.3 星屑</strong></td></tr>
+</table>
+<p class="tiny-note">※ 也就是说：每在引力 3 星球采一次，长期收益约多出半个大星的三分之一。这也是为什么 P2 / P5 / P9 值得为它多花 1-2 AP——高引力星球的真正价值不在 3 星屑，而在这叠牌。</p>
+</section><section class="page ">
+<h2 class="ph sm">事件卡 · 第一组（E-01 ~ E-09）</h2><div class="grid">
+<div class="card event">
+  <div class="chead"><span class="cnum">E-01</span></div>
+  <div class="cname">彗星掠过</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">彗</span></div>
+  <div class="cbody">本回合每次采集 +1 星屑。</div>
+  <div class="ctip"><b>提示</b>本回合每次采集 +1，连采两次的人吃得最多。</div>
+  <div class="cflavor">尾迹扫过环带，星屑更亮了一分。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-02</span></div>
+  <div class="cname">星星雨</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">雨</span></div>
+  <div class="cbody">所有玩家立刻 +2 星屑。</div>
+  <div class="ctip"><b>提示</b>人人 +2，但对落后玩家更值钱——它按人头平均分配。</div>
+  <div class="cflavor">整片银河下了一场光。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-03</span></div>
+  <div class="cname">引力风暴</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">风</span></div>
+  <div class="cbody">本回合所有移动固定花 2 AP（火花陀螺无效）。</div>
+  <div class="ctip"><b>提示</b>扎在孤岛的人最痛，本来 1 AP 的路直接变 2 AP。</div>
+  <div class="cflavor">每一步都像在爬坡。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-04</span></div>
+  <div class="cname">库巴巡视</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">巡</span></div>
+  <div class="cbody">本回合在引力 3 星球采集 -1 星屑。</div>
+  <div class="ctip"><b>提示</b>本回合别去 P2 / P5 / P9 硬采，1 星屑说没就没。</div>
+  <div class="cflavor">他的阴影压在高引力星球上。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-05</span></div>
+  <div class="cname">时间裂隙</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">隙</span></div>
+  <div class="cbody">本回合所有玩家 +1 AP。</div>
+  <div class="ctip"><b>提示</b>多 1 AP 等于多一个行动。攒着星屑等这一刻最划算。</div>
+  <div class="cflavor">多出来的一点点时间，最值钱。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-06</span></div>
+  <div class="cname">丰饶之潮</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">潮</span></div>
+  <div class="cbody">所有星球丰饶轨 +1 格（上限 3）。</div>
+  <div class="ctip"><b>提示</b>所有星球回血，正好在被抢空之后救急。</div>
+  <div class="cflavor">星球重新长出星屑。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-07</span></div>
+  <div class="cname">陨石雨</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">陨</span></div>
+  <div class="cbody">在引力 3 星球的玩家各失去 1 星屑。</div>
+  <div class="ctip"><b>提示</b>站在高引力星球的人各掉 1，是天然的再平衡器。</div>
+  <div class="cflavor">站在高处的人，最先挨砸。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-08</span></div>
+  <div class="cname">罗塞塔的钟声</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">钟</span></div>
+  <div class="cbody">本回合兑换大星只要 5 星屑。</div>
+  <div class="ctip"><b>提示</b>六变五。手上攒 10 星屑的人，本回合能一次换两枚。</div>
+  <div class="cflavor">今天，六变成五。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-09</span></div>
+  <div class="cname">星尘商队</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">商</span></div>
+  <div class="cbody">本回合建造工具 -2 星屑（最低 1）。</div>
+  <div class="ctip"><b>提示</b>工具打折，本回合不造就再等一轮。</div>
+  <div class="cflavor">商队路过，工具打折。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+</div>
+</section><section class="page ">
+<h2 class="ph sm">事件卡 · 第二组（E-10 ~ E-12）</h2><div class="grid">
+<div class="card event">
+  <div class="chead"><span class="cnum">E-10</span></div>
+  <div class="cname">幽灵舰队</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">舰</span></div>
+  <div class="cbody">本回合不能移动，只能采集、建造、兑换。</div>
+  <div class="ctip"><b>提示</b>不能移动，就在原地采。提前踩好位置的人赚。</div>
+  <div class="cflavor">船停在原地，帆自己在动。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-11</span></div>
+  <div class="cname">彩虹桥</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">桥</span></div>
+  <div class="cbody">本回合所有移动只要 1 AP，且无视断崖。</div>
+  <div class="ctip"><b>提示</b>断崖全免费。谁离 P2 / P9 近，谁笑得最开心。</div>
+  <div class="cflavor">一步跨过整条断崖。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+<div class="card event">
+  <div class="chead"><span class="cnum">E-12</span></div>
+  <div class="cname">库巴的挑战</div>
+  <div class="csub">本回合全局生效</div>
+  <div class="csig"><span class="med">挑</span></div>
+  <div class="cbody">本回合突袭判定 +2。</div>
+  <div class="ctip"><b>提示</b>突袭判定 +2，配合冰之花等于 2 件工具当 4 件用。</div>
+  <div class="cflavor">他今天心情好，让你多带两把武器。</div>
+  <div class="cfoot"><span class="ctype">事件卡</span></div>
+</div>
+</div>
+<div class="filler">
+  <h3>事件卡的使用节奏</h3>
+  <p>每回合开始时，由<strong>本回合起始玩家</strong>翻开 1 张事件卡，大声读出效果，本回合全场生效；回合结束时弃掉。起始玩家每回合顺时针轮换。</p>
+  <p>牌堆抽空即把弃牌堆洗回。<strong>第 12 回合结束后不再翻牌</strong>，直接进入终局结算。</p>
+  <h3>为什么要有事件</h3>
+  <p>事件让"每回合都长一样"的采集节奏产生波动：「引力风暴」惩罚无脑扎营，「时间裂隙」奖励手里有牌的人，「罗塞塔的钟声」会突然让所有人一起兑换大星。它同时是落后玩家的缓冲带——你永远不知道下一张牌会不会把领先者拽下来。</p>
+  <h3>新手提醒</h3>
+  <p>事件是<strong>全局的</strong>，不是只对翻牌人生效。看到「彩虹桥」时，别急着庆祝——对手也能一步跨过断崖。</p>
+</div>
+<h3 class="sh">事件影响力度排序</h3>
+<table class="tbl compact">
+  <tr><th>档位</th><th>事件卡</th><th>影响</th></tr>
+  <tr><td>决定性</td><td>时间裂隙 · 罗塞塔的钟声 · 彩虹桥</td><td>直接改变本回合的行动总量或兑换成本，常决定一局胜负</td></tr>
+  <tr><td>强影响</td><td>彗星掠过 · 丰饶之潮 · 星尘商队 · 库巴的挑战</td><td>让"该做的事"在一回合内变便宜，抓住就是一两枚大星</td></tr>
+  <tr><td>再平衡</td><td>星星雨 · 陨石雨 · 库巴巡视</td><td>按人数或位置分摊，天然把领先者往下拽一点</td></tr>
+  <tr><td>微调</td><td>引力风暴 · 幽灵舰队</td><td>只改移动节奏，打乱扎营者的算盘</td></tr>
+</table>
+<p class="tiny-note">※ 一局 12 回合只会翻出 12 张事件卡，而牌堆正好 12 张——所以<strong>每一局都不会重复，也不会全部出现</strong>。这保证了每局的节奏都不一样。</p>
+</section><section class="page ">
+
+<h2 class="ph sm">玩家板 ×4 &nbsp;·&nbsp; 玩家棋子 ×4</h2>
+<div class="boards"><div class="pboard">
+  <div class="pb-title">玩家板 · 红 · 马力欧</div>
+  <div class="pb-row"><span class="pb-lab">星屑</span><span class="pb-boxes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pb-row"><span class="pb-lab">大星</span><span class="pb-boxes star"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pb-row"><span class="pb-lab">工具</span><span class="pb-slots">① ②</span></div>
+  <div class="pb-tip">6 星屑 → 1 大星 · 5 大星 → 获胜</div>
+</div>
+<div class="pboard">
+  <div class="pb-title">玩家板 · 蓝 · 路易吉</div>
+  <div class="pb-row"><span class="pb-lab">星屑</span><span class="pb-boxes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pb-row"><span class="pb-lab">大星</span><span class="pb-boxes star"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pb-row"><span class="pb-lab">工具</span><span class="pb-slots">① ②</span></div>
+  <div class="pb-tip">6 星屑 → 1 大星 · 5 大星 → 获胜</div>
+</div>
+<div class="pboard">
+  <div class="pb-title">玩家板 · 黄 · 碧奇</div>
+  <div class="pb-row"><span class="pb-lab">星屑</span><span class="pb-boxes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pb-row"><span class="pb-lab">大星</span><span class="pb-boxes star"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pb-row"><span class="pb-lab">工具</span><span class="pb-slots">① ②</span></div>
+  <div class="pb-tip">6 星屑 → 1 大星 · 5 大星 → 获胜</div>
+</div>
+<div class="pboard">
+  <div class="pb-title">玩家板 · 绿 · 耀西</div>
+  <div class="pb-row"><span class="pb-lab">星屑</span><span class="pb-boxes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pb-row"><span class="pb-lab">大星</span><span class="pb-boxes star"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="pb-row"><span class="pb-lab">工具</span><span class="pb-slots">① ②</span></div>
+  <div class="pb-tip">6 星屑 → 1 大星 · 5 大星 → 获胜</div>
+</div></div>
+<div class="pawns"><div class="pawn-wrap">
+  <div class="pawn" style="background:linear-gradient(165deg,#c0392b 0%,#7d1f16 100%)">
+    <span class="pawn-ch">马</span><span class="pawn-lab">马力欧</span>
+  </div>
+  <div class="ptab"><span></span><span></span></div>
+  <div class="pfoot">对折黏合 · 卡舌外折</div>
+</div>
+<div class="pawn-wrap">
+  <div class="pawn" style="background:linear-gradient(165deg,#2f6fb5 0%,#173a63 100%)">
+    <span class="pawn-ch">路</span><span class="pawn-lab">路易吉</span>
+  </div>
+  <div class="ptab"><span></span><span></span></div>
+  <div class="pfoot">对折黏合 · 卡舌外折</div>
+</div>
+<div class="pawn-wrap">
+  <div class="pawn" style="background:linear-gradient(165deg,#d4a017 0%,#8a6408 100%)">
+    <span class="pawn-ch">碧</span><span class="pawn-lab">碧奇</span>
+  </div>
+  <div class="ptab"><span></span><span></span></div>
+  <div class="pfoot">对折黏合 · 卡舌外折</div>
+</div>
+<div class="pawn-wrap">
+  <div class="pawn" style="background:linear-gradient(165deg,#2e8b57 0%,#17512f 100%)">
+    <span class="pawn-ch">耀</span><span class="pawn-lab">耀西</span>
+  </div>
+  <div class="ptab"><span></span><span></span></div>
+  <div class="pfoot">对折黏合 · 卡舌外折</div>
+</div></div>
+<p class="tiny-note">※ 棋子沿虚线对折黏合，底部两条卡舌外折 90° 即可自立；尺寸约 30 × 46 mm。不想剪裁可用任意同色小物件替代，规则不受影响。玩家板用于摆放星屑与大星，方便一眼看清进度。</p>
+
+<h3 class="sh">标记 · 打印后裁剪</h3>
+<div class="mk-block"><div class="mk-lab">大星标记 ×20 —— 每人 5 枚，凑齐即胜（建议黄色卡纸）</div><div class="mk-row"><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span><span class="mk star">★</span></div></div>
+<div class="mk-block"><div class="mk-lab">星屑标记 ×44 —— 1 枚 = 1 星屑（建议青色卡纸，与硬币区分）</div><div class="mk-row"><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span><span class="mk dust">星</span></div></div>
+<div class="mk-block"><div class="mk-lab">采集标记 ×10 —— 本回合已被采过的星球，放 1 枚在上面</div><div class="mk-row"><span class="mk tok">采</span><span class="mk tok">采</span><span class="mk tok">采</span><span class="mk tok">采</span><span class="mk tok">采</span><span class="mk tok">采</span><span class="mk tok">采</span><span class="mk tok">采</span><span class="mk tok">采</span><span class="mk tok">采</span></div></div>
+
+<h3 class="sh">突袭难度轨（放在 P9 旁边，随成功次数推进）</h3>
+<div class="raid-track">
+  <div class="raid-cell"><b>9</b><i>首次</i></div><div class="raid-cell"><b>11</b><i>第 2 次</i></div><div class="raid-cell"><b>13</b><i>第 3 次</i></div><div class="raid-cell"><b>15</b><i>第 4 次</i></div>
+  <div class="raid-note">
+    <p>突袭：站上 P9 库巴旗舰，花 <strong>2 AP</strong> 掷 2 骰，<strong>点数 + 已建工具数 ≥ 当前难度</strong> 即成功，得 1 大星。</p>
+    <p>每次<strong>有人</strong>成功，难度向右推进一格；推到 15 之后不再上涨。难度是全场共享的——第一个吃螃蟹的人最赚。</p>
+  </div>
+</div>
+<p class="tiny-note">※ 裁剪标记时留 1 mm 白边更好拿取；若嫌 44 枚星屑太多，可用硬币每枚算 1 星屑，本页只打印大星与采集标记即可。</p>
+</section><section class="page ">
+
+<h2 class="ph">规则速查 · 一页打完一局</h2>
+<div class="quick">
+  <div class="qbox">
+    <h3>回合流程</h3>
+    <ol>
+      <li>起始玩家翻 1 张<strong>事件卡</strong></li>
+      <li>每位玩家获得 <strong>3 AP</strong>（云朵帽 4 AP）</li>
+      <li>顺时针依次执行行动，顺序随意、可重复</li>
+      <li>全员行动完 → 若为偶数回合，所有星球<strong>丰饶轨 +1</strong></li>
+      <li>有人凑齐 <strong>5 大星</strong> → 立刻获胜</li>
+    </ol>
+  </div>
+  <div class="qbox">
+    <h3>六种行动</h3>
+    <ul>
+      <li><b>采集 1AP</b>：+引力值星屑，丰饶轨 -1</li>
+      <li><b>移动 1/2AP</b>：相邻星球；断崖 2AP</li>
+      <li><b>建造 1AP</b>：付星屑，工具常驻（上限 2 件）</li>
+      <li><b>兑换 1AP</b>：6 星屑 → 1 大星</li>
+      <li><b>突袭 2AP</b>：P9，2d6+工具数 ≥ 难度 → 1 大星</li>
+      <li><b>暗置 1AP+1星屑</b>：任意星球放 1 张爪牙</li>
+    </ul>
+  </div>
+  <div class="qbox">
+    <h3>三个数字记住就够</h3>
+    <p class="bignum">3 · 6 · 5</p>
+    <p><b>3</b> AP 一回合 · <b>6</b> 星屑一枚大星 · <b>5</b> 枚大星获胜</p>
+    <p class="tiny-note">引力差 ≥ 2 = 断崖，移动翻倍。就这么简单。</p>
+  </div>
+  <div class="qbox">
+    <h3>终局与平局</h3>
+    <ul>
+      <li>第 12 回合结束仍无人 5 大星 → 大星最多者胜</li>
+      <li>大星相同 → 星屑多者胜</li>
+      <li>仍相同 → 工具卡多者胜；再相同则共享胜利</li>
+    </ul>
+  </div>
+  <div class="qbox wide">
+    <h3>第一次玩，这样开局</h3>
+    <p>所有玩家从 <strong>P1 蘑菇王国港</strong>出发。第 1 回合建议：移动到 P2 蜂巢银河（断崖，2 AP）→ 采集（1 AP）拿 3 星屑并抽 1 张宝藏卡。第 2 回合离开孤岛同样要跨断崖，所以要想清楚：<strong>是留在孤岛连采三回合，还是早早转去中段抢 P4 / P7 的稳定产出</strong>。这一念之差，往往决定整局节奏。</p>
+  </div>
+  <div class="qbox wide">
+    <h3>三个新手最常踩的坑</h3>
+    <p><b>① 一路猛采不兑换。</b>星屑不换大星就是废纸。手上攒到 8 星屑还没换，等于白送对手半个回合。</p>
+    <p><b>② 工具买太晚。</b>第 5 回合之后买的工具，回本时间已经不够。要造就早造，别在收尾阶段才开始搭引擎。</p>
+    <p><b>③ 无视爪牙。</b>明知对手在 P5 暗置过卡还硬采，等于把 1 星屑亲手送人。花 1 AP 侦察，往往比硬吃一次便宜。</p>
+  </div>
+  <div class="qbox wide">
+    <h3>一局的典型节奏</h3>
+    <table class="tbl compact">
+      <tr><th>回合</th><th>所有人的共同动作</th><th>此刻该想什么</th></tr>
+      <tr><td class="c">1-3</td><td>抢 P2 / P5 孤岛，或稳扎 P4 / P7 中段</td><td>要不要现在就造第一件工具？</td></tr>
+      <tr><td class="c">4-6</td><td>第一枚大星到手；丰饶轨开始见底</td><td>继续稳妥换大星，还是赌一次突袭？</td></tr>
+      <tr><td class="c">7-9</td><td>暗置爪牙变多，同一颗星球开始抢</td><td>谁离 5 枚最近？要不要卡他脚下的星球？</td></tr>
+      <tr><td class="c">10-12</td><td>全员冲刺，事件卡左右胜负</td><td>手里星屑够不够一波连换两枚？</td></tr>
+    </table>
+  </div>
+</div>
+</section>
+</body>
+</html>

@@ -169,6 +169,7 @@ boardgames/
 | [魔法秘境：六道封印](category/strategy/hexed-six-seals/README.md) | 策略 | 2-4人 | 50-75分钟 | 中等偏难 |
 | [蓝色星原：奇波营地大作战](category/party/chibo-camp-rumble/README.md) | 派对 | 3-6人 | 20-40分钟 | 简单偏中 |
 | [伪钞：第三十号搜查](category/card/counterfeit-case-30/README.md) | 卡牌 | 3-5人 | 40-55分钟 | 中等 |
+| [超级马力欧银河：星屑回路](category/strategy/mario-galaxy-stardust-circuit/README.md) | 策略 | 1-4人 | 60-80分钟 | 中等偏难 |
 
 ## 添加新桌游
 
