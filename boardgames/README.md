@@ -172,6 +172,7 @@ boardgames/
 | [超级马力欧银河：星屑回路](category/strategy/mario-galaxy-stardust-circuit/README.md) | 策略 | 1-4人 | 60-80分钟 | 中等偏难 |
 | [饥饿游戏：收割夜](category/party/reaping-night/README.md) | 派对 | 4-8人 | 25-40分钟 | 简单 |
 | [鼠鼠奇旅：女巫的歌谣](category/cooperative/hela-mice-song/README.md) | 合作 | 2-4人 | 45-70分钟 | 中等偏难 |
+| [星布谷地：星街夜话](category/party/star-valley-night-market/README.md) | 派对 | 3-6人 | 30-45分钟 | 简单偏中 |
 
 ## 添加新桌游
 
