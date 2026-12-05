@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>异人之下：八奇技·夺炁 · 打印道具</title>
+<style>
+:root{
+  --paper:#f6f1e6; --ink:#1d1a16; --ink2:#4a443c; --red:#a83a2c; --gold:#b8892b;
+  --line:#c9bda6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#ded6c6; font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+}
+.page{
+  width:210mm; min-height:297mm; padding:9mm 10mm 12mm; margin:0 auto 6mm;
+  background:var(--paper); position:relative; overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.pfoot{
+  position:absolute; bottom:4mm; left:10mm; right:10mm; font-size:8pt;
+  color:#9a8f7c; border-top:.3mm solid var(--line); padding-top:1.4mm;
+  letter-spacing:.05em; text-align:right;
+}
+.h2{
+  font-size:13pt; letter-spacing:.12em; color:var(--red); font-weight:700;
+  border-left:1.6mm solid var(--red); padding-left:3mm; margin-bottom:2mm;
+}
+.lead{font-size:8.6pt; color:var(--ink2); line-height:1.6; margin-bottom:4mm}
+
+/* ---- 打印提示 ---- */
+.print-hint{
+  max-width:210mm; margin:0 auto 6mm; background:#fffbe9; border:.4mm solid var(--gold);
+  padding:4mm 6mm; font-size:10pt; line-height:1.7; font-family:inherit; color:#3d3527;
+}
+.print-hint strong{color:var(--red)}
+
+/* ---- 封面 ---- */
+.cover{height:265mm; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center}
+.cv-top{font-size:9pt; letter-spacing:.5em; color:var(--ink2); margin-bottom:6mm}
+.cv-title{font-size:52pt; letter-spacing:.18em; font-weight:700; line-height:1.1}
+.cv-sub{font-size:17pt; letter-spacing:.55em; color:var(--red); margin-top:3mm}
+.cv-en{font-size:8pt; letter-spacing:.42em; color:#8d8271; margin-top:4mm}
+.cv-line{width:70mm; height:.5mm; background:var(--red); margin:8mm 0 6mm}
+.cv-desc{font-size:10pt; line-height:2; color:var(--ink2)}
+.cv-badge{margin-top:8mm; font-size:9pt; letter-spacing:.2em; border:.4mm solid var(--red); color:var(--red); padding:1.8mm 7mm; border-radius:20mm}
+.cv-tbl{margin-top:8mm; border-collapse:collapse; font-size:8.4pt}
+.cv-tbl td{border:.3mm solid var(--line); padding:1.8mm 4mm; color:var(--ink2)}
+.cv-tbl td:nth-child(odd){background:#efe7d6; font-weight:700; color:var(--ink)}
+.cv-foot{margin-top:10mm; font-size:7.6pt; color:#8d8271; letter-spacing:.04em}
+
+/* ---- 通用盒子 ---- */
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:5mm}
+.box{border:.4mm solid var(--line); padding:4mm; background:#faf6ec}
+.box h3{font-size:9.4pt; color:var(--red); letter-spacing:.08em; margin:2mm 0 1.6mm}
+.box h3:first-child{margin-top:0}
+.box p{font-size:8.4pt; line-height:1.75; color:var(--ink2)}
+.ol,.ul{font-size:8.4pt; line-height:1.8; color:var(--ink2); padding-left:4.5mm}
+.tbl{width:100%; border-collapse:collapse; font-size:8pt; margin-top:1mm}
+.tbl th{background:#e8dfcb; padding:1.2mm 1.6mm; text-align:left; font-weight:700; border:.3mm solid var(--line)}
+.tbl td{padding:1.2mm 1.6mm; border:.3mm solid var(--line); color:var(--ink2)}
+.tbl.c td,.tbl.c th{text-align:center}
+.formula{
+  background:#1f1c18; color:#f2ead8; font-size:9pt; line-height:1.95; padding:3mm 4mm;
+  letter-spacing:.02em; border-radius:1mm;
+}
+.note{font-size:7.8pt; color:#8d8271; line-height:1.6; margin-top:1.5mm}
+
+
+.h3x{font-size:9.6pt; color:var(--red); letter-spacing:.1em; margin:7mm 0 2mm}
+.w8{font-size:7.8pt}
+.w8 td{padding:1.1mm 1.6mm}
+.w8 td b{color:var(--red)}
+
+/* ---- 玩家板 ---- */
+.boards .board{margin-bottom:6mm}
+.board{
+  width:190mm; height:120mm; border:.6mm solid var(--ink); background:#fbf7ed;
+  padding:4mm 5mm; position:relative;
+  background-image:linear-gradient(#00000008 1px, transparent 1px);
+  background-size:100% 6mm;
+}
+.bd-p{letter-spacing:.1em; color:var(--ink2)}
+.qi-ph{letter-spacing:.16em; font-weight:700}
+.qipage .lead{margin-bottom:2.2mm}
+.qipage .h2{margin-bottom:1.4mm}
+.bd-head{display:flex; justify-content:space-between; font-size:8.4pt; letter-spacing:.24em; color:var(--red); font-weight:700}
+.bd-arts{font-size:7.6pt; color:var(--ink2); margin-top:3mm}
+.slots{display:flex; gap:3mm; margin-top:1.4mm}
+.slots i{width:34mm; height:12mm; border:.4mm dashed var(--line); display:block; background:#f3ecdd}
+.bd-seq{font-size:7.6pt; color:var(--ink2); margin-top:5mm}
+.seq{display:flex; gap:4mm; margin-top:1.6mm; align-items:flex-end}
+.cells{display:flex; gap:1.6mm}
+.cell{
+  width:27mm; height:32mm; border:.5mm solid var(--ink); background:#fffdf6;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.4mm;
+}
+.cell-no{font-size:15pt; font-weight:700; color:var(--red); line-height:1}
+.cell-lb{font-size:7pt; color:#9a8f7c; letter-spacing:.2em}
+.cell.dark{border-style:dashed; background:#efe8d8}
+.cell.dark .cell-no{color:var(--ink2)}
+.adj{display:flex; gap:1.6mm; margin-top:1.2mm; font-size:6.6pt; color:#a09580}
+.adj span{width:27mm; text-align:center}
+.adj .adj-x{width:auto; margin-left:4mm; color:#b0a58f}
+.bd-hand{font-size:7.6pt; color:var(--ink2); margin-top:5mm}
+.hand{display:flex; gap:2mm; margin-top:1.4mm}
+.hand i{width:19mm; height:15mm; border:.4mm solid var(--line); background:#f7f1e3; display:block}
+.bd-foot{
+  position:absolute; bottom:4mm; left:5mm; right:5mm; font-size:7pt; color:#8d8271;
+  border-top:.3mm solid var(--line); padding-top:1.4mm; letter-spacing:.02em;
+}
+
+/* ---- 门派卡 90x70 ---- */
+.sch-grid{display:grid; grid-template-columns:repeat(2,90mm); gap:5mm 6mm; justify-content:center}
+.sch{
+  width:90mm; height:70mm; border:.5mm solid var(--ink); background:#fbf7ed;
+  padding:3.5mm 4mm; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.sch-icon{position:absolute; right:3mm; top:2mm; font-size:26pt; opacity:.16}
+.sch-name{font-size:15pt; font-weight:700; letter-spacing:.14em; color:var(--red)}
+.sch-cat{font-size:7.2pt; color:#9a8f7c; letter-spacing:.18em; margin-top:.6mm}
+.sch-eff{
+  font-size:7.8pt; line-height:1.7; color:var(--ink); margin-top:3mm;
+  background:#efe7d6; padding:2mm 2.4mm; border-left:1mm solid var(--gold);
+}
+.sch-note{font-size:7.2pt; color:var(--ink2); margin-top:2.4mm; line-height:1.6}
+
+/* ---- 奇技卡 88x110 ---- */
+.art-grid{display:grid; grid-template-columns:repeat(2,88mm); gap:6mm 6mm; justify-content:center}
+.art{
+  width:88mm; height:110mm; border:.5mm solid var(--ink); background:#fcf8ee;
+  display:flex; flex-direction:column; position:relative; overflow:hidden;
+}
+.art-band{
+  display:flex; justify-content:space-between; font-size:7pt; letter-spacing:.1em;
+  background:#1f1c18; color:#f2ead8; padding:1.4mm 3mm;
+}
+.art-name{font-size:19pt; font-weight:700; letter-spacing:.12em; text-align:center; margin-top:4mm; color:var(--red)}
+.art-src{font-size:7pt; color:#9a8f7c; text-align:center; letter-spacing:.1em; margin-top:1mm}
+.art-sec{
+  font-size:7.6pt; line-height:1.65; color:var(--ink2); margin:2.6mm 3.2mm 0;
+  padding-left:2.6mm; border-left:.7mm solid var(--line);
+}
+.art-sec b{display:block; font-size:6.8pt; color:var(--gold); letter-spacing:.24em; margin-bottom:.4mm}
+.art-star{position:absolute; bottom:2.6mm; left:0; right:0; text-align:center; font-size:9pt; color:var(--gold); letter-spacing:.12em}
+
+/* ---- 炁纹卡 60x84 ---- */
+.qi-grid{display:grid; grid-template-columns:repeat(3,60mm); gap:3mm; justify-content:center}
+.qi{
+  width:60mm; height:82mm; border:.4mm solid #2a251f; background:#fffdf6;
+  display:flex; flex-direction:column; position:relative; overflow:hidden;
+}
+.qi-band{display:flex; justify-content:space-between; align-items:center; padding:1.5mm 2.4mm; color:#fff; font-size:8.6pt; letter-spacing:.1em}
+.qi-no{font-size:6.2pt; opacity:.85}
+.qi-body{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1mm}
+.qi-val{font-size:40pt; font-weight:700; line-height:1; color:#241f19; font-family:"Songti SC","STSong",serif}
+.qi-unit{font-size:6.6pt; letter-spacing:.34em; color:#9a8f7c}
+.qi-dots{display:flex; gap:1.6mm; margin-top:2mm}
+.qi-dots i{width:2.6mm; height:2.6mm; border-radius:50%; display:block; border:.3mm solid #b9ad95}
+.qi-dots i.on{background:#241f19; border-color:#241f19}
+.qi-dots i.off{background:transparent}
+.qi-tip{
+  font-size:6.4pt; line-height:1.5; text-align:center; padding:1.8mm 2mm; color:#4a443c;
+  border-top:.3mm dashed #cfc3ab; min-height:12mm; display:flex; align-items:center; justify-content:center;
+}
+.qi-yang .qi-band{background:#b23a2e}
+.qi-yin .qi-band{background:#3b3050}
+.qi-feng .qi-band{background:#2f7a6b}
+.qi-lei .qi-band{background:#5b3f8c}
+.qi-tu .qi-band{background:#9c7434}
+.qi-yang .qi-val{color:#8f2c22}
+.qi-yin .qi-val{color:#2c2440}
+.qi-feng .qi-val{color:#226054}
+.qi-lei .qi-val{color:#452f6e}
+.qi-tu .qi-val{color:#7d5c26}
+
+/* ---- 劫数卡 63x88 ---- */
+.jie-grid{display:grid; grid-template-columns:repeat(2,63mm); gap:5mm 6mm; justify-content:center}
+.jie{
+  width:63mm; height:80mm; border:.4mm solid #2a251f; background:#fffdf6; padding:2.6mm 3mm;
+  position:relative; overflow:hidden;
+}
+.jie-band{font-size:6.4pt; letter-spacing:.14em; color:#9a8f7c; border-bottom:.3mm solid var(--line); padding-bottom:1.2mm}
+.jie-icon{font-size:22pt; text-align:center; margin-top:5mm; opacity:.9}
+.jie-name{font-size:12pt; font-weight:700; letter-spacing:.1em; text-align:center; color:var(--red); margin-top:2mm}
+.jie-eff{font-size:7.4pt; line-height:1.7; color:var(--ink2); margin-top:3mm; text-align:center}
+
+/* ---- 天师符 ---- */
+.tok-grid{display:grid; grid-template-columns:repeat(8,22mm); gap:2.4mm; justify-content:center; margin-top:2mm}
+.tok{
+  width:22mm; height:22mm; border-radius:50%; border:.4mm solid var(--red);
+  background:radial-gradient(circle at 35% 30%, #fdf6e6, #efe0c2);
+  display:flex; align-items:center; justify-content:center; position:relative;
+}
+.tok::after{content:""; position:absolute; inset:1.8mm; border:.3mm solid #c9a227; border-radius:50%}
+.tok span{font-size:11pt; font-weight:700; color:var(--red); letter-spacing:.1em; z-index:1}
+.big-tok-wrap{display:flex; align-items:center; gap:8mm; margin-top:10mm; padding-left:6mm}
+.big-tok{
+  width:44mm; height:44mm; border-radius:50%; border:.6mm solid var(--ink);
+  background:radial-gradient(circle at 35% 30%, #fdf6e6, #e9d9b8);
+  display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+}
+.bt-in{text-align:center; font-size:12pt; font-weight:700; letter-spacing:.1em; color:var(--red)}
+.bt-in span{display:block; font-size:6.4pt; color:#8d8271; letter-spacing:.2em; margin-top:1mm; font-weight:400}
+
+
+.tok5-lab{font-size:8.6pt; color:var(--ink2); margin:9mm 0 2.6mm; padding-left:6mm; letter-spacing:.04em}
+.tok5-grid{display:grid; grid-template-columns:repeat(6,30mm); gap:4mm; justify-content:center}
+.tok5{
+  width:30mm; height:30mm; border-radius:50%; border:.5mm solid var(--gold);
+  background:radial-gradient(circle at 35% 30%, #fdf6e6, #ead9b4);
+  display:flex; align-items:center; justify-content:center; position:relative;
+}
+.tok5::after{content:""; position:absolute; inset:2.4mm; border:.3mm solid var(--red); border-radius:50%}
+.tok5 span{font-size:15pt; font-weight:700; color:var(--gold); z-index:1; letter-spacing:.02em}
+
+/* ---- 速查卡 88x120 ---- */
+.qk-grid{display:grid; grid-template-columns:repeat(2,88mm); gap:6mm; justify-content:center}
+.qk{
+  width:88mm; height:120mm; border:.5mm solid var(--ink); background:#fcf8ee;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.qk-t{
+  background:#1f1c18; color:#f2ead8; font-size:9pt; letter-spacing:.2em;
+  text-align:center; padding:1.8mm 0;
+}
+.qk-b{flex:1; padding:3mm 3.4mm; font-size:7.4pt; line-height:1.55; color:var(--ink2)}
+.qk-b b{
+  display:block; color:var(--red); font-size:7pt; letter-spacing:.22em;
+  margin:2mm 0 .4mm; border-bottom:.3mm solid #e2d7c0; padding-bottom:.4mm;
+}
+.qk-b b:first-child{margin-top:0}
+.qk-f{font-size:6.6pt; color:#8d8271; text-align:center; padding:1.6mm 0; border-top:.3mm solid var(--line)}
+
+
+/* ---- 卡面细节：内框与气质句 ---- */
+.qi-body{position:relative}
+.qi::before{
+  content:""; position:absolute; left:2.6mm; right:2.6mm; top:11.5mm; bottom:13.5mm;
+  border:.25mm solid rgba(35,30,24,.13); pointer-events:none;
+}
+.qi-val,.qi-unit,.qi-dots{position:relative; z-index:1}
+.qi-val{font-size:44pt}
+.qi-tip{min-height:11mm; position:relative; z-index:1}
+
+.art::before{
+  content:""; position:absolute; left:2.2mm; right:2.2mm; top:7.4mm; bottom:9.5mm;
+  border:.25mm solid rgba(35,30,24,.10); pointer-events:none;
+}
+.art-sec{font-size:8.2pt; line-height:1.72; position:relative; z-index:1}
+.art-sec b{font-size:7pt}
+.art-flavor{
+  position:absolute; left:0; right:0; bottom:7.6mm; text-align:center;
+  font-size:8.6pt; color:#9a7f4e; letter-spacing:.08em; z-index:1;
+}
+.art-star{bottom:2.4mm; z-index:1}
+
+/* ---- 打印 ---- */
+@media print{
+  *{
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body{background:#fff}
+  .page{margin:0; box-shadow:none; page-break-after:always; break-after:page}
+  .page:last-child{page-break-after:auto; break-after:auto}
+  .print-hint{display:none}
+  .no-print{display:none}
+}
+@page{size:A4; margin:0}
+</style>
+</head>
+<body>
+<div class="print-hint">
+  <strong>⚠️ 重要打印提示：</strong>
+  <ul style="margin-left:5mm;line-height:1.8">
+    <li>使用 <strong>A4 纸张</strong>打印，边距设为<strong>「无」或「最小」</strong>，缩放 <strong>100%（不要「适合页面」）</strong>。</li>
+    <li>在打印对话框中，务必<strong>勾选「背景图形」/「打印背景颜色和图像」</strong>，否则所有色带和符箓底色都会消失。</li>
+    <li>建议使用 <strong>200g 以上卡纸</strong>打印卡牌与玩家板；普通 A4 纸会透色、也立不起来。</li>
+    <li>卡牌沿边框裁剪即可，卡面已留 2mm 白边，塑封或装卡套后手感更接近正式桌游。</li>
+    <li>共 18 页：可只打印需要的页（如先打 08-14 页的炁纹卡）。</li>
+  </ul>
+</div>
+<section class="page cover">
+<div class="cover">
+  <div class="cv-top">同人桌游 · 卡牌类 · 2-4 人</div>
+  <h1 class="cv-title">异人之下</h1>
+  <div class="cv-sub">八 奇 技 · 夺 炁</div>
+  <div class="cv-en">YIREN &nbsp;·&nbsp; EIGHT ARTS</div>
+  <div class="cv-line"></div>
+  <p class="cv-desc">罗天大醮再开。三场擂台，五格炁纹，八门绝学。<br>谁先拼出纹样，谁就参悟奇技；谁的炁更盛，谁就拿到天师符。</p>
+  <div class="cv-badge">打印清单 · 共 18 页</div>
+  <table class="cv-tbl">
+    <tr><td>炁纹卡</td><td>60 张（第 08-14 页）</td><td>八奇技卡</td><td>8 张（第 06-07 页）</td></tr>
+    <tr><td>门派卡</td><td>6 张（第 05 页）</td><td>玩家板</td><td>4 块（第 03-04 页）</td></tr>
+    <tr><td>劫数卡</td><td>12 张（第 15-16 页）</td><td>天师符</td><td>40 枚 + 5符×6（第 17 页）</td></tr>
+    <tr><td>速查卡</td><td>4 张（第 18 页）</td><td>起始标记</td><td>1 枚（第 17 页）</td></tr>
+  </table>
+  <div class="cv-foot">规则全文见 README.md ｜ 建议 200g 以上卡纸打印 ｜ 打印时务必勾选「背景图形」</div>
+</div>
+<div class="pfoot"></div>
+</section>
+<section class="page ">
+<h2 class="h2">游戏总览 · 一页看懂怎么玩</h2>
+<div class="grid2">
+  <div class="box">
+    <h3>你要做的事</h3>
+    <p>在自己面前 5 个明格里摆「炁纹卡」，把某个八奇技的纹样拼出来，就能把它收进怀里。三场擂台后，天师符最多的人赢。</p>
+    <h3>每手 3 步</h3>
+    <ol class="ol">
+      <li><b>补息</b>：手牌 &lt; 3 → 补到 3（免费）</li>
+      <li><b>行炁</b>（选 1）：布纹 / 藏纹 / 调息 / 易位 / 参悟</li>
+      <li><b>理牌</b>：手牌 &gt; 8 → 弃到上限</li>
+    </ol>
+    <h3>五个行动</h3>
+    <table class="tbl">
+      <tr><th>行动</th><th>做什么</th></tr>
+      <tr><td>布纹</td><td>打 1 张到任意空明格</td></tr>
+      <tr><td>藏纹</td><td>盖 1 张到暗格（每场 1 次）</td></tr>
+      <tr><td>调息</td><td>抽 2 张手牌</td></tr>
+      <tr><td>易位</td><td>弃 1 张，交换两张明纹位置</td></tr>
+      <tr><td>参悟</td><td>满足纹样 → 拿走奇技卡（每场 1 次）</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3>算势公式（每场结算一次）</h3>
+    <div class="formula">势 ＝ 明纹炁值和 ＋ 暗纹炁值<br>＋ 连纹（每对 +1）＋ 奇技 ＋ 门派<br>－ 空明格数</div>
+    <h3>连纹怎么算</h3>
+    <p>只看<b>明格相邻</b>的 4 对（①② ②③ ③④ ④⑤）：</p>
+    <ul class="ul">
+      <li>两张<b>同炁相</b> → +1</li>
+      <li>一<b>阴</b>一<b>阳</b>相邻 → +1（别忘这个！）</li>
+      <li>每对最多 +1，暗纹不参与</li>
+    </ul>
+    <h3>发符</h3>
+    <table class="tbl c">
+      <tr><th>人数</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr>
+      <tr><td>4 人</td><td>5</td><td>3</td><td>1</td><td>0</td></tr>
+      <tr><td>3 人</td><td>5</td><td>3</td><td>1</td><td>—</td></tr>
+      <tr><td>2 人</td><td>5</td><td>1</td><td>—</td><td>—</td></tr>
+    </table>
+    <p class="note">并列 → 对应名次的符相加平分，向下取整。</p>
+    <h3>终局</h3>
+    <p>3 场擂台打完，符最多者胜。每持有 1 张奇技卡，额外 <b>+1 符</b>。</p>
+  </div>
+</div>
+<h3 class="h3x">八奇技 · 一句话速览（开局全部公开，先抢先得）</h3>
+<table class="tbl w8"><tr><th style="width:22%">奇技</th><th style="width:34%">纹样要求</th><th style="width:32%">效果</th><th style="width:12%">难度</th></tr>
+<tr><td><b>炁体源流</b></td><td>①⑤ 格一阴一阳</td><td>+3 势 / 场</td><td style="text-align:center">★★★</td></tr>
+<tr><td><b>风后奇门</b></td><td>相邻三格三异且和 ≥9</td><td>+2 势，参悟抽 2</td><td style="text-align:center">★★★★</td></tr>
+<tr><td><b>通天箓</b></td><td>明纹 ≥3 张阳</td><td>每阳 +1 势（≤3）</td><td style="text-align:center">★★</td></tr>
+<tr><td><b>六库仙贼</b></td><td>≥2 张阴且阴和 ≥6</td><td>结算后取 1 张回手</td><td style="text-align:center">★★</td></tr>
+<tr><td><b>神机百炼</b></td><td>五格满 + 连纹 ≥3</td><td>+3 势 / 场</td><td style="text-align:center">★★★★</td></tr>
+<tr><td><b>大罗洞观</b></td><td>五格满 + 五相全异</td><td>+4 势 / 场</td><td style="text-align:center">★★★★★</td></tr>
+<tr><td><b>双全手</b></td><td>两组相邻同相（异相）</td><td>结算后可换暗牌</td><td style="text-align:center">★★★</td></tr>
+<tr><td><b>拘灵遣将</b></td><td>④⑤ 为阴与土</td><td>+2 势 / 场；可改炁相</td><td style="text-align:center">★★★</td></tr>
+</table>
+<p class="note">难度是「没人干扰时的成形难度」，不是分数高低。星少的先抢，星多的看牌运。</p>
+<div class="pfoot">02 · 总览</div>
+</section>
+<section class="page boards">
+<h2 class="h2">玩家板 · 阵图</h2><p class="lead">沿虚线裁开，每人一块。建议塞进 A4 卡套，用白板笔标记。</p><div class="board">
+  <div class="bd-head"><span>阵图 · 玩家板</span><span class="bd-p">P1</span></div>
+  <div class="bd-arts">奇技区（已参悟，最多 3 张）<div class="slots"><i></i><i></i><i></i></div></div>
+  <div class="bd-seq">炁纹序列（每场重摆）
+    <div class="seq"><div class="cells"><div class="cell"><span class="cell-no">1</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">2</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">3</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">4</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">5</span><span class="cell-lb">明纹</span></div></div><div class="cell dark"><span class="cell-no">暗</span><span class="cell-lb">暗纹</span></div></div>
+    <div class="adj"><span>↕ 相邻</span><span>↕ 相邻</span><span>↕ 相邻</span><span>↕ 相邻</span><span class="adj-x">不与明格相邻</span></div>
+  </div>
+  <div class="bd-hand">手牌区（上限 8 张 / 天下会 10 张）<div class="hand"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="bd-foot">势 = 明纹炁值和 ＋ 暗纹炁值 ＋ 连纹(每对+1) ＋ 奇技 ＋ 门派 － 空明格</div>
+</div><div class="board">
+  <div class="bd-head"><span>阵图 · 玩家板</span><span class="bd-p">P2</span></div>
+  <div class="bd-arts">奇技区（已参悟，最多 3 张）<div class="slots"><i></i><i></i><i></i></div></div>
+  <div class="bd-seq">炁纹序列（每场重摆）
+    <div class="seq"><div class="cells"><div class="cell"><span class="cell-no">1</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">2</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">3</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">4</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">5</span><span class="cell-lb">明纹</span></div></div><div class="cell dark"><span class="cell-no">暗</span><span class="cell-lb">暗纹</span></div></div>
+    <div class="adj"><span>↕ 相邻</span><span>↕ 相邻</span><span>↕ 相邻</span><span>↕ 相邻</span><span class="adj-x">不与明格相邻</span></div>
+  </div>
+  <div class="bd-hand">手牌区（上限 8 张 / 天下会 10 张）<div class="hand"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="bd-foot">势 = 明纹炁值和 ＋ 暗纹炁值 ＋ 连纹(每对+1) ＋ 奇技 ＋ 门派 － 空明格</div>
+</div>
+<div class="pfoot">03 · 玩家板</div>
+</section>
+<section class="page boards">
+<h2 class="h2">玩家板 · 阵图</h2><p class="lead">沿虚线裁开，每人一块。建议塞进 A4 卡套，用白板笔标记。</p><div class="board">
+  <div class="bd-head"><span>阵图 · 玩家板</span><span class="bd-p">P3</span></div>
+  <div class="bd-arts">奇技区（已参悟，最多 3 张）<div class="slots"><i></i><i></i><i></i></div></div>
+  <div class="bd-seq">炁纹序列（每场重摆）
+    <div class="seq"><div class="cells"><div class="cell"><span class="cell-no">1</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">2</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">3</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">4</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">5</span><span class="cell-lb">明纹</span></div></div><div class="cell dark"><span class="cell-no">暗</span><span class="cell-lb">暗纹</span></div></div>
+    <div class="adj"><span>↕ 相邻</span><span>↕ 相邻</span><span>↕ 相邻</span><span>↕ 相邻</span><span class="adj-x">不与明格相邻</span></div>
+  </div>
+  <div class="bd-hand">手牌区（上限 8 张 / 天下会 10 张）<div class="hand"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="bd-foot">势 = 明纹炁值和 ＋ 暗纹炁值 ＋ 连纹(每对+1) ＋ 奇技 ＋ 门派 － 空明格</div>
+</div><div class="board">
+  <div class="bd-head"><span>阵图 · 玩家板</span><span class="bd-p">P4</span></div>
+  <div class="bd-arts">奇技区（已参悟，最多 3 张）<div class="slots"><i></i><i></i><i></i></div></div>
+  <div class="bd-seq">炁纹序列（每场重摆）
+    <div class="seq"><div class="cells"><div class="cell"><span class="cell-no">1</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">2</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">3</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">4</span><span class="cell-lb">明纹</span></div><div class="cell"><span class="cell-no">5</span><span class="cell-lb">明纹</span></div></div><div class="cell dark"><span class="cell-no">暗</span><span class="cell-lb">暗纹</span></div></div>
+    <div class="adj"><span>↕ 相邻</span><span>↕ 相邻</span><span>↕ 相邻</span><span>↕ 相邻</span><span class="adj-x">不与明格相邻</span></div>
+  </div>
+  <div class="bd-hand">手牌区（上限 8 张 / 天下会 10 张）<div class="hand"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="bd-foot">势 = 明纹炁值和 ＋ 暗纹炁值 ＋ 连纹(每对+1) ＋ 奇技 ＋ 门派 － 空明格</div>
+</div>
+<div class="pfoot">04 · 玩家板</div>
+</section>
+<section class="page ">
+<h2 class="h2">门派卡 · 6 张</h2><p class="lead">开局每人抽 2 选 1（2 人局各发 1 张）。门派被动全场公开。</p><div class="sch-grid"><div class="sch">
+  <div class="sch-icon">📦</div>
+  <div class="sch-name">哪都通</div>
+  <div class="sch-cat">快递 / 物流</div>
+  <div class="sch-eff">起手 7 张（他人 6 张）；每场开始补手牌到 7（他人到 6）</div>
+  <div class="sch-note">牌量优势，容错最高。新手首选。</div>
+</div><div class="sch">
+  <div class="sch-icon">⚡</div>
+  <div class="sch-name">天师府</div>
+  <div class="sch-cat">雷法正宗</div>
+  <div class="sch-eff">序列中每张「雷」+1 势（上限 +2）</div>
+  <div class="sch-note">算分简单：多留雷就是多拿分。</div>
+</div><div class="sch">
+  <div class="sch-icon">🧭</div>
+  <div class="sch-name">武侯派</div>
+  <div class="sch-cat">奇门推演</div>
+  <div class="sch-eff">每场开始时，看牌堆顶 3 张，取 1 张入手，其余放回</div>
+  <div class="sch-note">减少废牌，控牌型玩家的选择。</div>
+</div><div class="sch">
+  <div class="sch-icon">🎭</div>
+  <div class="sch-name">全性</div>
+  <div class="sch-cat">无法无天</div>
+  <div class="sch-eff">每场可参悟 2 次（他人 1 次）</div>
+  <div class="sch-note">抢奇技的猛攻流，前期敢亏势。</div>
+</div><div class="sch">
+  <div class="sch-icon">🗡</div>
+  <div class="sch-name">贾家村</div>
+  <div class="sch-cat">御物 / 暗器</div>
+  <div class="sch-eff">拥有 2 个暗格；第二张暗纹炁值减半计入（向下取整）</div>
+  <div class="sch-note">双暗牌，末场反超，最强上限。</div>
+</div><div class="sch">
+  <div class="sch-icon">💰</div>
+  <div class="sch-name">天下会</div>
+  <div class="sch-cat">商界巨头</div>
+  <div class="sch-eff">每场结算后可从弃牌堆取 1 张回手；手牌上限 10</div>
+  <div class="sch-note">长期囤牌，后劲足。</div>
+</div></div>
+<div class="pfoot">05 · 门派</div>
+</section>
+<section class="page ">
+<h2 class="h2">八奇技卡 · 8 张</h2><p class="lead">开局全部正面朝上摊在桌子中央，谁先拼出纹样谁拿走，拿走即永久归属。</p><div class="art-grid"><div class="art">
+  <div class="art-band"><span>🀄 八奇技</span><span>No.1</span></div>
+  <div class="art-name">炁体源流</div>
+  <div class="art-src">张怀义 · 张楚岚</div>
+  <div class="art-sec"><b>纹样</b>第 ① 格与第 ⑤ 格，一阴一阳</div>
+  <div class="art-sec"><b>每场</b>每场 +3 势</div>
+  <div class="art-sec"><b>奖励</b>—</div>
+  <div class="art-flavor">「炁在身中，源流不竭」</div>
+  <div class="art-star">★★★☆☆</div>
+</div><div class="art">
+  <div class="art-band"><span>🀄 八奇技</span><span>No.2</span></div>
+  <div class="art-name">风后奇门</div>
+  <div class="art-src">王也</div>
+  <div class="art-sec"><b>纹样</b>相邻三格炁相全不同，且三格炁值和 ≥9</div>
+  <div class="art-sec"><b>每场</b>每场 +2 势</div>
+  <div class="art-sec"><b>奖励</b>参悟时立即抽 2 张</div>
+  <div class="art-flavor">「八门之中，我自居中」</div>
+  <div class="art-star">★★★★☆</div>
+</div><div class="art">
+  <div class="art-band"><span>🀄 八奇技</span><span>No.3</span></div>
+  <div class="art-name">通天箓</div>
+  <div class="art-src">陆瑾</div>
+  <div class="art-sec"><b>纹样</b>明纹中 ≥3 张「阳」</div>
+  <div class="art-sec"><b>每场</b>每场每张阳 +1 势（上限 +3，含暗纹）</div>
+  <div class="art-sec"><b>奖励</b>—</div>
+  <div class="art-flavor">「一箓通神，符到法随」</div>
+  <div class="art-star">★★☆☆☆</div>
+</div><div class="art">
+  <div class="art-band"><span>🀄 八奇技</span><span>No.4</span></div>
+  <div class="art-name">六库仙贼</div>
+  <div class="art-src">马本在</div>
+  <div class="art-sec"><b>纹样</b>明纹中 ≥2 张「阴」，且阴炁值之和 ≥6</div>
+  <div class="art-sec"><b>每场</b>每场结算后，从弃牌堆取 1 张回手</div>
+  <div class="art-sec"><b>奖励</b>—</div>
+  <div class="art-flavor">「夺人之炁，还为己用」</div>
+  <div class="art-star">★★☆☆☆</div>
+</div></div>
+<div class="pfoot">06 · 八奇技</div>
+</section>
+<section class="page ">
+<h2 class="h2">八奇技卡 · 8 张</h2><p class="lead">开局全部正面朝上摊在桌子中央，谁先拼出纹样谁拿走，拿走即永久归属。</p><div class="art-grid"><div class="art">
+  <div class="art-band"><span>🀄 八奇技</span><span>No.5</span></div>
+  <div class="art-name">神机百炼</div>
+  <div class="art-src">马仙洪</div>
+  <div class="art-sec"><b>纹样</b>5 个明格全满，且连纹 ≥3 对</div>
+  <div class="art-sec"><b>每场</b>每场 +3 势</div>
+  <div class="art-sec"><b>奖励</b>—</div>
+  <div class="art-flavor">「百炼成器，器亦成阵」</div>
+  <div class="art-star">★★★★☆</div>
+</div><div class="art">
+  <div class="art-band"><span>🀄 八奇技</span><span>No.6</span></div>
+  <div class="art-name">大罗洞观</div>
+  <div class="art-src">传人未明</div>
+  <div class="art-sec"><b>纹样</b>5 个明格全满，且五种炁相全不同</div>
+  <div class="art-sec"><b>每场</b>每场 +4 势</div>
+  <div class="art-sec"><b>奖励</b>每场结算前可看 1 名对手暗纹</div>
+  <div class="art-flavor">「洞见万象，观尽天机」</div>
+  <div class="art-star">★★★★★</div>
+</div><div class="art">
+  <div class="art-band"><span>🀄 八奇技</span><span>No.7</span></div>
+  <div class="art-name">双全手</div>
+  <div class="art-src">端木瑛</div>
+  <div class="art-sec"><b>纹样</b>两组相邻同相（两对的炁相必须不同）</div>
+  <div class="art-sec"><b>每场</b>每场结算后，可把暗格牌与手牌 1 张免费交换</div>
+  <div class="art-sec"><b>奖励</b>—</div>
+  <div class="art-flavor">「手到之处，形神俱改」</div>
+  <div class="art-star">★★★☆☆</div>
+</div><div class="art">
+  <div class="art-band"><span>🀄 八奇技</span><span>No.8</span></div>
+  <div class="art-name">拘灵遣将</div>
+  <div class="art-src">风正豪</div>
+  <div class="art-sec"><b>纹样</b>第 ④、⑤ 格分别为「阴」与「土」</div>
+  <div class="art-sec"><b>每场</b>每场 +2 势</div>
+  <div class="art-sec"><b>奖励</b>每场 1 次，手牌可当任意炁相打出</div>
+  <div class="art-flavor">「灵可拘，将可遣」</div>
+  <div class="art-star">★★★☆☆</div>
+</div></div>
+<div class="pfoot">07 · 八奇技</div>
+</section>
+<section class="page qipage">
+<h2 class="h2">炁纹卡 · 60 张</h2><p class="lead">五炁相 × 12 张：1 点 ×4、2 点 ×4、3 点 ×3、4 点 ×1。全 60 张无论几人都全用。</p><div class="qi-grid"><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.01</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.02</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.03</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.04</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.05</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.06</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.07</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.08</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.09</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div></div>
+<div class="pfoot">08 · 炁纹 1-9</div>
+</section>
+<section class="page qipage">
+<h2 class="h2">炁纹卡 · 60 张</h2><p class="lead">五炁相 × 12 张：1 点 ×4、2 点 ×4、3 点 ×3、4 点 ×1。全 60 张无论几人都全用。</p><div class="qi-grid"><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.10</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.11</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yang">
+  <div class="qi-band"><span class="qi-ph">☀ 阳</span><span class="qi-no">No.12</span></div>
+  <div class="qi-body"><div class="qi-val">4</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="qi-tip">与阴相邻，成阴阳相济</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.13</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.14</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.15</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.16</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.17</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.18</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div></div>
+<div class="pfoot">09 · 炁纹 10-18</div>
+</section>
+<section class="page qipage">
+<h2 class="h2">炁纹卡 · 60 张</h2><p class="lead">五炁相 × 12 张：1 点 ×4、2 点 ×4、3 点 ×3、4 点 ×1。全 60 张无论几人都全用。</p><div class="qi-grid"><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.19</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.20</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.21</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.22</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.23</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-yin">
+  <div class="qi-band"><span class="qi-ph">☾ 阴</span><span class="qi-no">No.24</span></div>
+  <div class="qi-body"><div class="qi-val">4</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="qi-tip">阴聚成渊；两阴和≥6 可参六库仙贼</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.25</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.26</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.27</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div></div>
+<div class="pfoot">10 · 炁纹 19-27</div>
+</section>
+<section class="page qipage">
+<h2 class="h2">炁纹卡 · 60 张</h2><p class="lead">五炁相 × 12 张：1 点 ×4、2 点 ×4、3 点 ×3、4 点 ×1。全 60 张无论几人都全用。</p><div class="qi-grid"><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.28</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.29</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.30</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.31</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.32</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.33</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.34</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.35</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div><div class="qi qi-feng">
+  <div class="qi-band"><span class="qi-ph">🌀 风</span><span class="qi-no">No.36</span></div>
+  <div class="qi-body"><div class="qi-val">4</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="qi-tip">相邻三格三异，是风后奇门的门槛</div>
+</div></div>
+<div class="pfoot">11 · 炁纹 28-36</div>
+</section>
+<section class="page qipage">
+<h2 class="h2">炁纹卡 · 60 张</h2><p class="lead">五炁相 × 12 张：1 点 ×4、2 点 ×4、3 点 ×3、4 点 ×1。全 60 张无论几人都全用。</p><div class="qi-grid"><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.37</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.38</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.39</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.40</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.41</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.42</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.43</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.44</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.45</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div></div>
+<div class="pfoot">12 · 炁纹 37-45</div>
+</section>
+<section class="page qipage">
+<h2 class="h2">炁纹卡 · 60 张</h2><p class="lead">五炁相 × 12 张：1 点 ×4、2 点 ×4、3 点 ×3、4 点 ×1。全 60 张无论几人都全用。</p><div class="qi-grid"><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.46</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.47</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-lei">
+  <div class="qi-band"><span class="qi-ph">⚡ 雷</span><span class="qi-no">No.48</span></div>
+  <div class="qi-body"><div class="qi-val">4</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="qi-tip">天师府持有者，每张雷 +1 势</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.49</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.50</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.51</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.52</span></div>
+  <div class="qi-body"><div class="qi-val">1</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.53</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.54</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div></div>
+<div class="pfoot">13 · 炁纹 46-54</div>
+</section>
+<section class="page qipage">
+<h2 class="h2">炁纹卡 · 60 张</h2><p class="lead">五炁相 × 12 张：1 点 ×4、2 点 ×4、3 点 ×3、4 点 ×1。全 60 张无论几人都全用。</p><div class="qi-grid"><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.55</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.56</span></div>
+  <div class="qi-body"><div class="qi-val">2</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.57</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.58</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.59</span></div>
+  <div class="qi-body"><div class="qi-val">3</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div><div class="qi qi-tu">
+  <div class="qi-band"><span class="qi-ph">⛰ 土</span><span class="qi-no">No.60</span></div>
+  <div class="qi-body"><div class="qi-val">4</div><div class="qi-unit">炁 &nbsp;值</div>
+    <div class="qi-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+  <div class="qi-tip">阴土守末两位，可参拘灵遣将</div>
+</div></div>
+<div class="pfoot">14 · 炁纹 55-60</div>
+</section>
+<section class="page ">
+<h2 class="h2">劫数卡 · 12 张（进阶模式）</h2><p class="lead">每场擂台开始翻 1 张，全桌生效，本场结束作废。基础局可不用。</p><div class="jie-grid"><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.01</div>
+  <div class="jie-icon">🌩</div>
+  <div class="jie-name">雷法天降</div>
+  <div class="jie-eff">本场结算，序列中每张「雷」额外 +1 势</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.02</div>
+  <div class="jie-icon">🔄</div>
+  <div class="jie-name">炁脉逆流</div>
+  <div class="jie-eff">本场布纹必须从第 ⑤ 格往第 ① 格填</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.03</div>
+  <div class="jie-icon">👊</div>
+  <div class="jie-name">群殴</div>
+  <div class="jie-eff">本场结算，手牌最多者 −2 势</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.04</div>
+  <div class="jie-icon">🚫</div>
+  <div class="jie-name">封炁</div>
+  <div class="jie-eff">本场不能「调息」，只能布纹 / 藏纹 / 易位 / 参悟</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.05</div>
+  <div class="jie-icon">🌑</div>
+  <div class="jie-name">阴盛阳衰</div>
+  <div class="jie-eff">本场结算，「阴」炁值双倍计入，「阳」计 0</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.06</div>
+  <div class="jie-icon">🤝</div>
+  <div class="jie-name">借炁</div>
+  <div class="jie-eff">本场开始时每人补 1 张手牌（超上限不弃）</div>
+</div></div>
+<div class="pfoot">15 · 劫数</div>
+</section>
+<section class="page ">
+<h2 class="h2">劫数卡 · 12 张（进阶模式）</h2><p class="lead">每场擂台开始翻 1 张，全桌生效，本场结束作废。基础局可不用。</p><div class="jie-grid"><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.07</div>
+  <div class="jie-icon">🏛</div>
+  <div class="jie-name">罗天大醮</div>
+  <div class="jie-eff">本场参悟门槛 +1：纹样中「张数」要求全部 +1</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.08</div>
+  <div class="jie-icon">🔥</div>
+  <div class="jie-name">走火入魔</div>
+  <div class="jie-eff">本场你每弃 1 张手牌 −1 势</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.09</div>
+  <div class="jie-icon">👁</div>
+  <div class="jie-name">天师巡场</div>
+  <div class="jie-eff">本场结算，势最高者 −3 势</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.10</div>
+  <div class="jie-icon">🪙</div>
+  <div class="jie-name">香火钱</div>
+  <div class="jie-eff">本场结算，第 2 名额外 +2 符</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.11</div>
+  <div class="jie-icon">🌀</div>
+  <div class="jie-name">阵法错乱</div>
+  <div class="jie-eff">本场连纹不计分（暗纹照常计）</div>
+</div><div class="jie">
+  <div class="jie-band">🌩 劫数 · No.12</div>
+  <div class="jie-icon">🏆</div>
+  <div class="jie-name">大醮终章</div>
+  <div class="jie-eff">本场符发放翻倍（仅第 3 场有效，其他场抽到重抽）</div>
+</div></div>
+<div class="pfoot">16 · 劫数</div>
+</section>
+<section class="page ">
+<h2 class="h2">天师符 · 40 枚 ＋ 起始玩家标记</h2><p class="lead">沿虚线裁下，建议用卡纸打印后叠两三层粘厚，手感更像真的符箓。</p><div class="tok-grid"><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div><div class="tok"><span>符</span></div></div><div class="tok5-lab">大额天师符 · 每枚计 5 符（6 枚，用于加速计分）</div>
+<div class="tok5-grid"><div class="tok5"><span>5</span></div><div class="tok5"><span>5</span></div><div class="tok5"><span>5</span></div><div class="tok5"><span>5</span></div><div class="tok5"><span>5</span></div><div class="tok5"><span>5</span></div></div>
+<div class="big-tok-wrap"><div class="big-tok"><div class="bt-in">天师印<span>起始玩家</span></div></div><p class="note">先手标记：放在起始玩家板旁，每场擂台结束传给左手边玩家。</p></div>
+<div class="pfoot">17 · 天师符</div>
+</section>
+<section class="page ">
+<h2 class="h2">速查卡 · 4 张</h2><p class="lead">每人一张，压在玩家板旁边。裁切后可直接对照。</p>
+<div class="qk-grid"><div class="qk">
+  <div class="qk-t">异人之下 · 速查</div>
+  <div class="qk-b">
+    <b>每手</b>补息 → 行炁(1项) → 理牌
+    <b>行动</b>布纹 / 藏纹 / 调息 / 易位 / 参悟
+    <b>算势</b>明纹值 + 暗纹值 + 连纹 + 奇技 + 门派 − 空格
+    <b>连纹</b>相邻同相 +1；阴阳相邻 +1（每对 1 分）
+    <b>发符</b>4人 5/3/1/0 ｜ 3人 5/3/1 ｜ 2人 5/1
+    <b>并列</b>相应符平分，向下取整
+    <b>终局</b>3 场后符最多者胜；每张奇技 +1 符
+  </div>
+  <div class="qk-f">一场典型势 15-17 ｜ 符上限 23</div>
+</div><div class="qk">
+  <div class="qk-t">异人之下 · 速查</div>
+  <div class="qk-b">
+    <b>每手</b>补息 → 行炁(1项) → 理牌
+    <b>行动</b>布纹 / 藏纹 / 调息 / 易位 / 参悟
+    <b>算势</b>明纹值 + 暗纹值 + 连纹 + 奇技 + 门派 − 空格
+    <b>连纹</b>相邻同相 +1；阴阳相邻 +1（每对 1 分）
+    <b>发符</b>4人 5/3/1/0 ｜ 3人 5/3/1 ｜ 2人 5/1
+    <b>并列</b>相应符平分，向下取整
+    <b>终局</b>3 场后符最多者胜；每张奇技 +1 符
+  </div>
+  <div class="qk-f">一场典型势 15-17 ｜ 符上限 23</div>
+</div><div class="qk">
+  <div class="qk-t">异人之下 · 速查</div>
+  <div class="qk-b">
+    <b>每手</b>补息 → 行炁(1项) → 理牌
+    <b>行动</b>布纹 / 藏纹 / 调息 / 易位 / 参悟
+    <b>算势</b>明纹值 + 暗纹值 + 连纹 + 奇技 + 门派 − 空格
+    <b>连纹</b>相邻同相 +1；阴阳相邻 +1（每对 1 分）
+    <b>发符</b>4人 5/3/1/0 ｜ 3人 5/3/1 ｜ 2人 5/1
+    <b>并列</b>相应符平分，向下取整
+    <b>终局</b>3 场后符最多者胜；每张奇技 +1 符
+  </div>
+  <div class="qk-f">一场典型势 15-17 ｜ 符上限 23</div>
+</div><div class="qk">
+  <div class="qk-t">异人之下 · 速查</div>
+  <div class="qk-b">
+    <b>每手</b>补息 → 行炁(1项) → 理牌
+    <b>行动</b>布纹 / 藏纹 / 调息 / 易位 / 参悟
+    <b>算势</b>明纹值 + 暗纹值 + 连纹 + 奇技 + 门派 − 空格
+    <b>连纹</b>相邻同相 +1；阴阳相邻 +1（每对 1 分）
+    <b>发符</b>4人 5/3/1/0 ｜ 3人 5/3/1 ｜ 2人 5/1
+    <b>并列</b>相应符平分，向下取整
+    <b>终局</b>3 场后符最多者胜；每张奇技 +1 符
+  </div>
+  <div class="qk-f">一场典型势 15-17 ｜ 符上限 23</div>
+</div></div>
+<div class="pfoot">18 · 速查</div>
+</section>
+</body>
+</html>
