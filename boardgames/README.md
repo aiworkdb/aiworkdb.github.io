@@ -175,6 +175,7 @@ boardgames/
 | [星布谷地：星街夜话](category/party/star-valley-night-market/README.md) | 派对 | 3-6人 | 30-45分钟 | 简单偏中 |
 | [怒鸟拆迁令：猪堡弹道](category/strategy/angry-birds-demolition-order/README.md) | 策略 | 2-4人 | 15-25分钟 | 简单偏中 |
 | [异人之下：八奇技·夺炁](category/card/yiren-eight-arts/README.md) | 卡牌 | 2-4人 | 40-60分钟 | 中等 |
+| [宝可梦：太晶巢穴](category/cooperative/pokemon-tera-raid-nest/README.md) | 合作 | 2-4人 | 50-70分钟 | 中等偏难 |
 
 ## 添加新桌游
 
