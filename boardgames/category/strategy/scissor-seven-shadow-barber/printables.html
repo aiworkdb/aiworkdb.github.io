@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刺客伍六七：暗影理发店 · 打印道具</title>
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --paper:#f7f1e3; --card:#fffdf6; --ink:#222b33; --soft:#6b6a63;
+  --red:#c33d2c; --gold:#d99a2b; --teal:#2c6b66; --blue:#35566e;
+  --green:#4a7c46; --plum:#5a4466;
+}
+body{
+  background:#d8d2c4; font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+}
+.pg{
+  position:relative; width:210mm; height:297mm; background:var(--paper);
+  padding:9mm 9mm 7mm; margin:0 auto 6mm; overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+}
+.pg::after{
+  content:""; position:absolute; inset:4mm; border:.5mm solid rgba(34,43,51,.18);
+  pointer-events:none;
+}
+.phead{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:4mm; }
+.phead h2{ font-size:14pt; letter-spacing:.06em; }
+.phead .sub{ font-size:8pt; color:var(--soft); letter-spacing:.14em; }
+.hr{ height:.6mm; background:var(--ink); margin-bottom:4.5mm; }
+
+/* ---------- 封面 ---------- */
+.cover{ display:flex; flex-direction:column; height:100%; justify-content:space-between; }
+.cv-top{ padding-top:16mm; text-align:center; }
+.cv-kicker{ font-size:9pt; letter-spacing:.5em; color:var(--red); font-weight:700; }
+.cv-title{ font-size:44pt; font-weight:900; letter-spacing:.04em; margin:6mm 0 3mm; line-height:1.05; }
+.cv-title em{ font-style:normal; color:var(--red); }
+.cv-en{ font-size:10pt; letter-spacing:.26em; color:var(--soft); }
+.cv-rule{ width:46mm; height:1mm; background:var(--ink); margin:8mm auto; }
+.cv-tag{ font-size:12pt; line-height:1.9; max-width:132mm; margin:0 auto; }
+.cv-tag b{ color:var(--red); }
+.cv-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:4mm; margin-top:12mm; }
+.cv-box{ border:.5mm solid var(--ink); padding:4mm 5mm; background:var(--card); }
+.cv-box h4{ font-size:9.5pt; letter-spacing:.16em; margin-bottom:2.5mm; color:var(--teal); }
+.cv-box p{ font-size:8.6pt; line-height:1.75; color:#3b4249; }
+.cv-foot{ text-align:center; font-size:8pt; color:var(--soft); line-height:1.8; padding-bottom:4mm; }
+.cv-split{ display:flex; align-items:stretch; gap:3mm; margin-top:11mm; }
+.cv-half{
+  flex:1; border:.5mm solid var(--ink); background:var(--card); padding:4mm 5mm; text-align:left;
+}
+.cv-half h5{ font-size:10pt; letter-spacing:.12em; margin-bottom:2mm; color:var(--red); }
+.cv-half p{ font-size:8.6pt; line-height:1.8; color:#3b4249; }
+.cv-arrow{ display:flex; align-items:center; font-size:16pt; color:var(--gold); }
+.cv-quote{
+  text-align:center; font-size:11pt; color:#5c5a52; letter-spacing:.04em; margin-top:10mm;
+  font-style:italic;
+}
+.cv-quote span{ display:block; font-size:7.4pt; letter-spacing:.3em; color:var(--soft); margin-top:2mm; font-style:normal; }
+
+/* ---------- 打印提示 ---------- */
+.print-hint{
+  width:210mm; margin:0 auto 6mm; background:#fff8e6; border:.5mm dashed var(--gold);
+  padding:5mm 7mm; font-size:9.5pt; line-height:1.85;
+}
+.print-hint strong{ color:var(--red); }
+.print-hint li{ margin-left:5mm; }
+
+/* ---------- 地图 ---------- */
+.mapwrap{ border:.6mm solid var(--ink); background:#e9f2ee; padding:3mm; }
+.legend{ display:grid; grid-template-columns:repeat(2,1fr); gap:3mm 6mm; margin-top:4mm; }
+.leg{ display:flex; gap:2.5mm; align-items:flex-start; font-size:8.4pt; line-height:1.65; }
+.leg .k{ font-size:13pt; line-height:1; }
+.leg b{ color:var(--teal); }
+
+/* ---------- 卡片通用 ---------- */
+.sheet{ display:flex; flex-wrap:wrap; gap:4mm; align-content:flex-start; }
+.card{
+  position:relative; background:var(--card); border:.45mm solid var(--ink);
+  overflow:hidden; break-inside:avoid;
+}
+.card::after{
+  content:""; position:absolute; inset:1.4mm; border:.25mm solid rgba(34,43,51,.22);
+  pointer-events:none;
+}
+/* 顾客卡 60x85 */
+.cust{ width:60mm; height:82mm; display:flex; flex-direction:column; }
+.cust .top{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:3.6mm 3.4mm 2.2mm; color:#fff; font-size:8.6pt; font-weight:700;
+}
+.cust .nm{ font-size:14.5pt; font-weight:900; padding:2mm 3.4mm 0; letter-spacing:.02em; }
+.cust .nm small{ display:block; font-size:7pt; font-weight:400; color:var(--soft); letter-spacing:.18em; margin-top:.8mm; }
+.cust .syms{ display:flex; gap:2.4mm; justify-content:center; margin:4mm 0 2mm; }
+.cust .sym{
+  width:15mm; height:15mm; border:.4mm solid var(--ink); border-radius:1mm;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-size:13pt; background:#fff; line-height:1;
+}
+.cust .sym span{ font-size:6.4pt; color:var(--soft); margin-top:.8mm; letter-spacing:.1em; }
+.cust .req{ text-align:center; font-size:7pt; color:var(--soft); letter-spacing:.14em; margin-bottom:2mm; }
+.cust .say{  margin:auto 4mm 2.6mm; padding-left:2.2mm; font-size:7.6pt; line-height:1.6; color:#7a776e;
+  border-left:.7mm solid rgba(34,43,51,.35); font-style:italic;
+}
+.cust .wm{
+  position:absolute; left:0; right:0; top:46mm; text-align:center;
+  font-size:32pt; line-height:1; opacity:.12; pointer-events:none;
+}
+.cust .bot{
+  border-top:.3mm dashed rgba(34,43,51,.35);
+  display:flex; align-items:center; justify-content:space-between; padding:2.6mm 3.4mm;
+  font-size:8.4pt;
+}
+.cust .intel{ display:flex; align-items:center; gap:1.6mm; font-weight:700; }
+.cust .intel b{ font-size:11pt; }
+.cust .pay{ font-size:7.4pt; color:var(--soft); }
+.cust .pay b{ color:var(--red); font-size:9.5pt; }
+
+/* 悬赏令 60x85 */
+.bounty{ width:60mm; height:82mm; display:flex; flex-direction:column; border-color:var(--red); }
+.bounty::before{
+  content:""; position:absolute; inset:0; background:
+    repeating-linear-gradient(45deg,rgba(195,61,44,.05) 0 2mm,transparent 2mm 4mm);
+  pointer-events:none;
+}
+.bounty .bt{
+  background:var(--red); color:#fff; font-size:8.4pt; font-weight:800;
+  letter-spacing:.34em; text-align:center; padding:2.2mm 0;
+}
+.bounty .area{ font-size:7.4pt; text-align:center; color:#8a2a1e; letter-spacing:.14em; padding-top:2mm; }
+.bounty .who{ font-size:28pt; text-align:center; line-height:1; margin:1.5mm 0 1mm; }
+.bounty .bname{ font-size:12.5pt; font-weight:900; text-align:center; padding:0 2mm; line-height:1.25; }
+.bounty .meta{ display:flex; justify-content:center; gap:3mm; margin:3.4mm 0 2mm; }
+.bounty .chip{
+  border:.35mm solid var(--ink); border-radius:6mm; padding:1mm 2.6mm;
+  font-size:8pt; background:#fff; display:flex; align-items:center; gap:1.2mm;
+}
+.bounty .chip b{ font-size:10pt; }
+.bounty .money{
+  margin-top:auto; display:flex; align-items:flex-end; justify-content:center; gap:1mm;
+  padding-bottom:2mm; color:var(--red); font-weight:900;
+}
+.bounty .money b{ font-size:22pt; line-height:1; }
+.bounty .money span{ font-size:8pt; color:var(--soft); font-weight:400; }
+.bounty .alert{ display:flex; gap:1.2mm; justify-content:center; padding-bottom:3mm; }
+.bounty .note{
+  text-align:center; font-size:7pt; color:#8a6a5a; letter-spacing:.06em;
+  padding:0 3mm; margin-bottom:1.4mm;
+}
+.bounty .seal{
+  position:absolute; right:3.4mm; bottom:17mm; width:12mm; height:12mm; border:.5mm solid rgba(195,61,44,.38);
+  border-radius:1.4mm; display:flex; align-items:center; justify-content:center;
+  font-size:8pt; color:rgba(195,61,44,.45); transform:rotate(-14deg); letter-spacing:.04em;
+}
+.bounty .alert i{
+  width:3.4mm; height:3.4mm; border:.3mm solid rgba(34,43,51,.45); border-radius:50%; display:block;
+}
+
+/* 小卡 42x56：工具 / 陷阱 / 情报 */
+.mini{ width:42mm; height:56mm; display:flex; flex-direction:column; padding:3mm; }
+.mini .band{ height:2.6mm; margin:-3mm -3mm 2.4mm; }
+.mini .k{ display:flex; align-items:center; justify-content:space-between; font-size:7.4pt; letter-spacing:.1em; }
+.mini .ico{ font-size:23pt; line-height:1; text-align:center; margin:2mm 0 1.4mm; }
+.mini .ttl{ font-size:10.5pt; font-weight:900; text-align:center; line-height:1.3; }
+.mini .dsc{
+  font-size:7.2pt; color:var(--soft); text-align:center; line-height:1.55; margin-top:auto;
+  border-top:.25mm dashed rgba(34,43,51,.3); padding-top:1.8mm;
+}
+.mini .pw{
+  border:.35mm solid var(--ink); border-radius:50%; width:8.4mm; height:8.4mm;
+  display:flex; align-items:center; justify-content:center; font-size:11pt; font-weight:900;
+  background:#fff;
+}
+.mini .big{ font-size:9pt; font-weight:900; }
+.tool .band{ background:var(--blue); }
+.trap .band{ background:var(--red); }
+.intel .band{ background:var(--gold); }
+.intel .ttl{ font-size:12pt; }
+.intel .hint{ font-size:7pt; color:var(--soft); text-align:center; line-height:1.5; margin-top:1mm; padding:0 1mm; }
+.trap .threat{ font-size:30pt; font-weight:900; text-align:center; line-height:1; color:var(--red); }
+.trap .threat small{ font-size:9pt; color:var(--soft); font-weight:400; display:block; letter-spacing:.2em; }
+
+/* ---------- 玩家板 ---------- */
+.boards{ display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+.board{
+  border:.6mm solid var(--ink); background:var(--card); padding:4mm; height:111mm;
+  display:flex; flex-direction:column; position:relative;
+}
+.board h3{ font-size:12.5pt; letter-spacing:.06em; }
+.board h3 small{ display:block; font-size:6.8pt; letter-spacing:.2em; color:var(--soft); font-weight:400; margin-top:.6mm; }
+.board .slots{ display:flex; gap:2mm; margin:3.4mm 0; }
+.board .slot{
+  flex:1; height:26mm; border:.35mm dashed rgba(34,43,51,.5); border-radius:1mm;
+  display:flex; align-items:center; justify-content:center; font-size:6.6pt; color:#a9a49a;
+}
+.board .ibox{ display:grid; grid-template-columns:repeat(4,1fr); gap:2mm; }
+.board .ibx{
+  border:.3mm solid rgba(34,43,51,.4); border-radius:1mm; height:19mm;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6mm;
+}
+.board .ibx .e{ font-size:11pt; line-height:1; }
+.board .ibx .n{ font-size:6.4pt; color:var(--soft); }
+.board .row{ display:flex; gap:3mm; margin-top:auto; }
+.board .pwbox{
+  flex:1; border:.5mm solid var(--ink); display:flex; align-items:center; justify-content:center;
+  height:20mm; font-size:8pt; letter-spacing:.2em;
+}
+.board .pwbox b{ font-size:20pt; margin-left:2mm; }
+.board .lbl{ font-size:7pt; color:var(--soft); letter-spacing:.18em; margin-bottom:1.4mm; }
+
+/* ---------- 棋子 / 标记 / 钱 ---------- */
+.pieces{ display:flex; flex-wrap:wrap; gap:7mm; justify-content:center; margin-bottom:6mm; }
+.pawn{
+  width:34mm; height:34mm; border-radius:50%; border:.7mm solid var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--card); position:relative;
+}
+.pawn .pe{ font-size:22pt; line-height:1; }
+.pawn span{ font-size:7pt; letter-spacing:.16em; margin-top:1.6mm; color:var(--soft); }
+.mk{ display:flex; flex-wrap:wrap; gap:3mm; }
+.mk div{
+  width:26mm; height:12mm; border:.35mm solid var(--ink); border-radius:1.4mm;
+  display:flex; align-items:center; justify-content:center; font-size:7.4pt; background:var(--card);
+}
+.money{ display:flex; flex-wrap:wrap; gap:2.4mm; margin-top:4mm; }
+.bill{
+  width:22mm; height:11mm; border:.3mm solid #9c7b2e; background:#fdf3d4;
+  display:flex; align-items:center; justify-content:center; font-size:7pt; color:#8a6a20;
+  border-radius:1mm;
+}
+
+/* ---------- 桌面布局条 ---------- */
+.table-layout{ display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-top:4mm; }
+.table-layout .tl{ border:.4mm solid rgba(34,43,51,.45); background:var(--card); padding:3mm 3.4mm; }
+.table-layout h6{ font-size:8.6pt; letter-spacing:.1em; color:var(--red); margin-bottom:1.4mm; }
+.table-layout p{ font-size:7.6pt; line-height:1.6; color:#4a4f55; }
+.table-layout b{ color:var(--ink); }
+
+.finote{
+  margin-top:4mm; border-top:.4mm solid rgba(34,43,51,.3); padding-top:3mm;
+  font-size:8pt; color:#4a4f55; line-height:1.7;
+}
+.mist{ display:grid; grid-template-columns:1fr 1fr; gap:1.4mm 6mm; font-size:8.2pt; line-height:1.7; }
+.mist b{ color:var(--red); }
+
+/* ---------- 天数轨 ---------- */
+.track{ display:flex; gap:1.4mm; align-items:center; margin-top:2.4mm; }
+.track span{ font-size:6pt; color:var(--soft); letter-spacing:.1em; margin-right:1mm; }
+.track i{
+  width:6mm; height:6mm; border:.3mm solid rgba(34,43,51,.5); border-radius:50%;
+  display:block; font-style:normal;
+}
+
+/* ---------- 速查页 ---------- */
+.cards3{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+.box{ border:.5mm solid var(--ink); background:var(--card); padding:3.6mm 4mm; }
+.box h4{ font-size:10pt; letter-spacing:.12em; margin-bottom:2mm; color:var(--teal); }
+.box p, .box li{ font-size:8.2pt; line-height:1.72; }
+.box ol, .box ul{ margin-left:4.4mm; }
+.tbl{ width:100%; border-collapse:collapse; font-size:8pt; margin-top:2mm; }
+.tbl th, .tbl td{ border:.25mm solid rgba(34,43,51,.4); padding:1.3mm 1.8mm; text-align:center; }
+.tbl th{ background:rgba(44,107,102,.12); font-weight:700; }
+.flow{ display:flex; flex-direction:column; gap:2mm; }
+.step{ display:flex; gap:2.6mm; font-size:8.2pt; line-height:1.66; }
+.step i{
+  flex:0 0 5.4mm; height:5.4mm; border-radius:50%; background:var(--ink); color:#fff;
+  font-size:7.4pt; font-style:normal; display:flex; align-items:center; justify-content:center;
+}
+
+@media print{
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body{ background:#fff; }
+  .pg{ margin:0; box-shadow:none; page-break-after:always; }
+  .pg:last-child{ page-break-after:auto; }
+  .print-hint{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="print-hint">
+  <strong>⚠️ 打印前必读：</strong>
+  <ul>
+    <li>纸张选 <strong>A4</strong>，页边距设为 <strong>「无」或「最小」</strong>；缩放必须选 <strong>100%（实际大小）</strong>，否则卡牌尺寸会对不上。</li>
+    <li>在打印对话框中<strong>务必勾选「背景图形 / Background graphics」</strong>，否则所有色带、地图底色都会消失。</li>
+    <li>卡牌与玩家板建议用 <strong>180g 以上卡纸</strong>；<strong>本页不需要打印</strong>（打印时会自动隐藏）。</li>
+    <li>裁切建议：先用美工刀沿边框划，再垫一张废卡对齐；裁完的卡建议套牌套，情报卡翻动最频繁。</li>
+    <li>如果只想先试玩：只打 <strong>第 5-6 页（地图 / 速查）、第 7 页（玩家板）、第 8 页（棋子钱币）</strong>，卡牌用扑克牌 + 便签代替也能玩。</li>
+  </ul>
+</div>
+
+<section class="pg">
+  <div class="cover">
+    <div class="cv-top">
+      <div class="cv-kicker">2-4 PLAYERS · STRATEGY · 8 DAYS</div>
+      <div class="cv-title">刺客伍六七<br><em>暗影理发店</em></div>
+      <div class="cv-en">SCISSOR SEVEN · SHADOW BARBER</div>
+      <div class="cv-rule"></div>
+      <div class="cv-tag">白天给谁剪头，<b>决定你今晚能砍谁的头</b>。<br>
+      一个动作，三份收益：钱、情报、位置。<br>八天之内，抢下小鸡岛「第一刺客」的名号。</div>
+      <div class="cv-split">
+        <div class="cv-half"><h5>☀️ 白天 · 开店</h5>
+          <p>从店门口挑 1 位客人。<br>符号对得上就收钱，情报照拿全额，<br>棋子落到他的街区。</p></div>
+        <div class="cv-arrow">→</div>
+        <div class="cv-half"><h5>🌙 夜晚 · 接单</h5>
+          <p>只有「和你同区」的悬赏令能接。<br>付情报、翻陷阱、比战力，<br>过了这一关，赏金才是你的。</p></div>
+      </div>
+      <div class="cv-quote">「剪头是工作，剪人是兼职。」<span>—— 大保J发廊 · 开业第一天</span></div>
+    </div>
+    <div class="cv-grid">
+      <div class="cv-box"><h4>盒中物件</h4>
+        <p>地图 1 张 · 玩家板 4 张 · 棋子 4 枚<br>
+        顾客卡 48 · 悬赏令 24 · 工具卡 24<br>
+        陷阱卡 12 · 情报卡 48 · 钱币 60</p></div>
+      <div class="cv-box"><h4>你会用到</h4>
+        <p>剪刀、胶水、卡纸（180g 以上）<br>
+        一个小碟子分装 4 类情报<br>
+        一支笔（记「我这局想砍谁」）</p></div>
+      <div class="cv-box"><h4>教学时间</h4>
+        <p>讲解 10 分钟，首局 60 分钟。<br>
+        第二局开始稳定在 45-50 分钟。</p></div>
+      <div class="cv-box"><h4>一句话规则</h4>
+        <p>你今晚只能对「你所在的区」的悬赏令出手；<br>
+        而你站在哪，取决于你白天接了谁的客。</p></div>
+    </div>
+    <div class="cv-foot">本作为《伍六七》动画 IP 的同人桌游设计 · 仅供个人打印游玩<br>
+    打印设置：A4 · 缩放 100% · 勾选「背景图形」</div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>小鸡岛地图</h2><div class="sub">THE ISLAND · 6 DISTRICTS</div></div>
+  <div class="hr"></div>
+  <div class="mapwrap"><svg viewBox="0 0 700 500" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="700" height="500" fill="#dcebe6"/><path d="M340 60 C470 60 620 130 650 250 C672 350 560 450 400 452 C250 456 90 400 62 280 C40 170 160 62 340 60 Z" fill="#f7f1e3" stroke="#8a8f6f" stroke-width="2.5" stroke-dasharray="0"/><polyline points="168,398 512,398 586,232 340,96 100,232 168,398" fill="none" stroke="#c9b68a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><polyline points="168,398 512,398 586,232 340,96 100,232 168,398" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="7 8" stroke-linejoin="round"/><line x1="350" y1="250" x2="168" y2="398" stroke="#c9b68a" stroke-width="5" stroke-dasharray="4 6" opacity=".8"/><line x1="350" y1="250" x2="512" y2="398" stroke="#c9b68a" stroke-width="5" stroke-dasharray="4 6" opacity=".8"/><line x1="350" y1="250" x2="586" y2="232" stroke="#c9b68a" stroke-width="5" stroke-dasharray="4 6" opacity=".8"/><line x1="350" y1="250" x2="340" y2="96" stroke="#c9b68a" stroke-width="5" stroke-dasharray="4 6" opacity=".8"/><line x1="350" y1="250" x2="100" y2="232" stroke="#c9b68a" stroke-width="5" stroke-dasharray="4 6" opacity=".8"/><circle cx="350" cy="250" r="52" fill="#fdf3d4" stroke="#222b33" stroke-width="3"/><text x="350" y="238" font-size="26" text-anchor="middle">🏪</text><text x="350" y="264" font-size="15" font-weight="700" text-anchor="middle" fill="#222b33">大保J发廊</text><text x="350" y="281" font-size="10" text-anchor="middle" fill="#6b6a63">起点 · 每晚回店</text><rect x="106" y="364" width="124" height="68" rx="6" fill="#fffdf6" stroke="#2c6b66" stroke-width="3"/><rect x="106" y="364" width="124" height="12" rx="6" fill="#2c6b66"/><text x="168" y="401" font-size="30" text-anchor="middle">⚓</text><text x="168" y="420" font-size="13" font-weight="700" text-anchor="middle" fill="#222b33">鸡岛码头</text><rect x="450" y="364" width="124" height="68" rx="6" fill="#fffdf6" stroke="#c0552f" stroke-width="3"/><rect x="450" y="364" width="124" height="12" rx="6" fill="#c0552f"/><text x="512" y="401" font-size="30" text-anchor="middle">🏮</text><text x="512" y="420" font-size="13" font-weight="700" text-anchor="middle" fill="#222b33">岛上集市</text><rect x="524" y="198" width="124" height="68" rx="6" fill="#fffdf6" stroke="#35566e" stroke-width="3"/><rect x="524" y="198" width="124" height="12" rx="6" fill="#35566e"/><text x="586" y="235" font-size="30" text-anchor="middle">🚓</text><text x="586" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#222b33">警局后门</text><rect x="278" y="62" width="124" height="68" rx="6" fill="#fffdf6" stroke="#4a7c46" stroke-width="3"/><rect x="278" y="62" width="124" height="12" rx="6" fill="#4a7c46"/><text x="340" y="99" font-size="30" text-anchor="middle">⛰️</text><text x="340" y="118" font-size="13" font-weight="700" text-anchor="middle" fill="#222b33">后山</text><rect x="38" y="198" width="124" height="68" rx="6" fill="#fffdf6" stroke="#5a4466" stroke-width="3"/><rect x="38" y="198" width="124" height="12" rx="6" fill="#5a4466"/><text x="100" y="235" font-size="30" text-anchor="middle">🏚️</text><text x="100" y="254" font-size="13" font-weight="700" text-anchor="middle" fill="#222b33">黑市巷</text><text x="350" y="470" font-size="11" text-anchor="middle" fill="#6b6a63">实线 = 环岛街（相邻 1 钱/步）· 虚线 = 穿巷到中心（1 钱）</text></svg></div>
+  <div class="legend"><div class="leg"><div class="k">⚓</div><div><b>鸡岛码头</b>：顾客需求多为「剪+推」，情报偏 🕵 人证。开局最稳的一区。</div></div><div class="leg"><div class="k">🏮</div><div><b>岛上集市</b>：顾客最多、悬赏最多，情报偏 💰 动机。钱赚得最快。</div></div><div class="leg"><div class="k">🚓</div><div><b>警局后门</b>：顾客需求偏「剃」，情报偏 ⏰ 时机。赏金高，变体里更刺激。</div></div><div class="leg"><div class="k">⛰️</div><div><b>后山</b>：1 符号客人多，好伺候但钱少，情报偏 🔍 物证。</div></div><div class="leg"><div class="k">🕳️</div><div><b>黑市巷</b>：3 符号贵客最多，情报 🔍/💰 混杂，只有这里刷得出 4 枚大单。</div></div><div class="leg"><div class="k">🏪</div><div><b>大保J发廊</b>：不产顾客、不产悬赏。每天结束所有棋子回到这里。</div></div></div>
+  <div class="box" style="margin-top:4mm">
+    <h4>三条地图规则</h4>
+    <ol>
+      <li><b>免费走位</b>：白天接谁的客，棋子就免费落到谁的区——这是你唯一不花钱的位移。</li>
+      <li><b>花钱走位</b>：夜晚开始前，付 1 钱走 1 步（沿环岛街相邻；中心与所有区相邻）。每人每晚限 1 次。</li>
+      <li><b>同区才能出刀</b>：夜晚只能对「自己所在区」的悬赏令出手。所以白天那张顾客卡，其实是你的「今晚行动许可」。</li>
+    </ol>
+  </div>
+  <div class="table-layout">
+    <div class="tl"><h6>悬赏墙</h6><p>每天翻 <b>3 张</b>悬赏令<br>摆在桌子中间<br>天黑全弃</p></div>
+    <div class="tl"><h6>店门口</h6><p>每天翻 <b>人数+1 张</b>顾客卡<br>一字排开<br>4 人局必有 1 张剩下</p></div>
+    <div class="tl"><h6>工具摊</h6><p>常驻 <b>3 张</b>工具卡<br>采买时从这里挑<br>买走即补</p></div>
+    <div class="tl"><h6>四个牌堆</h6><p>顾客 · 悬赏 · 陷阱<br>+ 4 摞情报卡</p></div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>一页速查</h2><div class="sub">ONE-PAGE REFERENCE</div></div>
+  <div class="hr"></div>
+  <div class="cards3">
+    <div class="box">
+      <h4>① 一天的五步</h4>
+      <div class="flow">
+        <div class="step"><i>1</i><div><b>天亮</b>：翻 人数+1 张顾客到店门口；翻 3 张悬赏令上墙（只活一天）。</div></div>
+        <div class="step"><i>2</i><div><b>白天</b>：从起始玩家顺时针，每人挑 1 位顾客 → 收钱、拿情报、棋子移到他的区。</div></div>
+        <div class="step"><i>3</i><div><b>傍晚</b>：可选，付 1 钱走 1 步（每人 1 次）。</div></div>
+        <div class="step"><i>4</i><div><b>夜晚</b>：收入少者先，每人 1 个行动（出刀 / 采买 / 歇业）。</div></div>
+        <div class="step"><i>5</i><div><b>换日</b>：弃剩余顾客与悬赏；棋子回发廊；起始标记左传。</div></div>
+      </div>
+    </div>
+    <div class="box">
+      <h4>② 剪发怎么算钱</h4>
+      <p style="font-size:9pt"><b>收入 = 满足的符号数 × 2 钱</b><br>
+      <b>＋ 全部满足：额外 +1 钱小费</b><br>
+      情报 = 卡面印的枚数（<b>与手艺无关，永远全额</b>）</p>
+      <table class="tbl">
+        <tr><th>符号</th><th>全满足</th><th>缺 1 个</th><th>0 个</th></tr>
+        <tr><td>1 个需求</td><td>3 钱</td><td>—</td><td>0 钱</td></tr>
+        <tr><td>2 个需求</td><td>5 钱</td><td>2 钱</td><td>0 钱</td></tr>
+        <tr><td>3 个需求</td><td>7 钱</td><td>4 钱</td><td>2 / 0 钱</td></tr>
+      </table>
+      <p style="margin-top:2mm">工具是<b>永久装备</b>，满足符号<b>不消耗</b>；槽满 5 格才需要换牌。</p>
+    </div>
+    <div class="box">
+      <h4>③ 出刀</h4>
+      <p><b>资格</b>：同区 + 情报总数 ≥ 需求枚数<br>
+      <b>支付</b>：任意类型，按枚数付<br>
+      <b>翻 1 张陷阱</b>：战力 ≥ 威胁 → 得手</p>
+      <p style="margin-top:1.6mm">得手 → 赏金（<b>含要害 +2 / 无要害 −2</b>）<br>
+      失手 → 退一半情报（向下）+ 该令警戒 +1<br>
+      <b>原需求 + 警戒 ≥ 6</b> → 目标跑路，弃牌</p>
+    </div>
+    <div class="box">
+      <h4>④ 出刀成功率</h4>
+      <table class="tbl">
+        <tr><th>战力</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+        <tr><td>成功</td><td>0%</td><td>25%</td><td>50%</td><td>75%</td><td>92%</td><td>100%</td></tr>
+      </table>
+      <p style="margin-top:2mm">陷阱 12 张的威胁分布：<b>1×3、2×3、3×3、4×2、5×1</b>。<br>
+      战力 = 工具槽里所有卡右上角数字之和。</p>
+      <p style="margin-top:1.6mm"><b>战力 0 时永远失败</b>——前两晚请老实补装备。</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:4mm">
+    <h4>⑤ 胜负与三种夜晚行动</h4>
+    <p><b>8 天结束后钱最多者胜</b>（平：情报多 → 工具多 → 共享）。</p>
+    <p style="margin-top:1.4mm"><b>出刀</b>：见上。<b>采买</b>：付 3 钱从工具摊挑 1 张（槽满要弃 1 张）。
+    <b>歇业</b>：盲抽 1 张工具 + 得 1 钱。</p>
+  </div>
+  <div class="cards3" style="margin-top:4mm">
+    <div class="box">
+      <h4>⑥ 前三天照着做</h4>
+      <p><b>第 1 天</b>：挑「有悬赏令的区」的客人（哪怕钱少）。夜里采买，挑战力 2 的工具。<br>
+      <b>第 2 天</b>：继续补到 2-3 张工具。战力还不到 3 就别出刀。<br>
+      <b>第 3 天</b>：战力 3（成功率 75%）开始接 5 钱小单，同时攒 ⏰/🕵 准备中单。</p>
+    </div>
+    <div class="box">
+      <h4>⑦ 名词对照</h4>
+      <p><b>战力</b>：工具卡右上角数字之和。<br>
+      <b>威胁</b>：陷阱卡上的数字，战力 ≥ 威胁才得手。<br>
+      <b>要害</b>：悬赏令上标的那个情报类型。<br>
+      <b>精准 / 失准</b>：付的情报含要害 +2 钱 / 一枚都没有 −2 钱。<br>
+      <b>警戒</b>：失手一次的记录，会让需求 +1。</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:4mm">
+    <h4>⑧ 五个最常见的失误（新手局 90% 都栽在这里）</h4>
+    <div class="mist">
+      <div>① <b>战力 0 就出刀</b>——成功率 0%，等于把情报倒进海里。</div>
+      <div>② <b>只看钱不看区</b>——接了没悬赏令那一区的客，今晚只能干看着。</div>
+      <div>③ <b>把情报全花在 5 钱小单</b>——中单永远差 1 枚。</div>
+      <div>④ <b>想把悬赏令留到明天</b>——它只活一天，天亮全弃。</div>
+      <div>⑤ <b>忘了失手会涨价</b>——同一个人连打两次，这单就废了。</div>
+      <div>⑥ <b>工具槽塞满 0 战力</b>——5 格是硬上限，中期会卡死你。</div>
+    </div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>玩家板 ×4</h2><div class="sub">PLAYER BOARDS · 打印后沿实线裁开</div></div>
+  <div class="hr"></div>
+  <div class="boards">
+    <div class="board">
+      <h3>🪒 阿七理发店<small>SHOP No.1 · 玩家板</small></h3>
+      <div class="slots"><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div></div>
+      <div class="lbl">情报区（按类型堆放，无上限）</div>
+      <div class="ibox"><div class="ibx"><div class="e">🕵</div><div class="n">人证</div></div><div class="ibx"><div class="e">🔍</div><div class="n">物证</div></div><div class="ibx"><div class="e">💰</div><div class="n">动机</div></div><div class="ibx"><div class="e">⏰</div><div class="n">时机</div></div></div>
+      <div class="track"><span>天数</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="row">
+        <div class="pwbox">战力 <b>__</b></div>
+        <div class="pwbox">钱袋 <b>__</b></div>
+      </div>
+    </div>
+    <div class="board">
+      <h3>🌸 十三发廊<small>SHOP No.2 · 玩家板</small></h3>
+      <div class="slots"><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div></div>
+      <div class="lbl">情报区（按类型堆放，无上限）</div>
+      <div class="ibox"><div class="ibx"><div class="e">🕵</div><div class="n">人证</div></div><div class="ibx"><div class="e">🔍</div><div class="n">物证</div></div><div class="ibx"><div class="e">💰</div><div class="n">动机</div></div><div class="ibx"><div class="e">⏰</div><div class="n">时机</div></div></div>
+      <div class="track"><span>天数</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="row">
+        <div class="pwbox">战力 <b>__</b></div>
+        <div class="pwbox">钱袋 <b>__</b></div>
+      </div>
+    </div>
+    <div class="board">
+      <h3>🐔 鸡记老铺<small>SHOP No.3 · 玩家板</small></h3>
+      <div class="slots"><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div></div>
+      <div class="lbl">情报区（按类型堆放，无上限）</div>
+      <div class="ibox"><div class="ibx"><div class="e">🕵</div><div class="n">人证</div></div><div class="ibx"><div class="e">🔍</div><div class="n">物证</div></div><div class="ibx"><div class="e">💰</div><div class="n">动机</div></div><div class="ibx"><div class="e">⏰</div><div class="n">时机</div></div></div>
+      <div class="track"><span>天数</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="row">
+        <div class="pwbox">战力 <b>__</b></div>
+        <div class="pwbox">钱袋 <b>__</b></div>
+      </div>
+    </div>
+    <div class="board">
+      <h3>👑 王子沙龙<small>SHOP No.4 · 玩家板</small></h3>
+      <div class="slots"><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div><div class="slot">工具槽</div></div>
+      <div class="lbl">情报区（按类型堆放，无上限）</div>
+      <div class="ibox"><div class="ibx"><div class="e">🕵</div><div class="n">人证</div></div><div class="ibx"><div class="e">🔍</div><div class="n">物证</div></div><div class="ibx"><div class="e">💰</div><div class="n">动机</div></div><div class="ibx"><div class="e">⏰</div><div class="n">时机</div></div></div>
+      <div class="track"><span>天数</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="row">
+        <div class="pwbox">战力 <b>__</b></div>
+        <div class="pwbox">钱袋 <b>__</b></div>
+      </div>
+    </div></div>
+  <div class="box" style="margin-top:4mm">
+    <h4>怎么用</h4>
+    <p>左侧 5 格放工具卡（正面朝上，全桌可见）；下方 4 格分别堆 4 类情报；「天数」8 个圆圈是给你划日子的——
+    划到第 8 个圈时游戏结束；最下面两格填「战力」与「钱袋」，建议直接放钱币，一目了然。</p>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>棋子 · 标记 · 钱币</h2><div class="sub">PAWNS · TOKENS · MONEY</div></div>
+  <div class="hr"></div>
+  <div class="pieces"><div class="pawn"><div class="pe">🪒</div><span>阿七</span></div><div class="pawn"><div class="pe">🌸</div><span>十三</span></div><div class="pawn"><div class="pe">🐔</div><span>大保</span></div><div class="pawn"><div class="pe">👑</div><span>王子</span></div></div>
+  <div class="box" style="margin-bottom:4mm">
+    <h4>棋子（4 枚 · 裁圆后对折粘贴，中间夹一枚硬币更压手）</h4>
+    <p style="color:#6b6a63">棋子用来标记「你此刻在哪个区」。每天换日时全部回到中心的大保J发廊。</p>
+  </div>
+  <div class="mk"><div>起始玩家</div><div>工具摊</div><div>悬赏墙</div><div>陷阱牌堆</div><div>警戒 ●</div><div>警戒 ●</div><div>警戒 ●</div><div>警戒 ●</div><div>警戒 ●</div><div>警戒 ●</div><div>警戒 ●</div><div>警戒 ●</div></div>
+  <div class="box" style="margin-top:4mm">
+    <h4>钱币（60 张 · 面额 1）</h4>
+    <p style="color:#6b6a63">终局钱最多者胜，所以钱要摆得显眼。也可以直接用小豆子替代，1 颗 = 1 钱。</p>
+    <div class="money"><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div><div class="bill">1 钱</div></div>
+  </div>
+  <div class="box" style="margin-top:4mm">
+    <h4>省事做法（不想裁 60 张钱）</h4>
+    <p>用一小把豆子或硬币代替钱，<b>1 枚 = 1 钱</b>。桌上每个人面前摊一小堆，付钱时直接推过去，比纸片更快也更有「分赃」的感觉。
+    唯一要注意的是：终局点钱时要数两遍，别让争议毁了一局。</p>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>顾客卡 1/6</h2><div class="sub">CUSTOMERS · 9 PER PAGE</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.01</span></div>
+        <div class="nm">卖鱼强<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「别碰我的胡子。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.02</span></div>
+        <div class="nm">老船长<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「赶时间，随便剪剪。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.03</span></div>
+        <div class="nm">扛包的老陈<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「我这头发被风吹了一整年。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.04</span></div>
+        <div class="nm">补网阿嫂<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「剪完还得回去卸货。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.05</span></div>
+        <div class="nm">修船小工<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「剪短点，我要出海。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.06</span></div>
+        <div class="nm">钓鱼佬<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「别碰我的胡子。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.07</span></div>
+        <div class="nm">摆渡人<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「赶时间，随便剪剪。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.08</span></div>
+        <div class="nm">鱼摊小妹<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「我这头发被风吹了一整年。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.09</span></div>
+        <div class="nm">醉水手<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「剪完还得回去卸货。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div></div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>顾客卡 2/6</h2><div class="sub">CUSTOMERS · 9 PER PAGE</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#2c6b66"><span>⚓ 鸡岛码头</span><span>No.10</span></div>
+        <div class="nm">灰鳍帮小弟<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「剪短点，我要出海。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.11</span></div>
+        <div class="nm">阿婆<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「给我弄个流行的。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.12</span></div>
+        <div class="nm">卖豆腐的<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「便宜点行不行？」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.13</span></div>
+        <div class="nm">糖水伯<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「我摆了十年摊，头一回进店。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.14</span></div>
+        <div class="nm">猪肉荣<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「剪完给我扎个辫子。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.15</span></div>
+        <div class="nm">算命先生<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「听说你手艺不错。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.16</span></div>
+        <div class="nm">收摊小贩<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「给我弄个流行的。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.17</span></div>
+        <div class="nm">卖花姑娘<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「便宜点行不行？」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.18</span></div>
+        <div class="nm">修伞匠<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「我摆了十年摊，头一回进店。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div></div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>顾客卡 3/6</h2><div class="sub">CUSTOMERS · 9 PER PAGE</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.19</span></div>
+        <div class="nm">凉茶仔<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">💨<span>吹</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「剪完给我扎个辫子。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#c0552f"><span>🏮 岛上集市</span><span>No.20</span></div>
+        <div class="nm">电器铺老板<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「听说你手艺不错。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.21</span></div>
+        <div class="nm">片警小张<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「我下班还要开会。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.22</span></div>
+        <div class="nm">值班老李<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「别问，剪就行。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.23</span></div>
+        <div class="nm">档案室小周<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「所里规定不能留长。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.24</span></div>
+        <div class="nm">协警阿豪<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「我这头是制服的一部分。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.25</span></div>
+        <div class="nm">交警阿伟<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「就修一下边。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.26</span></div>
+        <div class="nm">户籍科大姐<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「我下班还要开会。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.27</span></div>
+        <div class="nm">拘留所看守<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「别问，剪就行。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div></div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>顾客卡 4/6</h2><div class="sub">CUSTOMERS · 9 PER PAGE</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.28</span></div>
+        <div class="nm">片警小李<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「所里规定不能留长。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#35566e"><span>🚓 警局后门</span><span>No.29</span></div>
+        <div class="nm">法医老赵<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「我这头是制服的一部分。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">⏰</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.30</span></div>
+        <div class="nm">小飞<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「头发长了，进山不方便。」</div>
+        <div class="bot">
+          <div class="intel"><b>⏰</b><span>时机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.31</span></div>
+        <div class="nm">砍柴佬<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「我三年没剪过了。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.32</span></div>
+        <div class="nm">采药婆婆<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「随便，别太短。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.33</span></div>
+        <div class="nm">竹林守林人<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「剪下的头发能沤肥吗？」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.34</span></div>
+        <div class="nm">养蜂人<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">💨<span>吹</span></div><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「我背柴的绳子老缠头发。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.35</span></div>
+        <div class="nm">挑山工<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「头发长了，进山不方便。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.36</span></div>
+        <div class="nm">山庙和尚<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「我三年没剪过了。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div></div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>顾客卡 5/6</h2><div class="sub">CUSTOMERS · 9 PER PAGE</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.37</span></div>
+        <div class="nm">巡山员<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「随便，别太短。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#4a7c46"><span>⛰️ 后山</span><span>No.38</span></div>
+        <div class="nm">摘笋娃<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「剪下的头发能沤肥吗？」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.39</span></div>
+        <div class="nm">神秘客<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「你镜子摆错方向了。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🕵</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.40</span></div>
+        <div class="nm">独眼老板<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「我不记得我来过。」</div>
+        <div class="bot">
+          <div class="intel"><b>🕵</b><span>人证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.41</span></div>
+        <div class="nm">刀疤刘<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「你什么都没看见。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.42</span></div>
+        <div class="nm">赌坊荷官<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「别多问，钱不少你。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.43</span></div>
+        <div class="nm">收赃的<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div></div>        <div class="req">需求 1 个符号 · 全满足 3 钱</div>
+        <div class="say">「剪完我从后门走。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.44</span></div>
+        <div class="nm">假洋鬼子<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「你镜子摆错方向了。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.45</span></div>
+        <div class="nm">拳馆师父<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">🔌<span>推</span></div><div class="sym">🪒<span>剃</span></div><div class="sym">✂️<span>剪</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「我不记得我来过。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div></div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>顾客卡 6/6</h2><div class="sub">CUSTOMERS · 9 PER PAGE</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.46</span></div>
+        <div class="nm">纹身师<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「你什么都没看见。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">🔍</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.47</span></div>
+        <div class="nm">走私船主<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">✂️<span>剪</span></div><div class="sym">🔌<span>推</span></div><div class="sym">💨<span>吹</span></div></div>        <div class="req">需求 3 个符号 · 全满足 7 钱</div>
+        <div class="say">「别多问，钱不少你。」</div>
+        <div class="bot">
+          <div class="intel"><b>🔍</b><span>物证 ×3</span></div>
+          <div class="pay">情报 <b>3</b> 枚</div>
+        </div>
+      </div>
+      <div class="card cust">
+        <div class="wm">💰</div>
+        <div class="top" style="background:#5a4466"><span>🏚️ 黑市巷</span><span>No.48</span></div>
+        <div class="nm">拉皮条的老鼠<small>CUSTOMER</small></div>
+        <div class="syms"><div class="sym">💨<span>吹</span></div><div class="sym">🪒<span>剃</span></div></div>        <div class="req">需求 2 个符号 · 全满足 5 钱</div>
+        <div class="say">「剪完我从后门走。」</div>
+        <div class="bot">
+          <div class="intel"><b>💰</b><span>动机 ×2</span></div>
+          <div class="pay">情报 <b>2</b> 枚</div>
+        </div>
+      </div></div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>悬赏令 1/3</h2><div class="sub">BOUNTY · 24 CARDS · 每日只翻 3 张</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⚓ 鸡岛码头 · No.01</div>
+        <div class="who">🐟</div>
+        <div class="bname">偷鱼的猫</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>🕵</b> 人证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">雇主不留名，只留钱。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏮 岛上集市 · No.02</div>
+        <div class="who">🎺</div>
+        <div class="bname">半夜吹号的老陈</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>⏰</b> 时机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">这单只今天有效。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⛰️ 后山 · No.03</div>
+        <div class="who">🧦</div>
+        <div class="bname">偷袜大盗</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>🔍</b> 物证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">别问是谁买的单。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏮 岛上集市 · No.04</div>
+        <div class="who">🍢</div>
+        <div class="bname">烤串不给钱的三哥</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>💰</b> 动机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">抓到送警局，赏金现场结。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⚓ 鸡岛码头 · No.05</div>
+        <div class="who">🛴</div>
+        <div class="bname">顺走电动车的小胖</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>🔍</b> 物证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">雇主不留名，只留钱。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏮 岛上集市 · No.06</div>
+        <div class="who">🥟</div>
+        <div class="bname">白吃三十个饺子</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>💰</b> 动机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">这单只今天有效。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⛰️ 后山 · No.07</div>
+        <div class="who">🐔</div>
+        <div class="bname">偷鸡的邻居</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>💰</b> 动机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">别问是谁买的单。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏚️ 黑市巷 · No.08</div>
+        <div class="who">📻</div>
+        <div class="bname">深夜放戏曲</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>⏰</b> 时机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">抓到送警局，赏金现场结。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🚓 警局后门 · No.09</div>
+        <div class="who">🪣</div>
+        <div class="bname">拎走公用水桶</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>🕵</b> 人证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">雇主不留名，只留钱。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div></div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>悬赏令 2/3</h2><div class="sub">BOUNTY · 24 CARDS · 每日只翻 3 张</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⚓ 鸡岛码头 · No.10</div>
+        <div class="who">🌂</div>
+        <div class="bname">借伞不还</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>🕵</b> 人证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">这单只今天有效。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⛰️ 后山 · No.11</div>
+        <div class="who">🎣</div>
+        <div class="bname">钓走别人鱼获</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>🔍</b> 物证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">别问是谁买的单。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏮 岛上集市 · No.12</div>
+        <div class="who">🧊</div>
+        <div class="bname">偷冰块做刨冰</div>
+        <div class="meta">
+          <div class="chip">需要 <b>2</b> 枚情报</div>
+          <div class="chip">要害 <b>⏰</b> 时机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>5</b><span>钱</span></div>
+        <div class="note">抓到送警局，赏金现场结。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏚️ 黑市巷 · No.13</div>
+        <div class="who">💼</div>
+        <div class="bname">假钞贩子</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>🔍</b> 物证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">雇主不留名，只留钱。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⚓ 鸡岛码头 · No.14</div>
+        <div class="who">🏍️</div>
+        <div class="bname">飞车抢包</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>⏰</b> 时机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">这单只今天有效。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⛰️ 后山 · No.15</div>
+        <div class="who">🔧</div>
+        <div class="bname">拆电表的</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>🕵</b> 人证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">别问是谁买的单。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏚️ 黑市巷 · No.16</div>
+        <div class="who">🎰</div>
+        <div class="bname">地下牌局庄家</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>💰</b> 动机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">抓到送警局，赏金现场结。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏮 岛上集市 · No.17</div>
+        <div class="who">🧪</div>
+        <div class="bname">卖假药的</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>🔍</b> 物证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">雇主不留名，只留钱。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🚓 警局后门 · No.18</div>
+        <div class="who">🔫</div>
+        <div class="bname">收保护费的</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>🕵</b> 人证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">这单只今天有效。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div></div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>悬赏令 3/3</h2><div class="sub">BOUNTY · 24 CARDS · 每日只翻 3 张</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏮 岛上集市 · No.19</div>
+        <div class="who">🎭</div>
+        <div class="bname">冒充记者</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>🕵</b> 人证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">别问是谁买的单。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⚓ 鸡岛码头 · No.20</div>
+        <div class="who">🚬</div>
+        <div class="bname">走私香烟</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>⏰</b> 时机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">抓到送警局，赏金现场结。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏚️ 黑市巷 · No.21</div>
+        <div class="who">💍</div>
+        <div class="bname">假珠宝商</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>💰</b> 动机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">雇主不留名，只留钱。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">⛰️ 后山 · No.22</div>
+        <div class="who">🐍</div>
+        <div class="bname">放蛇吓人的</div>
+        <div class="meta">
+          <div class="chip">需要 <b>3</b> 枚情报</div>
+          <div class="chip">要害 <b>🕵</b> 人证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>7</b><span>钱</span></div>
+        <div class="note">这单只今天有效。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🏚️ 黑市巷 · No.23</div>
+        <div class="who">👑</div>
+        <div class="bname">白莲教「先生」</div>
+        <div class="meta">
+          <div class="chip">需要 <b>4</b> 枚情报</div>
+          <div class="chip">要害 <b>🔍</b> 物证</div>
+        </div>
+        <div class="money"><span>赏金</span><b>10</b><span>钱</span></div>
+        <div class="note">别问是谁买的单。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div>
+      <div class="card bounty">
+        <div class="bt">悬 赏 令</div>
+        <div class="area">🚓 警局后门 · No.24</div>
+        <div class="who">🦂</div>
+        <div class="bname">杀手「蝎子」</div>
+        <div class="meta">
+          <div class="chip">需要 <b>4</b> 枚情报</div>
+          <div class="chip">要害 <b>⏰</b> 时机</div>
+        </div>
+        <div class="money"><span>赏金</span><b>10</b><span>钱</span></div>
+        <div class="note">抓到送警局，赏金现场结。</div>
+        <div class="alert"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="seal">赏</div>
+      </div></div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>工具卡 1/2</h2><div class="sub">TOOLS · 24 CARDS · 双用：理发 + 战力</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剪</span><div class="pw">0</div></div>
+        <div class="ico">✂️</div>
+        <div class="ttl">生锈剪刀</div>
+        <div class="dsc">「剪两下就卡住。」<br>满足「剪」· 战力 0</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剪</span><div class="pw">0</div></div>
+        <div class="ico">✂️</div>
+        <div class="ttl">家用剪刀</div>
+        <div class="dsc">「厨房借来的。」<br>满足「剪」· 战力 0</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剪</span><div class="pw">1</div></div>
+        <div class="ico">✂️</div>
+        <div class="ttl">美发剪</div>
+        <div class="dsc">「吃饭的家伙。」<br>满足「剪」· 战力 1</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剪</span><div class="pw">1</div></div>
+        <div class="ico">✂️</div>
+        <div class="ttl">大保J神剪</div>
+        <div class="dsc">「阿七的招牌货。」<br>满足「剪」· 战力 1</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剪</span><div class="pw">2</div></div>
+        <div class="ico">✂️</div>
+        <div class="ttl">气功剪</div>
+        <div class="dsc">「内力灌进去，头发自己断。」<br>满足「剪」· 战力 2</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剪</span><div class="pw">2</div></div>
+        <div class="ico">✂️</div>
+        <div class="ttl">千刃剪</div>
+        <div class="dsc">「一秒一百剪，看不清。」<br>满足「剪」· 战力 2</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 推</span><div class="pw">0</div></div>
+        <div class="ico">🔌</div>
+        <div class="ttl">老式推子</div>
+        <div class="dsc">「一插电就跳闸。」<br>满足「推」· 战力 0</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 推</span><div class="pw">0</div></div>
+        <div class="ico">🔌</div>
+        <div class="ttl">充电推子</div>
+        <div class="dsc">「电量只够一个头。」<br>满足「推」· 战力 0</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 推</span><div class="pw">1</div></div>
+        <div class="ico">🔌</div>
+        <div class="ttl">静音推子</div>
+        <div class="dsc">「邻居不来敲门。」<br>满足「推」· 战力 1</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 推</span><div class="pw">1</div></div>
+        <div class="ico">🔌</div>
+        <div class="ttl">进口推子</div>
+        <div class="dsc">「说明书是外文。」<br>满足「推」· 战力 1</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 推</span><div class="pw">2</div></div>
+        <div class="ico">🔌</div>
+        <div class="ttl">金刚推子</div>
+        <div class="dsc">「推铁都不带停。」<br>满足「推」· 战力 2</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 推</span><div class="pw">2</div></div>
+        <div class="ico">🔌</div>
+        <div class="ttl">无声推子</div>
+        <div class="dsc">「连他自己都听不见。」<br>满足「推」· 战力 2</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 吹</span><div class="pw">0</div></div>
+        <div class="ico">💨</div>
+        <div class="ttl">破吹风</div>
+        <div class="dsc">「只有冷风。」<br>满足「吹」· 战力 0</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 吹</span><div class="pw">0</div></div>
+        <div class="ico">💨</div>
+        <div class="ttl">理发店吹风</div>
+        <div class="dsc">「吹得动，也烫得慌。」<br>满足「吹」· 战力 0</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 吹</span><div class="pw">1</div></div>
+        <div class="ico">💨</div>
+        <div class="ttl">大风量吹风</div>
+        <div class="dsc">「一开机，纸都飞了。」<br>满足「吹」· 战力 1</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 吹</span><div class="pw">1</div></div>
+        <div class="ico">💨</div>
+        <div class="ttl">恒温吹风</div>
+        <div class="dsc">「不烫头皮，客人爱。」<br>满足「吹」· 战力 1</div>
+      </div></div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>工具卡 2/2</h2><div class="sub">TOOLS · 24 CARDS · 双用：理发 + 战力</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 吹</span><div class="pw">2</div></div>
+        <div class="ico">💨</div>
+        <div class="ttl">涡轮吹风</div>
+        <div class="dsc">「噪音像拖拉机。」<br>满足「吹」· 战力 2</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 吹</span><div class="pw">2</div></div>
+        <div class="ico">💨</div>
+        <div class="ttl">静音涡轮</div>
+        <div class="dsc">「风大，却不吵。」<br>满足「吹」· 战力 2</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剃</span><div class="pw">0</div></div>
+        <div class="ico">🪒</div>
+        <div class="ttl">剃刀片</div>
+        <div class="dsc">「一次性的，钝得快。」<br>满足「剃」· 战力 0</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剃</span><div class="pw">0</div></div>
+        <div class="ico">🪒</div>
+        <div class="ttl">折叠剃刀</div>
+        <div class="dsc">「爷爷传下来的。」<br>满足「剃」· 战力 0</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剃</span><div class="pw">1</div></div>
+        <div class="ico">🪒</div>
+        <div class="ttl">精钢剃刀</div>
+        <div class="dsc">「开刃要半小时。」<br>满足「剃」· 战力 1</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剃</span><div class="pw">1</div></div>
+        <div class="ico">🪒</div>
+        <div class="ttl">老刀匠剃刀</div>
+        <div class="dsc">「刃口薄得能透光。」<br>满足「剃」· 战力 1</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剃</span><div class="pw">2</div></div>
+        <div class="ico">🪒</div>
+        <div class="ttl">剃头刀</div>
+        <div class="dsc">「一刀下去，寸草不生。」<br>满足「剃」· 战力 2</div>
+      </div>
+      <div class="card mini tool">
+        <div class="band"></div>
+        <div class="k"><span>工具 · 剃</span><div class="pw">2</div></div>
+        <div class="ico">🪒</div>
+        <div class="ttl">暗影剃刀</div>
+        <div class="dsc">「出鞘时没人看见。」<br>满足「剃」· 战力 2</div>
+      </div></div>
+  <div class="box" style="margin-top:5mm">
+    <h4>右上角那个数字，就是「战力」</h4>
+    <p>工具卡两用：白天它满足顾客的需求符号（<b>不消耗</b>），夜里它的数字加进你的总战力。
+    每人最多 5 格——所以「要不要塞一张 0 战力、但能补一个符号的牌」，是本作最常见的取舍。</p>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>陷阱卡</h2><div class="sub">TRAPS · 12 CARDS · 出刀必翻</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 1</span></div>
+        <div class="ico">📹</div>
+        <div class="ttl">街口探头</div>
+        <div class="dsc">「警局的探头正好转过来。」<br>战力 ≥ 1 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 1</span></div>
+        <div class="ico">🍜</div>
+        <div class="ttl">熟人老客</div>
+        <div class="dsc">「上周你才给他剪过头发。」<br>战力 ≥ 1 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 1</span></div>
+        <div class="ico">🛵</div>
+        <div class="ttl">摩托没油</div>
+        <div class="dsc">「追到一半，车熄了。」<br>战力 ≥ 1 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 2</span></div>
+        <div class="ico">🕶️</div>
+        <div class="ttl">两个黑衣人</div>
+        <div class="dsc">「他们不说话，但站位很专业。」<br>战力 ≥ 2 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 2</span></div>
+        <div class="ico">🐕</div>
+        <div class="ttl">看门狗</div>
+        <div class="dsc">「旺财不认生，只认牙。」<br>战力 ≥ 2 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 2</span></div>
+        <div class="ico">🚪</div>
+        <div class="ttl">反锁的门</div>
+        <div class="dsc">「里面上了三道锁。」<br>战力 ≥ 2 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 3</span></div>
+        <div class="ico">🪞</div>
+        <div class="ttl">替身</div>
+        <div class="dsc">「床上那个「人」，是个气球。」<br>战力 ≥ 3 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 3</span></div>
+        <div class="ico">🔪</div>
+        <div class="ttl">反手一刀</div>
+        <div class="dsc">「他比你想象的快。」<br>战力 ≥ 3 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 3</span></div>
+        <div class="ico">📞</div>
+        <div class="ttl">一个电话</div>
+        <div class="dsc">「他接起来只说了一句：「来了」。」<br>战力 ≥ 3 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 4</span></div>
+        <div class="ico">👥</div>
+        <div class="ttl">一窝蜂</div>
+        <div class="dsc">「整条街的人都探出头来看。」<br>战力 ≥ 4 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 4</span></div>
+        <div class="ico">🧨</div>
+        <div class="ttl">桌上的鞭炮</div>
+        <div class="dsc">「谁碰谁点着。」<br>战力 ≥ 4 才能得手</div>
+      </div>
+      <div class="card mini trap">
+        <div class="band"></div>
+        <div class="k"><span>陷阱</span><span class="big">威胁 5</span></div>
+        <div class="ico">🌫️</div>
+        <div class="ttl">起雾</div>
+        <div class="dsc">「雾里什么都看不清，包括你自己。」<br>战力 ≥ 5 才能得手</div>
+      </div></div>
+  <div class="box" style="margin-top:5mm">
+    <h4>威胁分布（决定了你该练到几点战力）</h4>
+    <table class="tbl">
+      <tr><th>威胁值</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+      <tr><td>张数</td><td>3</td><td>3</td><td>3</td><td>2</td><td>1</td></tr>
+      <tr><td>对应战力成功率</td><td>25%</td><td>50%</td><td>75%</td><td>92%</td><td>100%</td></tr>
+    </table>
+    <p style="margin-top:2mm">翻完放回牌堆底，所以 12 张会循环出现。<b>只有 1 张威胁 5（起雾）</b>——战力 5 之后你不再需要运气。</p>
+  </div>
+  <div class="finote">小提示：出刀前先报一下自己战力，让全桌一起看陷阱卡——比一个人偷偷翻更有戏剧性，也能避免争论。</div>
+</section>
+
+<section class="pg">
+  <div class="phead"><h2>情报卡 1/3</h2><div class="sub">INTEL · 48 CARDS · 4 TYPES × 12</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>1-1</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「有人见过他往码头走」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>1-2</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「地上留了一枚纽扣」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>1-3</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「他欠了一屁股债」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>1-4</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「他每天申时准时出门」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>1-5</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「邻居说他最近总往集市跑」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>1-6</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「门把手上挂着一根线头」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>1-7</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「为了给妹妹凑学费」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>1-8</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「每逢初一会去庙里」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>1-9</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「街口大妈认得这张脸」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>1-10</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「桌上剩半杯没喝完的茶」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>1-11</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「有人抢了他的摊位」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>1-12</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「下雨天他一定在家」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>1-13</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「卖菜的说他换了条路」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>1-14</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「墙缝里塞着半张纸条」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>1-15</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「他要凑钱赎一块表」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>1-16</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「他只在打烊后出现」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div></div>
+  <div class="finote">情报 <b>永不丢失</b>：今天用不上，留到后天也行 · 支付时<b>按枚数</b>算，类型随意混搭 · 只有「含要害 / 无要害」才影响赏金 ±2 钱</div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>情报卡 2/3</h2><div class="sub">INTEL · 48 CARDS · 4 TYPES × 12</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>2-1</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「邻居说他最近总往集市跑」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>2-2</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「门把手上挂着一根线头」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>2-3</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「为了给妹妹凑学费」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>2-4</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「每逢初一会去庙里」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>2-5</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「街口大妈认得这张脸」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>2-6</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「桌上剩半杯没喝完的茶」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>2-7</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「有人抢了他的摊位」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>2-8</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「下雨天他一定在家」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>2-9</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「卖菜的说他换了条路」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>2-10</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「墙缝里塞着半张纸条」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>2-11</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「他要凑钱赎一块表」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>2-12</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「他只在打烊后出现」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>2-13</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「船工说他半夜上过船」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>2-14</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「门槛上有新鲜的泥印」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>2-15</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「他和人打过一架」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>2-16</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「月圆那晚他不锁门」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div></div>
+  <div class="finote">情报 <b>永不丢失</b>：今天用不上，留到后天也行 · 支付时<b>按枚数</b>算，类型随意混搭 · 只有「含要害 / 无要害」才影响赏金 ±2 钱</div>
+</section>
+<section class="pg">
+  <div class="phead"><h2>情报卡 3/3</h2><div class="sub">INTEL · 48 CARDS · 4 TYPES × 12</div></div>
+  <div class="hr"></div>
+  <div class="sheet">
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>3-1</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「街口大妈认得这张脸」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>3-2</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「桌上剩半杯没喝完的茶」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>3-3</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「有人抢了他的摊位」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>3-4</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「下雨天他一定在家」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>3-5</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「卖菜的说他换了条路」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>3-6</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「墙缝里塞着半张纸条」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>3-7</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「他要凑钱赎一块表」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>3-8</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「他只在打烊后出现」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>3-9</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「船工说他半夜上过船」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>3-10</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「门槛上有新鲜的泥印」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>3-11</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「他和人打过一架」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>3-12</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「月圆那晚他不锁门」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#35566e"></div>
+        <div class="k"><span>人证</span><span>3-13</span></div>
+        <div class="ico">🕵</div>
+        <div class="ttl">人证</div>
+        <div class="hint">「有人见过他往码头走」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#4a7c46"></div>
+        <div class="k"><span>物证</span><span>3-14</span></div>
+        <div class="ico">🔍</div>
+        <div class="ttl">物证</div>
+        <div class="hint">「地上留了一枚纽扣」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#c0552f"></div>
+        <div class="k"><span>动机</span><span>3-15</span></div>
+        <div class="ico">💰</div>
+        <div class="ttl">动机</div>
+        <div class="hint">「他欠了一屁股债」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div>
+      <div class="card mini intel">
+        <div class="band" style="background:#a8761f"></div>
+        <div class="k"><span>时机</span><span>3-16</span></div>
+        <div class="ico">⏰</div>
+        <div class="ttl">时机</div>
+        <div class="hint">「他每天申时准时出门」</div>
+        <div class="dsc">出刀时支付 · 按枚数算</div>
+      </div></div>
+  <div class="finote">情报 <b>永不丢失</b>：今天用不上，留到后天也行 · 支付时<b>按枚数</b>算，类型随意混搭 · 只有「含要害 / 无要害」才影响赏金 ±2 钱</div>
+</section>
+</body>
+</html>
