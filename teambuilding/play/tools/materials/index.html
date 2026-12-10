@@ -60,6 +60,9 @@
     <h2>勾选游戏</h2>
     <p class="hint">勾选游戏 → 一键生成带数量建议的物资清单，可打印带去现场</p>
     <input id="search" class="search-box" placeholder="搜索游戏名称…" oninput="renderGameList()">
+    <label for="people">实际参与人数（不填则不限）</label>
+    <input id="people" class="search-box" type="number" min="1" step="1" placeholder="例如 12" oninput="renderGameList()">
+    <p class="hint">按全场建议优先筛选；可分组仅表示组规模可行，主持人及观察员按原文另核。物资数量保留原文的每组／每人单位，尚未按本次人数换算。筛选保留已勾选项。</p>
     <div id="gameList"></div>
     <div class="summary-line">已选 <b id="selCount">0</b> 款游戏</div>
     <div class="btn-row">
@@ -84,6 +87,7 @@
   <a href="https://ai.aitboy.cn/teambuilding/">团建游戏库</a>
 </div>
 
+<script src="../../../assets/people.js"></script>
 <script>
 // 内置游戏物资数据：每款游戏 + 物资数组（名称 + 数量建议）
 var GAMES = [
@@ -906,12 +910,14 @@ function renderGameList() {
   filterText = (document.getElementById('search').value || '').trim().toLowerCase();
   var html = '';
   var count = 0;
+  var people = Number(document.getElementById('people').value);
   GAMES.forEach(function (g, i) {
+    if (!peopleMatch(g, people)) return;
     if (filterText && g.name.toLowerCase().indexOf(filterText) < 0) return;
     count++;
     html += '<label class="game-item">';
     html += '<input type="checkbox" data-i="' + i + '"' + (sel[i] ? ' checked' : '') + ' onchange="toggleSel(' + i + ', this.checked)">';
-    html += '<span class="g-name">' + esc(g.name) + '</span>';
+    html += '<span class="g-name">' + esc(g.name) + '<small style="display:block">' + esc(peopleLabel(g, people)) + '</small></span>';
     html += '<span class="g-cnt">' + g.materials.length + ' 项物资</span>';
     html += '</label>';
   });

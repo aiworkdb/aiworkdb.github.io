@@ -42,6 +42,7 @@
 | 目录 | 说明 |
 | :--- | :--- |
 | [wechat-articles/](wechat-articles/) | 团建游戏库微信推广文章（7 篇） |
+| [wechat-dashboard/](wechat-dashboard/) | 🖥️ 公众号「聚会游戏」运营工作台（发布日历 / 主题系列 / 内容库 / 数据洞察 / 选题池） |
 | [prompt/](prompt/) | Prompt 资源 |
 | [docs/](docs/) | 项目文档（发布指南等） |
 | [scripts/](scripts/) | 工具脚本 |

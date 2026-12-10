@@ -94,6 +94,7 @@
   <a href="https://ai.aitboy.cn/teambuilding/">游戏库首页</a>
 </div>
 
+<script src="../../../assets/people.js"></script>
 <script>
 // 游戏库：剧本杀 6 + 综艺 6 + 经典 8
 // venue: indoor / outdoor / both
@@ -213,9 +214,9 @@ var ctx = canvas.getContext('2d');
 
 function inPeopleRange(g) {
   if (peopleFilter === 'all') return true;
-  if (peopleFilter === 's') return g.pmin <= 10;
-  if (peopleFilter === 'm') return g.pmax >= 10 && g.pmin <= 20;
-  if (peopleFilter === 'l') return g.pmax >= 20;
+  if (peopleFilter === 's') return peopleInBucket(g, 1, 10);
+  if (peopleFilter === 'm') return peopleInBucket(g, 10, 20);
+  if (peopleFilter === 'l') return peopleInBucket(g, 20, Infinity);
   return true;
 }
 function inVenueRange(g) {
@@ -277,7 +278,7 @@ function draw(list) {
 function refresh() {
   currentList = filtered();
   document.getElementById('countLine').textContent =
-    currentList.length ? ('当前候选 ' + currentList.length + ' 款，转到谁玩谁') : '当前条件下没有游戏，放宽筛选试试';
+    currentList.length ? ('当前候选 ' + currentList.length + ' 款；请核对实际人数、分组和物资后再开局') : '当前条件下没有游戏，放宽筛选试试';
   document.getElementById('resultCard').classList.remove('show');
   draw(currentList);
 }
@@ -314,7 +315,7 @@ function spin() {
 
 function showResult(g) {
   document.getElementById('rName').textContent = g.name;
-  var tags = [g.cat, g.pmin + '–' + g.pmax + ' 人', g.mins,
+  var tags = [g.cat, peopleLabel(g), g.mins,
     g.venue === 'indoor' ? '室内' : (g.venue === 'outdoor' ? '户外/园区' : '室内/户外')];
   document.getElementById('rTags').innerHTML = tags.map(function (t) {
     return '<span class="r-tag">' + t + '</span>';

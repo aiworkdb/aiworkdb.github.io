@@ -23,8 +23,8 @@
   .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
   .field { display: flex; flex-direction: column; gap: 4px; }
   .field label { font-size: 0.78em; color: #888; }
-  .field select { padding: 8px 12px; border: 1px solid #d0d5e0; border-radius: 8px; font-size: 0.9em; background: #fff; color: #1a1a2e; min-width: 130px; }
-  .field select:focus { outline: none; border-color: #5b8cfe; }
+  .field select, .field input { padding: 8px 12px; border: 1px solid #d0d5e0; border-radius: 8px; font-size: 0.9em; background: #fff; color: #1a1a2e; min-width: 130px; }
+  .field select:focus, .field input:focus { outline: none; border-color: #5b8cfe; }
   .reset { margin-left: auto; background: none; border: none; color: #5b8cfe; font-size: 0.85em; cursor: pointer; padding: 8px 4px; }
   .reset:hover { text-decoration: underline; }
   .count { font-size: 0.9em; color: #555; margin: 4px 2px 12px; }
@@ -66,17 +66,8 @@
     <h3>⚙️ 条件过滤</h3>
     <div class="row">
       <div class="field">
-        <label>团队人数</label>
-        <select id="people">
-          <option value="0">不限</option>
-          <option value="6">6 人左右</option>
-          <option value="8">8 人左右</option>
-          <option value="10">10 人左右</option>
-          <option value="15">15 人左右</option>
-          <option value="20">20 人左右</option>
-          <option value="30">30 人左右</option>
-          <option value="40">40 人以上</option>
-        </select>
+        <label for="people">实际参与人数</label>
+        <input id="people" type="number" min="1" step="1" placeholder="填写实际人数；留空不限">
       </div>
       <div class="field">
         <label>时长上限</label>
@@ -153,7 +144,7 @@ function filtered() {
   var tagSet = selectedTagSet();
   var list = GAMES.filter(function (g) {
     if (state.cat && g.cat !== state.cat) return false;
-    if (state.people) { if (g.unit === 'group') { if (state.people < g.pmin) return false; } else if (!(g.pmin <= state.people && g.pmax >= state.people)) return false; }
+    if (!peopleMatch(g, state.people)) return false;
     if (state.mins && g.mins > state.mins) return false;
     if (state.venue === 'indoor' && g.venue === 'outdoor') return false;
     if (state.venue === 'outdoor' && g.venue === 'indoor') return false;
@@ -173,7 +164,7 @@ function venueText(v) { return v === 'both' ? '室内/户外' : (v === 'outdoor'
 function render() {
   var tagSet = selectedTagSet();
   var list = filtered();
-  document.getElementById('count').innerHTML = '共 <b>' + list.length + '</b> 款游戏符合条件' +
+  document.getElementById('count').innerHTML = '共 <b>' + list.length + '</b> 款候选（按建议范围筛选；分组仍需核对玩法、主持与物资）' +
     (state.domains.length ? '（按命中能力数排序）' : '（未选能力域，按名称排序）');
   var grid = document.getElementById('grid');
   var html = '';
@@ -182,9 +173,9 @@ function render() {
       var hit = tagSet[a] ? ' hit' : '';
       return '<span class="tag' + hit + '">' + a + '</span>';
     }).join('');
-    html += '<a class="card" href="../../../' + g.url + '">' +
+    html += '<a class="card" href="' + g.url + '">' +
       '<div class="head"><span class="cat-ico">' + CAT_ICON[g.cat] + '</span><span class="name">' + g.name + '</span></div>' +
-      '<div class="meta">' + CAT_NAME[g.cat] + ' · ' + g.pmin + '-' + g.pmax + '人 · 约' + g.mins + '分钟 · ' + venueText(g.venue) + '</div>' +
+      '<div class="meta">' + CAT_NAME[g.cat] + ' · ' + peopleLabel(g, state.people) + ' · 约' + g.mins + '分钟 · ' + venueText(g.venue) + '</div>' +
       '<div class="tags">' + tags + '</div>' +
       '<div class="go">查看完整指南 →</div>' +
       '</a>';
@@ -229,7 +220,7 @@ function buildChips() {
 }
 
 function bindSelects() {
-  document.getElementById('people').onchange = function () { state.people = +this.value; render(); };
+  document.getElementById('people').oninput = function () { state.people = +this.value; render(); };
   document.getElementById('mins').onchange = function () { state.mins = +this.value; render(); };
   document.getElementById('venue').onchange = function () { state.venue = this.value; render(); };
   var catSel = document.getElementById('cat');
@@ -249,7 +240,7 @@ function bindSelects() {
   };
   document.getElementById('reset').onclick = function () {
     state = { domains: [], people: 0, mins: 0, venue: '', cat: '' };
-    document.getElementById('people').value = '0';
+    document.getElementById('people').value = '';
     document.getElementById('mins').value = '0';
     document.getElementById('venue').value = '';
     catSel.value = '';

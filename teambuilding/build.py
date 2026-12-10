@@ -387,17 +387,37 @@ def table_pairs(txt):
 HEADER_VALS = {'数量', '说明', '备注', '值', '内容', '用途', '用量', '单位', '序号'}
 
 
-def parse_total_people(ppl_raw):
-    """从「（全场 12–40 人）」里解析全场上限，返回 (min, max) 或 None。
+PEOPLE_RANGE = r'(\d+)\s*(?:[–—\-~～－至到]\s*(\d+))?'
+PEOPLE_NOUN = r'(?:人|名|位)'
 
-    人数有两种口径：每组人数（怎么分组）和全场上限（我能带多少人去）。
-    筛选用前者，决定要不要带人用后者，页面两个都要给。
+
+def team_product(ppl_raw):
+    """仅解析主配置「3 队 × 3–4 人」，不读取括号中的赛道等局部配置。
+
+    返回 (lo, hi, per_group)：per_group 为 True 表示原文带「每组」前缀，
+    即乘积是「每组人数」而非「全场人数」。
     """
-    m = re.search(r'全场\s*(\d+)\s*[–\-~]?\s*(\d*)\s*人', ppl_raw or '')
+    s = re.sub(r'^(?:建议|推荐)\s*', '', (ppl_raw or '').replace('**', '').strip())
+    m = re.match(r'^(?:(每组)\s*|全场\s*)?' + PEOPLE_RANGE + r'\s*(?:个)?队\s*[×xX*]\s*'
+                 r'(?:每队\s*)?' + PEOPLE_RANGE + r'\s*人', s)
     if not m:
         return None
-    lo = int(m.group(1))
-    hi = int(m.group(2)) if m.group(2) else lo
+    grp = bool(m.group(1))
+    a, b, c, d = (int(x) if x else None for x in m.groups()[1:])
+    return (a * c, (b or a) * (d or c), grp)
+
+
+def parse_total_people(ppl_raw):
+    """优先解析显式全场人数，其次由主配置的队数乘每队人数得到全场。
+
+    带「每组」前缀的队数×人数乘积是「每组人数」，不是全场，返回 None。
+    """
+    s = (ppl_raw or '').replace('**', '')
+    m = re.search(r'全场\s*' + PEOPLE_RANGE + r'\s*' + PEOPLE_NOUN, s)
+    if not m:
+        tp = team_product(s)
+        return None if not tp or tp[2] else (tp[0], tp[1])
+    lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
     return (min(lo, hi), max(lo, hi))
 
 
@@ -406,9 +426,15 @@ def detect_unit(ppl_raw):
 
     坑：「20-40人（分4-6人/队，至少4队）」的主数字是全场 20-40，
     不能因为串里出现了「/队」就当成每组人数。
+    坑2：带「每组」前缀的「每组 3 队 × 3–4 人」是每组人数，
+    乘积（9–12）是每组规模，不是全场。
     """
-    s = re.sub(r'^(?:建议|推荐)\s*', '', (ppl_raw or '').strip())
-    m = re.match(r'^\s*(\d+)\s*[–\-~]?\s*(\d*)\s*人\s*(.*)$', s)
+    tp = team_product(ppl_raw)
+    if tp:
+        # 带「每组」前缀 → 每组人数；否则队数×每队人数即全场（单组配置）
+        return 'group' if tp[2] else 'total'
+    s = re.sub(r'^(?:建议|推荐)\s*', '', (ppl_raw or '').replace('**', '').strip())
+    m = re.match(r'^\s*' + PEOPLE_RANGE + r'\s*' + PEOPLE_NOUN + r'\s*(.*)$', s)
     if m:
         # 主数字紧跟「/组 /队 /桌 /公司」→ 分组口径。
         # 括号里的说明不算：「8–30 人（2–6 队，每队 3–10 人）」主数字是全场。
@@ -508,22 +534,17 @@ def parse_stars(s):
 
 
 def parse_people(s):
-    """返回 (min, max, raw_label)"""
+    """返回主配置的人数，队数、最佳人数与主持人数不参与取前两个数。"""
     if not s:
-        return (0, 0, '不限')
-    if re.search(r'任意|不限|无限制', s):
-        # 「任意人数（建议 8–50 人）」：下限用建议值，否则会解析成 0–50，
-        # 首页显示「0 人」，筛选也失去意义。
-        m = re.search(r'(\d+)\s*[–\-~]\s*(\d+)', s)
-        if m:
-            return (int(m.group(1)), int(m.group(2)), s)
-        return (0, 0, '不限')
-    nums = [int(x) for x in re.findall(r'\d+', s)]
-    if not nums:
-        return (0, 0, s)
-    if len(nums) >= 2:
-        return (min(nums[0], nums[1]), max(nums[0], nums[1]), s)
-    return (nums[0], nums[0], s)
+        return (0, 0, '人数未知')
+    product = team_product(s)
+    if product:
+        return (product[0], product[1], s)
+    m = re.search(PEOPLE_RANGE + r'\s*' + PEOPLE_NOUN, s.replace('**', ''))
+    if m:
+        a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+        return (min(a, b), max(a, b), s)
+    return (0, 0, s)
 
 
 def parse_ability(txt):
@@ -660,6 +681,41 @@ def load_game(md_path):
     # 注意「20-40人（分4-6人/队）」这类写法主数字是全场，不能被后面的「/队」带偏。
     unit = detect_unit(ppl_raw)
 
+    # 全场人数（total_ppl）与口径标注（ppl_scope）
+    # 三种来源，不可混为一谈：
+    #   total      —— 原文显式给了「全场 X–Y 人」，最权威
+    #   single_round —— 原文没写「全场」，但主数字就是「这一场来多少人」
+    #                  （桌游一套道具 / 剧本杀一局 / 人结一个大圈）。
+    #                  这类回退成主数字区间，是语义补全，不是编造。
+    #   per_group  —— 原文写的是「每组 / 每桌 N–M 人」，多组可并行，全场未知。
+    #                  这类**绝不**回退，否则 30 人玩 5 桌会被误判成「只能 3–6 人」。
+    # 判据只看 detect_unit() 的结果：不能在全文里搜「每组」——括号里的
+    # 「（分组轮转，每组 6-10 人）」是分组说明，主数字 6-60 人仍是全场。
+    # 2026-11-03 立：此前 75 款 total_ppl=None 被误读成「数据缺失」，
+    # 实际是 per_group 口径没有全场语义。加 scope 让消费方能正确判断。
+    total_ppl = parse_total_people(ppl_raw)
+    if total_ppl:
+        ppl_scope = 'total'
+    elif unit == 'group':
+        ppl_scope = 'per_group'
+    elif pmax:
+        total_ppl = (pmin, pmax)
+        ppl_scope = 'single_round'
+    elif re.search(r'任意人数|不限人数|人数不限|无限制', ppl_raw):
+        ppl_scope = 'unlimited'
+    else:
+        ppl_scope = 'unknown'
+
+    # 「可至 N 人 / 可加至 N 人」：扩展参与上限。
+    # 例：末日种子库「实际玩家3–5人；加1名轮换观察员可至6人」→ 参与范围 3–6。
+    # 只在已有区间上扩展上限，不把 per_group 的每组上限误当全场。
+    if total_ppl:
+        mcap = re.search(r'可(?:加|增|至|加至|增至)?\s*至?\s*(\d+)\s*人', ppl_raw)
+        if mcap:
+            cap = int(mcap.group(1))
+            if cap > total_ppl[1]:
+                total_ppl = (total_ppl[0], cap)
+
     # 场地
     venue, vkey = detect_venue(venue_raw, txt)
 
@@ -676,6 +732,7 @@ def load_game(md_path):
         'duration_raw': dur_raw,
         'base_duration_raw': base_dur_raw,
         'total_ppl': list(total_ppl) if total_ppl else None,
+        'ppl_scope': ppl_scope,
         'dmin': dmin,
         'dmax': dmax,
         'people_raw': ppl_raw,
@@ -738,13 +795,29 @@ def fmt_dur(g):
 
 
 def fmt_people(g):
-    a, b, u = g['pmin'], g['pmax'], g.get('unit', 'total')
-    suffix = '/组' if u == 'group' else ''
-    if b == 0:
-        return '不限人数'
-    if a == 0:
-        return f'≤ {b} 人' + suffix
-    return (f'{a}–{b} 人{suffix}' if a != b else f'{a} 人{suffix}')
+    def span(a, b):
+        return f'{a}–{b} 人' if a != b else f'{a} 人'
+
+    tp = g.get('total_ppl')
+    per_group = g.get('ppl_scope') == 'per_group' or g.get('unit') == 'group'
+    group = span(g['pmin'], g['pmax']) + '/组' if per_group and g['pmax'] else ''
+    if tp:
+        return '全场建议 ' + span(*tp) + ('；' + group if group else '')
+    if per_group and g['pmin'] > 0 and g['pmax'] >= g['pmin']:
+        return group + '；可分组，全场未注明'
+    if g.get('ppl_scope') == 'unlimited':
+        return '人数不限（原文）'
+    return '人数待核实'
+
+
+def sync_people_js(source):
+    """工具统一加载同一个人数模块，不触碰内嵌清单。"""
+    tag = '<script src="../../../assets/people.js"></script>'
+    if tag in source:
+        return source
+    if '<script>' not in source:
+        raise ValueError('找不到工具内联脚本')
+    return source.replace('<script>', tag + '\n<script>', 1)
 
 
 # ────────────────────────────────────────────────────────────
@@ -949,12 +1022,9 @@ def build_page(g, prev_g, next_g, related, idx, total):
     prop_fact = (f'<div class="fact fact-wide"><div class="fact-k">🧰 道具</div>'
                  f'<div class="fact-v">{html.escape(props_txt)}</div></div>'
                  if props_txt else '')
-    tp = g.get('total_ppl')
-    if tp:
-        ttxt = (f'{tp[0]}–{tp[1]} 人' if tp[0] != tp[1] else f'{tp[0]} 人')
-        total_ppl_html = f'<small>全场 {html.escape(ttxt)}</small>'
-    else:
-        total_ppl_html = ''
+    raw_people = g.get('people_raw') or ''
+    total_ppl_html = (f'<small>原文：{html.escape(raw_people)}</small>'
+                      if re.search(r'主持|观察员|另计', raw_people) else '')
     base_raw = (g.get('base_duration_raw') or '').strip()
     if base_raw:
         btxt = re.sub(r'\s*min\s*$', '', base_raw).strip()
@@ -1206,6 +1276,7 @@ INDEX = '''<!DOCTYPE html>
   <a href="play/index.html"><span class="t-ico">🎮</span>在线玩</a>
 </nav>
 
+<script src="assets/people.js"></script>
 <script>
 (function(){{
   var q=document.getElementById('q'),clr=document.getElementById('clr'),
@@ -1215,7 +1286,7 @@ INDEX = '''<!DOCTYPE html>
       cats=[].slice.call(document.querySelectorAll('.cat')),
       st={{ppl:'',dur:'',ven:'',ab:'',q:''}};
 
-  var P={{'u10':[0,10],'10-30':[10,30],'30-60':[30,60],'60p':[60,9999]}};
+  var P={{'u10':[1,10],'10-30':[10,30],'30-60':[30,60],'60p':[60,Infinity]}};
   var D={{'d15':[0,15],'d30':[15,30],'d60':[30,60],'d120':[60,120],'d120p':[120,9999]}};
 
   function ov(a,b,lo,hi){{ return a<=hi && b>=lo; }}
@@ -1223,12 +1294,9 @@ INDEX = '''<!DOCTYPE html>
   function ok(el){{
     if(st.ppl){{
       var p=el.dataset.p.split(',').map(Number), r=P[st.ppl];
-      if(el.dataset.u==='group'){{
-        // 每组人数：能凑出一组即可（多组并行），只排除「目标人数少于最小成组人数」
-        if(r[1] < p[0]) return false;
-      }} else {{
-        if(!ov(p[0], p[1]===0?9999:p[1], r[0], r[1])) return false;
-      }}
+      var g={{pmin:p[0],pmax:p[1],unit:el.dataset.u,ppl_scope:el.dataset.scope,
+             total_ppl:el.dataset.total?el.dataset.total.split(',').map(Number):null}};
+      if(!peopleInBucket(g,r[0],r[1])) return false;
     }}
     if(st.dur){{ var d=el.dataset.d.split(',').map(Number), r2=D[st.dur];
         if(!ov(d[0],d[1],r2[0],r2[1])) return false; }}
@@ -1262,7 +1330,7 @@ INDEX = '''<!DOCTYPE html>
     }}
     var active=[st.ppl,st.dur,st.ven,st.ab,st.q].filter(Boolean).length;
     reset.classList.toggle('on',active>0);
-    hint.textContent = st.ppl ? '· 标「/组」的可多组并行' 
+    hint.textContent = st.ppl ? '· 全场建议优先；可分组仅表示组规模可行，需核对玩法与物资'
                       : (active?('· 已用 '+active+' 个条件'):'');
   }}
 
@@ -1524,8 +1592,8 @@ def cmd_index():
                                     ' '.join(g['abilities'])]).lower()
             cards.append(
                 f'''<a class="gcard" href="{g['html']}"
-   data-p="{g['pmin']},{g['pmax']}" data-d="{g['dmin']},{g['dmax']}"
-   data-v="{g['vkey']}" data-u="{g['unit']}" data-ab="{html.escape('|'.join(g['abilities']))}"
+   data-p="{g['pmin']},{g['pmax']}" data-d="{g['dmin']},{g['dmax']}" data-cat="{cat_id}"
+   data-v="{g['vkey']}" data-u="{g['unit']}" data-scope="{g['ppl_scope']}" data-total="{','.join(map(str, g.get('total_ppl') or []))}" data-ab="{html.escape('|'.join(g['abilities']))}"
    data-s="{html.escape(search_blob, quote=True)}"
    style="--cc:{a1}">
   <div class="gc-name">{html.escape(g['name'])}</div>

@@ -119,6 +119,7 @@
   <a href="https://ai.aitboy.cn/teambuilding/">团建游戏库</a>
 </div>
 
+<script src="../../../assets/people.js"></script>
 <script>
 // 当前选择（每个维度最多一个）
 var SELECTED = { purpose: '', form: '', people: '', duration: '' };
@@ -269,7 +270,7 @@ function gameLinkHtml(g, cls) {
   return '<a class="' + cls + ' no-print" href="' + g.link + '" target="_blank" rel="noopener">' + g.linkLabel + '</a>';
 }
 
-// 生成方案：匹配目的，且至少满足一项其他条件
+// 生成方案：四项条件同时匹配，人数档表示档内存在候选人数。
 function generatePlan() {
   var dims = ['purpose', 'form', 'people', 'duration'];
   for (var i = 0; i < dims.length; i++) {
@@ -282,28 +283,22 @@ function generatePlan() {
 
   var matched = GAMES.filter(function (g) {
     if (g.purpose !== p) return false;
-    return g.forms.indexOf(f) >= 0 || g.peoples.indexOf(pe) >= 0 || g.durations.indexOf(d) >= 0;
+    var ranges = { '10人以下': [1, 10], '10-30人': [10, 30], '30人以上': [30, Infinity] };
+    return g.forms.indexOf(f) >= 0 && peopleInBucket(g, ranges[pe][0], ranges[pe][1]) && g.durations.indexOf(d) >= 0;
   });
 
-  var loose = false;
-  if (matched.length < 3) {
-    // 条件过严时放宽：仅按目的匹配
-    matched = GAMES.filter(function (g) { return g.purpose === p; });
-    loose = true;
-  }
-
   var picked = shuffle(matched).slice(0, 5);
-  renderResult(picked, p, f, pe, d, loose);
+  renderResult(picked, p, f, pe, d);
   document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
 }
 
 // 渲染推荐结果 + 时间轴
-function renderResult(picked, p, f, pe, d, loose) {
+function renderResult(picked, p, f, pe, d) {
   var html = '';
   html += '<div class="card" id="print-area">';
   html += '<h2>推荐方案</h2>';
   html += '<div class="summary">目的：' + p + ' ｜ 形式：' + f + ' ｜ 人数：' + pe + ' ｜ 时长：' + d + '</div>';
-  if (loose) html += '<div class="warn">匹配游戏较少，已放宽为仅按目的推荐。</div>';
+  html += '<div class="warn">人数档表示档内有可选人数，不代表整档都适用。按每款全场建议核对实际人数；仅有每组人数时，还需核对分组、主持与物资。</div>';
 
   if (picked.length === 0) {
     html += '<p style="color:#888;">没有找到匹配的游戏，请调整条件后重试。</p>';
@@ -312,8 +307,9 @@ function renderResult(picked, p, f, pe, d, loose) {
     picked.forEach(function (g, i) {
       html += '<div class="game-card">';
       html += '<div class="game-head"><span class="g-idx">' + (i + 1) + '</span><b>' + g.name + '</b></div>';
-      html += '<div class="g-tags"><span>' + g.purpose + '</span><span>' + g.forms.join('/') + '</span><span>' + g.peoples.join('/') + '</span><span>' + g.durations.join('/') + '</span></div>';
+      html += '<div class="g-tags"><span>' + g.purpose + '</span><span>' + g.forms.join('/') + '</span><span>' + peopleLabel(g) + '</span><span>' + g.durations.join('/') + '</span></div>';
       html += '<p>' + g.play + '</p>';
+      if (g.abilities && g.abilities.length) html += '<p>训练能力：' + g.abilities.join('、') + '</p>';
       html += gameLinkHtml(g, 'btn-link');
       html += '</div>';
     });

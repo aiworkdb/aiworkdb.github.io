@@ -464,8 +464,8 @@ function renderDone() {
   document.getElementById('winnerLine').textContent = winner;
 
   // 负分代价规则（2026-10-20 按读者 Francis 实测反馈补入）
-  // 没有下行代价时，出黑（+3 保底）成了零风险选择，双方都不会先动，
-  // 博弈张力直接归零。负分方必须付出代价，「先出黑还是先冒险」才重新是决策。
+  // 黑黑各得 +3；单方出黑遇红得 -5，因此 +3 不是保底，出黑也非零风险。
+  // 预先约定的负分代价增加结算赌注，不改变本轮矩阵中出红严格占优的关系。
   var penaltyBox = document.getElementById('penaltyBox');
   var losers = ranked.filter(function (r) { return r.v < 0; }).map(function (r) { return r.k; });
   if (losers.length) {
