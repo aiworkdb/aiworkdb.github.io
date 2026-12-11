@@ -177,6 +177,7 @@ boardgames/
 | [异人之下：八奇技·夺炁](category/card/yiren-eight-arts/README.md) | 卡牌 | 2-4人 | 40-60分钟 | 中等 |
 | [宝可梦：太晶巢穴](category/cooperative/pokemon-tera-raid-nest/README.md) | 合作 | 2-4人 | 50-70分钟 | 中等偏难 |
 | [刺客伍六七：暗影理发店](category/strategy/scissor-seven-shadow-barber/README.md) | 策略 | 2-4人 | 45-60分钟 | 中等 |
+| [魂环：七世回响](category/cooperative/spirit-circle-seven-echoes/README.md) | 合作 | 2-4人 | 60-80分钟 | 中等偏难 |
 
 ## 添加新桌游
 

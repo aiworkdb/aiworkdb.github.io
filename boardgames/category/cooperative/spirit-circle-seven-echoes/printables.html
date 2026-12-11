@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魂环：七世回响 · 打印道具</title>
+<style>
+:root{
+  --paper:#f7f4ec; --ink:#1c1a24; --ink2:#4c4956; --ink3:#8b8794;
+  --ember:#b4472e; --ring:#3d6b8c; --gold:#a8823c; --plum:#6b4a72;
+  --line:#cbc5b6; --soft:#eee9dc; --dark:#23212c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d8d4c9;color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:210mm;height:297mm;padding:9mm 10mm 13mm;margin:0 auto 6mm;background:var(--paper);
+  position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.pfoot{position:absolute;bottom:4.2mm;left:10mm;right:10mm;font-size:7pt;color:#9c9789;
+  border-top:.3mm solid var(--line);padding-top:1.3mm;display:flex;justify-content:space-between;letter-spacing:.06em}
+.print-hint{max-width:210mm;margin:0 auto 6mm;background:#fffdf0;border:.4mm solid var(--gold);
+  padding:4mm 6mm;font-size:9.2pt;line-height:1.7;color:#3d3527}
+.print-hint strong{color:var(--ember)}
+.print-hint ul{margin-left:5mm;line-height:1.8}
+h2.sec{font-size:12pt;letter-spacing:.1em;color:var(--ring);font-weight:700;
+  border-left:1.6mm solid var(--ring);padding-left:3mm;margin-bottom:1.6mm}
+p.lead{font-size:8pt;color:var(--ink2);line-height:1.55;margin-bottom:2.6mm}
+h3.sub{font-size:9pt;color:var(--ember);letter-spacing:.08em;margin:2.6mm 0 1.2mm}
+.tbl{width:100%;border-collapse:collapse;font-size:7.4pt}
+.tbl th{background:#e7e2d3;padding:1mm 1.4mm;text-align:left;border:.3mm solid var(--line);font-size:7.2pt}
+.tbl td{padding:.9mm 1.4mm;border:.3mm solid var(--line);color:var(--ink2)}
+.tbl .c{text-align:center}
+.note{font-size:7pt;color:var(--ink3);line-height:1.5;margin-top:1mm}
+.box{border:.4mm solid var(--line);padding:3mm;background:#fcfaf3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+
+/* ---------- 封面 ---------- */
+.cover{height:272mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cv-top{font-size:8pt;letter-spacing:.5em;color:var(--ink3)}
+.cv-mark{font-size:40pt;margin:5mm 0 1mm;letter-spacing:.1em;color:var(--ring)}
+.cv-title{font-size:40pt;letter-spacing:.12em;font-weight:800;line-height:1.15}
+.cv-sub{font-size:13pt;letter-spacing:.42em;color:var(--ember);margin-top:3mm}
+.cv-en{font-size:7pt;letter-spacing:.36em;color:var(--ink3);margin-top:3.5mm}
+.cv-line{width:60mm;height:.5mm;background:var(--ring);margin:6mm 0 4.5mm}
+.cv-desc{font-size:9pt;line-height:1.95;color:var(--ink2);max-width:132mm}
+.cv-badge{margin-top:6mm;font-size:8pt;letter-spacing:.16em;border:.4mm solid var(--ember);
+  color:var(--ember);padding:1.4mm 6mm;border-radius:20mm}
+.cv-tbl{margin-top:6mm;border-collapse:collapse;font-size:7.8pt}
+.cv-tbl td{border:.3mm solid var(--line);padding:1.4mm 4mm;color:var(--ink2)}
+.cv-tbl td:nth-child(odd){background:var(--soft);font-weight:700;color:var(--ink)}
+.cv-foot{margin-top:7mm;font-size:6.8pt;color:var(--ink3);letter-spacing:.05em}
+
+/* ---------- 卡牌 60x82 ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(3,60mm);gap:3.2mm 4mm;justify-content:center}
+.card{width:60mm;height:82mm;border:.4mm solid #23212c;background:#fffdf7;
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.c-band{display:flex;justify-content:space-between;align-items:center;padding:1.3mm 2mm;color:#fff}
+.c-band .cn{font-size:7.6pt;font-weight:700;letter-spacing:.05em}
+.c-band .cn i{font-style:normal;opacity:.82;font-weight:400;margin-right:1.2mm;font-size:6.4pt;letter-spacing:.06em}
+.c-band .ct{font-size:5.2pt;letter-spacing:.1em;opacity:.88}
+.c-icon{font-size:24pt;text-align:center;line-height:1.05}
+.c-top{margin-top:auto;display:flex;flex-direction:column}
+.c-body{padding:0 2.6mm;display:flex;flex-direction:column}
+.c-name{font-size:10.5pt;font-weight:700;text-align:center;letter-spacing:.05em;margin-top:.6mm}
+.c-en{font-size:5pt;text-align:center;color:var(--ink3);letter-spacing:.12em;margin-top:.3mm}
+.c-val{font-size:6.4pt;text-align:center;color:var(--ink2);margin-top:1.2mm;letter-spacing:.04em}
+.c-val b{font-size:8.4pt;color:var(--ember)}
+.c-desc{font-size:6.6pt;line-height:1.6;color:var(--ink);margin:1.8mm 2.6mm 0;padding:1.6mm 1.8mm;
+  background:var(--soft);border-left:.8mm solid var(--gold)}
+.c-desc b{color:var(--ember)}
+.c-hint{font-size:5.2pt;line-height:1.5;color:#8b8794;margin:1.6mm 2.6mm 0;
+  border-top:.22mm dotted #cbc5b6;padding-top:1mm;letter-spacing:.02em}
+.c-foot{margin-top:auto;font-size:5.6pt;color:var(--ink3);line-height:1.4;
+  padding:1.4mm 2.6mm;border-top:.25mm solid var(--line);letter-spacing:.02em;min-height:6mm}
+.card.empty{justify-content:center;align-items:center;background:transparent;border-style:dashed;border-color:#b9b3a3}
+.card.empty .e1{font-size:9pt;color:var(--ink3);letter-spacing:.2em}
+.card.empty .e2{font-size:6pt;color:#a9a496;margin-top:1.6mm;letter-spacing:.1em}
+/* 卡背 */
+.card.back{justify-content:center;align-items:center;border-color:#23212c;background:var(--dark)}
+.back-in{width:52mm;height:74mm;border:.3mm solid #ffffff55;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.4mm;color:#fff;text-align:center}
+.back-in .bg{font-size:19pt;letter-spacing:.24em}
+.back-in .bt{font-size:7.4pt;letter-spacing:.3em}
+.back-in .bs{font-size:5pt;letter-spacing:.16em;opacity:.7}
+
+/* ---------- 玩家板 ---------- */
+.pboard{width:190mm;height:118mm;border:.5mm solid #23212c;background:#fffdf7;position:relative;
+  display:flex;flex-direction:column;padding:3.6mm 4.6mm;margin:0 auto 4mm}
+.pb-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.4mm solid var(--line);padding-bottom:1.4mm}
+.pb-name{font-size:14pt;font-weight:800;letter-spacing:.1em}
+.pb-name span{font-size:6.6pt;color:var(--ink3);letter-spacing:.2em;margin-left:2mm;font-weight:400}
+.pb-tag{font-size:6.6pt;color:var(--ember);letter-spacing:.08em}
+.pb-main{display:grid;grid-template-columns:1.02fr .98fr;gap:3.6mm;margin-top:2.6mm;flex:1}
+.pb-box{border:.35mm solid var(--line);padding:2.2mm 2.4mm;background:#fffef9;display:flex;flex-direction:column}
+.pb-box h4{font-size:7.4pt;color:var(--ring);letter-spacing:.06em;margin-bottom:1.2mm}
+.slots{display:flex;gap:2.2mm}
+.slot{width:17.5mm;height:21mm;border:.3mm dashed #b9b3a3;border-radius:1.5mm;
+  display:flex;align-items:center;justify-content:center;font-size:5.8pt;color:#aaa596}
+.rings{display:flex;gap:2.2mm}
+.ring-slot{width:9.4mm;height:9.4mm;border:.35mm dashed var(--ring);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:7pt;color:var(--ring)}
+.acts{font-size:6.5pt;line-height:1.86;color:var(--ink2)}
+.acts b{color:var(--ember)}
+.acts .k{display:inline-block;width:4.6mm;text-align:center}
+.pb-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.6mm;margin-top:2.6mm}
+.pb-strip .pb-box{padding:1.8mm 2.2mm}
+.pb-strip .note{font-size:6pt;line-height:1.7;margin:0}
+.pb-foot{margin-top:2mm;display:flex;justify-content:space-between;font-size:5.8pt;color:var(--ink3);
+  border-top:.3mm solid var(--line);padding-top:1mm;letter-spacing:.04em}
+.pb-mark{position:absolute;left:4mm;bottom:9mm;font-size:34pt;opacity:.07;line-height:1}
+
+/* ---------- 标记 ---------- */
+.tokgrid{display:grid;justify-content:center;gap:2.6mm 2.6mm}
+.tok{width:23mm;height:23mm;border-radius:50%;border:.45mm solid #23212c;background:#fffdf7;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tok .t1{font-size:9.5pt;font-weight:800;letter-spacing:.04em;line-height:1}
+.tok .t2{font-size:4.8pt;color:var(--ink3);letter-spacing:.06em;margin-top:.6mm}
+.tok.ring{border-radius:0;clip-path:polygon(25% 3%,75% 3%,98% 50%,75% 97%,25% 97%,2% 50%)}
+.tok.big{width:27mm;height:27mm}
+.tok.big .t1{font-size:11pt}
+.marq{font-size:7.4pt;color:var(--ink3);letter-spacing:.28em;text-align:center;margin:1.6mm 0 2.4mm}
+.elabels{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 4mm;justify-items:center}
+.elabel{width:88mm;height:11mm;border:.4mm solid #23212c;display:flex;align-items:stretch;overflow:hidden}
+.elabel .eb{width:9mm;display:flex;align-items:center;justify-content:center;color:#fff;font-size:7pt;font-weight:700}
+.elabel .et{flex:1;display:flex;flex-direction:column;justify-content:center;padding-left:2.4mm}
+.elabel .et b{font-size:7.4pt;letter-spacing:.08em}
+.elabel .et span{font-size:5.4pt;color:var(--ink3);letter-spacing:.04em}
+
+/* ---------- 速查 ---------- */
+.qcard{width:92mm;height:126mm;border:.45mm solid #23212c;background:#fffdf7;padding:3.4mm;font-size:6.8pt;
+  display:flex;flex-direction:column;gap:1mm}
+.qcard h4{font-size:9pt;color:var(--ring);letter-spacing:.1em;border-bottom:.3mm solid var(--line);padding-bottom:1mm}
+.qcard table{width:100%;border-collapse:collapse;font-size:6.4pt}
+.qcard td{padding:.7mm .8mm;border-bottom:.2mm dotted #cfc9ba;vertical-align:top}
+.qcard td:first-child{width:16mm;color:var(--ring);font-weight:700}
+.qcard .big{font-size:7.2pt;color:var(--ember);font-weight:700;letter-spacing:.06em}
+
+@page{size:A4;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  body{background:#fff}
+  .page{margin:0;box-shadow:none;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  .print-hint{display:none}
+}
+</style>
+</head>
+<body>
+<section class="page">
+
+<div class="cover">
+  <div class="cv-top">C O O P E R A T I V E &nbsp; B O A R D &nbsp; G A M E</div>
+  <div class="cv-mark">◎</div>
+  <div class="cv-title">魂 环</div>
+  <div class="cv-sub">七 世 回 响</div>
+  <div class="cv-en">S P I R I T &nbsp; C I R C L E &nbsp;·&nbsp; S E V E N &nbsp; L I V E S &nbsp; E C H O</div>
+  <div class="cv-line"></div>
+  <div class="cv-desc">时间不是直线，而是一枚环。七段前世层层相扣，每一世都留下一笔没有结清的因果。<br>
+  环心封着一簇业火——每当有人踏过一段前世，业火就亮一分。<br>
+  在它烧穿环心之前，你们要把七世的因果逐一闭合成环。</div>
+  <div class="cv-badge">2-4 人 · 60-80 分钟 · 12 岁以上 · 中等偏难</div>
+  <table class="cv-tbl">
+    <tr><td>类别</td><td>全合作 · 路线规划</td><td>随机性</td><td>低（无骰子）</td></tr>
+    <tr><td>核心</td><td>环形移动 · 明牌取牌 · 同世成套</td><td>压力源</td><td>共享业火轨 0-22</td></tr>
+  </table>
+  <div class="cv-foot">打印道具 · 15 页 · 含地图 1 张 / 卡牌 60 张 / 玩家板 4 张 / 标记 37 枚</div>
+</div>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>封面 · 01 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">打印与组装说明</h2>
+<p class="lead">本文件共 15 页，全部横向内容为 A4 纵向单页。请按下面的清单逐页打印，缺一页都会玩不起来。</p>
+<div class="print-hint" style="margin:0 0 3mm">
+  <strong>⚠️ 重要打印提示：</strong>
+  <ul>
+    <li>使用 <strong>A4 纸</strong>打印，纸张边距选<strong>「无」或「最小」</strong>；缩放必须为 <strong>100%（实际大小）</strong>，不要选「适应页面」</li>
+    <li>在打印对话框中，务必<strong>勾选「背景图形 / Background graphics」</strong>，否则所有色块、色带都会消失</li>
+    <li><strong>卡牌、玩家板、标记</strong>建议用 <strong>200g 以上卡纸</strong>；地图建议 157g 以上</li>
+    <li>第 14 页是<strong>统一卡背</strong>：把这一页打印在<strong>每张卡面纸的背面</strong>（同一页重复 7 次），比逐张对齐可靠得多</li>
+    <li>裁切时沿卡牌外框的<strong>实线</strong>切，不要沿色带切；卡牌尺寸 60×82mm，正好装进标准卡套</li>
+  </ul>
+</div>
+<h3 class="sub">页序与内容核对表</h3>
+<table class="tbl">
+  <tr><th style="width:14mm">页码</th><th>内容</th><th style="width:26mm">建议纸张</th><th style="width:22mm">份数</th><th>备注</th></tr>
+  <tr><td class="c">01</td><td>封面</td><td>普通纸</td><td class="c">可选</td><td>不打也不影响游戏</td></tr>
+  <tr><td class="c">02</td><td>打印与组装说明（本页）</td><td>普通纸</td><td class="c">1</td><td>装订在规则书前面</td></tr>
+  <tr><td class="c">03</td><td><strong>时间之环地图</strong></td><td>卡纸 157g+</td><td class="c">1</td><td>整张不裁，直接铺桌</td></tr>
+  <tr><td class="c">04-05</td><td><strong>玩家板 ×4</strong>（阿岚 / 小满 / 老周 / 无名）</td><td>卡纸 200g+</td><td class="c">1</td><td>沿外框裁剪，2 人局只用前 2 张</td></tr>
+  <tr><td class="c">06</td><td><strong>标记页</strong>：魂片 24 / 魂环 7 / 棋子 4 / 业火 1 / 起始 1</td><td>卡纸 200g+</td><td class="c">1</td><td>魂片不够可再打一份</td></tr>
+  <tr><td class="c">07-09</td><td><strong>记忆卡</strong> M-01 ~ M-27</td><td>卡纸 200g+</td><td class="c">1</td><td>每页 9 张</td></tr>
+  <tr><td class="c">10</td><td><strong>记忆卡</strong> M-28 + <strong>因缘卡</strong> F-01 ~ F-08</td><td>卡纸 200g+</td><td class="c">1</td><td>共 9 张</td></tr>
+  <tr><td class="c">11</td><td><strong>遗物卡</strong> R-01 ~ R-09</td><td>卡纸 200g+</td><td class="c">1</td><td></td></tr>
+  <tr><td class="c">12</td><td><strong>遗物卡</strong> R-10 ~ R-14 + <strong>试炼卡</strong> T-01 ~ T-04</td><td>卡纸 200g+</td><td class="c">1</td><td></td></tr>
+  <tr><td class="c">13</td><td><strong>试炼卡</strong> T-05 ~ T-10 + 空白卡 3 张</td><td>卡纸 200g+</td><td class="c">1</td><td>空白卡用于自制</td></tr>
+  <tr><td class="c">14</td><td><strong>统一卡背</strong></td><td>卡纸 200g+</td><td class="c">7</td><td>打在每张卡面纸背面</td></tr>
+  <tr><td class="c">15</td><td>速查卡 ×4 + 难度表</td><td>普通纸/卡纸</td><td class="c">1</td><td>裁开一人一张</td></tr>
+</table>
+<h3 class="sub">五步组装</h3>
+<div class="grid3">
+  <div class="box"><h4 style="font-size:7.6pt;color:#3d6b8c;margin-bottom:1.2mm">1 · 先印卡面</h4>
+  <p style="font-size:7pt;line-height:1.7;color:#4c4956">打印第 07-13 页（7 张卡面纸，共 60 张卡 + 3 张空白）。</p></div>
+  <div class="box"><h4 style="font-size:7.6pt;color:#3d6b8c;margin-bottom:1.2mm">2 · 再印卡背</h4>
+  <p style="font-size:7pt;line-height:1.7;color:#4c4956">把这 7 张纸翻面，各自重复打印第 14 页。卡背完全一致，正反错位 1-2mm 也看不出来。</p></div>
+  <div class="box"><h4 style="font-size:7.6pt;color:#3d6b8c;margin-bottom:1.2mm">3 · 裁卡</h4>
+  <p style="font-size:7pt;line-height:1.7;color:#4c4956">沿 60×82mm 实线裁切。建议用裁纸刀 + 钢尺，比剪刀整齐得多。</p></div>
+  <div class="box"><h4 style="font-size:7.6pt;color:#3d6b8c;margin-bottom:1.2mm">4 · 裁标记</h4>
+  <p style="font-size:7pt;line-height:1.7;color:#4c4956">魂片 24 枚圆片、魂环 7 枚六边形、棋子 4 枚。可以贴在硬币上增加手感。</p></div>
+  <div class="box"><h4 style="font-size:7.6pt;color:#3d6b8c;margin-bottom:1.2mm">5 · 分装</h4>
+  <p style="font-size:7pt;line-height:1.7;color:#4c4956">按「世」把记忆卡（M-01~04 等）和遗物卡（每世 2 张）分袋，开局省 5 分钟。</p></div>
+  <div class="box"><h4 style="font-size:7.6pt;color:#b4472e;margin-bottom:1.2mm">别忘了</h4>
+  <p style="font-size:7pt;line-height:1.7;color:#4c4956">开局前把 60 张卡按卡号分堆：M=记忆、R=遗物、T=试炼、F=因缘。洗错的唯一后果是浪费时间。</p></div>
+</div>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>打印说明 · 02 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">时间之环 · 主地图</h2>
+<p class="lead">七世沿环排开，每世三格，顺时针依次为 <strong>🔮 忆（取记忆卡）→ ⚔️ 劫（结算试炼）→ 🕯 渡（买遗物 / 平息业火）</strong>。
+顺时针 1 格 = 1 AP，逆时针 1 格 = 2 AP。全环 21 格，起点为 ① 牧野忆格。</p>
+<div style="display:flex;justify-content:center"><svg viewBox="0 0 190 190" width="186mm" height="186mm" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="188" height="188" rx="4" fill="#fbf8ef" stroke="#23212c" stroke-width=".7"/>
+<circle cx="95.0" cy="95.0" r="80.5" fill="none" stroke="#cbc5b6" stroke-width=".4" stroke-dasharray="3 2"/><circle cx="95.0" cy="95.0" r="84.2" fill="none" stroke="#e0dbcd" stroke-width=".3"/>
+<g transform="rotate(8.57 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#5b8a5a" fill-opacity="1.0" stroke="#23212c" stroke-width=".45"/></g><text x="105.43" y="23.98" text-anchor="middle" font-size="6">🔮</text><g transform="rotate(25.71 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#5b8a5a" fill-opacity="0.84" stroke="#23212c" stroke-width=".45"/></g><text x="125.37" y="30.13" text-anchor="middle" font-size="6">⚔️</text><g transform="rotate(42.86 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#5b8a5a" fill-opacity="0.92" stroke="#23212c" stroke-width=".45"/></g><text x="142.61" y="41.89" text-anchor="middle" font-size="6">🕯</text><g transform="rotate(60.00 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#b4472e" fill-opacity="1.0" stroke="#23212c" stroke-width=".45"/></g><text x="155.62" y="58.20" text-anchor="middle" font-size="6">🔮</text><g transform="rotate(77.14 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#b4472e" fill-opacity="0.84" stroke="#23212c" stroke-width=".45"/></g><text x="163.24" y="77.62" text-anchor="middle" font-size="6">⚔️</text><g transform="rotate(94.29 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#b4472e" fill-opacity="0.92" stroke="#23212c" stroke-width=".45"/></g><text x="164.80" y="98.43" text-anchor="middle" font-size="6">🕯</text><g transform="rotate(111.43 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#3f7f74" fill-opacity="1.0" stroke="#23212c" stroke-width=".45"/></g><text x="160.16" y="118.77" text-anchor="middle" font-size="6">🔮</text><g transform="rotate(128.57 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#3f7f74" fill-opacity="0.84" stroke="#23212c" stroke-width=".45"/></g><text x="149.73" y="136.84" text-anchor="middle" font-size="6">⚔️</text><g transform="rotate(145.71 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#3f7f74" fill-opacity="0.92" stroke="#23212c" stroke-width=".45"/></g><text x="134.43" y="151.04" text-anchor="middle" font-size="6">🕯</text><g transform="rotate(162.86 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#3a4f86" fill-opacity="1.0" stroke="#23212c" stroke-width=".45"/></g><text x="115.63" y="160.09" text-anchor="middle" font-size="6">🔮</text><g transform="rotate(180.00 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#3a4f86" fill-opacity="0.84" stroke="#23212c" stroke-width=".45"/></g><text x="95.00" y="163.20" text-anchor="middle" font-size="6">⚔️</text><g transform="rotate(197.14 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#3a4f86" fill-opacity="0.92" stroke="#23212c" stroke-width=".45"/></g><text x="74.37" y="160.09" text-anchor="middle" font-size="6">🕯</text><g transform="rotate(214.29 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#37687f" fill-opacity="1.0" stroke="#23212c" stroke-width=".45"/></g><text x="55.57" y="151.04" text-anchor="middle" font-size="6">🔮</text><g transform="rotate(231.43 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#37687f" fill-opacity="0.84" stroke="#23212c" stroke-width=".45"/></g><text x="40.27" y="136.84" text-anchor="middle" font-size="6">⚔️</text><g transform="rotate(248.57 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#37687f" fill-opacity="0.92" stroke="#23212c" stroke-width=".45"/></g><text x="29.84" y="118.77" text-anchor="middle" font-size="6">🕯</text><g transform="rotate(265.71 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#6b4a72" fill-opacity="1.0" stroke="#23212c" stroke-width=".45"/></g><text x="25.20" y="98.43" text-anchor="middle" font-size="6">🔮</text><g transform="rotate(282.86 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#6b4a72" fill-opacity="0.84" stroke="#23212c" stroke-width=".45"/></g><text x="26.76" y="77.62" text-anchor="middle" font-size="6">⚔️</text><g transform="rotate(300.00 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#6b4a72" fill-opacity="0.92" stroke="#23212c" stroke-width=".45"/></g><text x="34.38" y="58.20" text-anchor="middle" font-size="6">🕯</text><g transform="rotate(317.14 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#5a534b" fill-opacity="1.0" stroke="#23212c" stroke-width=".45"/></g><text x="47.39" y="41.89" text-anchor="middle" font-size="6">🔮</text><g transform="rotate(334.29 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#5a534b" fill-opacity="0.84" stroke="#23212c" stroke-width=".45"/></g><text x="64.63" y="30.13" text-anchor="middle" font-size="6">⚔️</text><g transform="rotate(351.43 95.0 95.0)"><rect x="87.20" y="18.00" width="15.6" height="14.0" rx="2.6" fill="#5a534b" fill-opacity="0.92" stroke="#23212c" stroke-width=".45"/></g><text x="84.57" y="23.98" text-anchor="middle" font-size="6">🕯</text>
+<text x="105.43" y="31.68" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">①忆</text><text x="125.37" y="37.83" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">①劫</text><text x="142.61" y="49.59" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">①渡</text><text x="155.62" y="65.90" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">②忆</text><text x="163.24" y="85.32" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">②劫</text><text x="164.80" y="106.13" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">②渡</text><text x="160.16" y="126.47" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">③忆</text><text x="149.73" y="144.54" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">③劫</text><text x="134.43" y="158.74" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">③渡</text><text x="115.63" y="167.79" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">④忆</text><text x="95.00" y="170.90" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">④劫</text><text x="74.37" y="167.79" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">④渡</text><text x="55.57" y="158.74" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑤忆</text><text x="40.27" y="144.54" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑤劫</text><text x="29.84" y="126.47" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑤渡</text><text x="25.20" y="106.13" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑥忆</text><text x="26.76" y="85.32" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑥劫</text><text x="34.38" y="65.90" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑥渡</text><text x="47.39" y="49.59" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑦忆</text><text x="64.63" y="37.83" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑦劫</text><text x="84.57" y="31.68" text-anchor="middle" font-size="4.2" fill="#ffffff" stroke="#00000055" stroke-width=".35" paint-order="stroke">⑦渡</text>
+<text x="118.4" y="48.5" text-anchor="middle" font-size="6" font-weight="700" fill="#5b8a5a" transform="rotate(25.7 118.4 48.5)">①牧野</text><text x="147.6" y="85.2" text-anchor="middle" font-size="6" font-weight="700" fill="#b4472e" transform="rotate(77.1 147.6 85.2)">②炉城</text><text x="137.2" y="130.9" text-anchor="middle" font-size="6" font-weight="700" fill="#3f7f74" transform="rotate(-51.4 137.2 130.9)">③药庐</text><text x="95.0" y="151.2" text-anchor="middle" font-size="6" font-weight="700" fill="#3a4f86" transform="rotate(0.0 95.0 151.2)">④观星</text><text x="52.8" y="130.9" text-anchor="middle" font-size="6" font-weight="700" fill="#37687f" transform="rotate(51.4 52.8 130.9)">⑤渡口</text><text x="42.4" y="85.2" text-anchor="middle" font-size="6" font-weight="700" fill="#6b4a72" transform="rotate(282.9 42.4 85.2)">⑥宫阙</text><text x="71.6" y="48.5" text-anchor="middle" font-size="6" font-weight="700" fill="#5a534b" transform="rotate(334.3 71.6 48.5)">⑦灰烬</text>
+<circle cx="95.0" cy="95.0" r="45" fill="#fcfaf2" stroke="#cbc5b6" stroke-width=".5" stroke-dasharray="2 1.6"/><text x="95.0" y="58.5" text-anchor="middle" font-size="6.4" letter-spacing="3.4" fill="#3d6b8c">魂环七世</text><circle cx="62.0" cy="66.5" r="4.2" fill="none" stroke="#3d6b8c" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="62.0" y="67.8" text-anchor="middle" font-size="5.4" fill="#3d6b8c">①</text><circle cx="73.0" cy="66.5" r="4.2" fill="none" stroke="#3d6b8c" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="73.0" y="67.8" text-anchor="middle" font-size="5.4" fill="#3d6b8c">②</text><circle cx="84.0" cy="66.5" r="4.2" fill="none" stroke="#3d6b8c" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="84.0" y="67.8" text-anchor="middle" font-size="5.4" fill="#3d6b8c">③</text><circle cx="95.0" cy="66.5" r="4.2" fill="none" stroke="#3d6b8c" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="95.0" y="67.8" text-anchor="middle" font-size="5.4" fill="#3d6b8c">④</text><circle cx="106.0" cy="66.5" r="4.2" fill="none" stroke="#3d6b8c" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="106.0" y="67.8" text-anchor="middle" font-size="5.4" fill="#3d6b8c">⑤</text><circle cx="117.0" cy="66.5" r="4.2" fill="none" stroke="#3d6b8c" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="117.0" y="67.8" text-anchor="middle" font-size="5.4" fill="#3d6b8c">⑥</text><circle cx="128.0" cy="66.5" r="4.2" fill="none" stroke="#3d6b8c" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="128.0" y="67.8" text-anchor="middle" font-size="5.4" fill="#3d6b8c">⑦</text><text x="60.0" y="79.8" font-size="5.6" fill="#b4472e" letter-spacing="1.4">业火 KARMA 0-22</text><rect x="62.7" y="81.1" width="5.6" height="6.8" rx="1" fill="#eee9dc" stroke="#9c9789" stroke-width=".3"/><text x="65.5" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">0</text><rect x="68.6" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="71.4" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">1</text><rect x="74.5" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="77.3" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">2</text><rect x="80.4" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="83.2" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">3</text><rect x="86.3" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="89.1" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">4</text><rect x="92.2" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="95.0" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">5</text><rect x="98.1" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="100.9" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">6</text><rect x="104.0" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="106.8" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">7</text><rect x="109.9" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="112.7" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">8</text><rect x="115.8" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="118.6" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">9</text><rect x="121.7" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="124.5" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">10</text><rect x="127.6" y="81.1" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="130.4" y="86.0" text-anchor="middle" font-size="4.4" fill="#4c4956">11</text><rect x="62.7" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="65.5" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">12</text><rect x="68.6" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="71.4" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">13</text><rect x="74.5" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="77.3" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">14</text><rect x="80.4" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="83.2" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">15</text><rect x="86.3" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="89.1" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">16</text><rect x="92.2" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="95.0" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">17</text><rect x="98.1" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="100.9" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">18</text><rect x="104.0" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="106.8" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">19</text><rect x="109.9" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="112.7" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">20</text><rect x="115.8" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="118.6" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">21</text><rect x="121.7" y="89.3" width="5.6" height="6.8" rx="1" fill="#ffffff" stroke="#9c9789" stroke-width=".3"/><text x="124.5" y="94.2" text-anchor="middle" font-size="4.4" fill="#4c4956">22</text><text x="95.0" y="101.3" font-size="3.9" fill="#8b8794" text-anchor="middle">20 / 22 = 失败线</text><rect x="51.0" y="103.5" width="28" height="10.5" rx="1.4" fill="#fffdf7" stroke="#8c3226" stroke-width=".4" stroke-dasharray="1.6 1"/><text x="65.0" y="110.0" text-anchor="middle" font-size="5.4" fill="#8c3226">试炼堆</text><rect x="83.0" y="103.5" width="28" height="10.5" rx="1.4" fill="#fffdf7" stroke="#4b4478" stroke-width=".4" stroke-dasharray="1.6 1"/><text x="97.0" y="110.0" text-anchor="middle" font-size="5.4" fill="#4b4478">因缘堆</text><rect x="115.0" y="103.5" width="24" height="10.5" rx="1.4" fill="#fffdf7" stroke="#9c9789" stroke-width=".4" stroke-dasharray="1.6 1"/><text x="127.0" y="110.0" text-anchor="middle" font-size="5.4" fill="#8b8794">弃牌</text><text x="95.0" y="121.5" text-anchor="middle" font-size="5" fill="#8b8794">弃牌按「世」分开放置</text>
+<text x="95.0" y="9.5" text-anchor="middle" font-size="6" letter-spacing="4.4" fill="#23212c">时 间 之 环</text>
+<text x="95.0" y="187" text-anchor="middle" font-size="4.4" letter-spacing="2.4" fill="#9c9789">TIME'S RING · 21 CELLS · 7 LIVES</text>
+</svg></div>
+<table class="tbl" style="margin-top:2mm">
+  <tr><th style="width:16mm">世</th><th style="text-align:center">①</th><th style="text-align:center">②</th><th style="text-align:center">③</th><th style="text-align:center">④</th><th style="text-align:center">⑤</th><th style="text-align:center">⑥</th><th style="text-align:center">⑦</th></tr>
+  <tr><td>色标</td><td style="background:#5b8a5a;color:#fff;text-align:center;font-size:7pt;padding:1.2mm 1mm">①牧野</td><td style="background:#b4472e;color:#fff;text-align:center;font-size:7pt;padding:1.2mm 1mm">②炉城</td><td style="background:#3f7f74;color:#fff;text-align:center;font-size:7pt;padding:1.2mm 1mm">③药庐</td><td style="background:#3a4f86;color:#fff;text-align:center;font-size:7pt;padding:1.2mm 1mm">④观星</td><td style="background:#37687f;color:#fff;text-align:center;font-size:7pt;padding:1.2mm 1mm">⑤渡口</td><td style="background:#6b4a72;color:#fff;text-align:center;font-size:7pt;padding:1.2mm 1mm">⑥宫阙</td><td style="background:#5a534b;color:#fff;text-align:center;font-size:7pt;padding:1.2mm 1mm">⑦灰烬</td></tr>
+  <tr><td>三格</td><td style="text-align:center;font-size:6.4pt;color:#4c4956;padding:1.2mm 1mm">🐑 忆·劫·渡</td><td style="text-align:center;font-size:6.4pt;color:#4c4956;padding:1.2mm 1mm">🔨 忆·劫·渡</td><td style="text-align:center;font-size:6.4pt;color:#4c4956;padding:1.2mm 1mm">🌿 忆·劫·渡</td><td style="text-align:center;font-size:6.4pt;color:#4c4956;padding:1.2mm 1mm">👁 忆·劫·渡</td><td style="text-align:center;font-size:6.4pt;color:#4c4956;padding:1.2mm 1mm">⛵ 忆·劫·渡</td><td style="text-align:center;font-size:6.4pt;color:#4c4956;padding:1.2mm 1mm">🏯 忆·劫·渡</td><td style="text-align:center;font-size:6.4pt;color:#4c4956;padding:1.2mm 1mm">🔥 忆·劫·渡</td></tr>
+</table>
+<div class="grid3" style="margin-top:2.4mm">
+  <div class="box" style="padding:2.4mm 3mm"><h3 style="font-size:8pt;color:#3d6b8c;margin-bottom:1mm">🔮 忆格 · 共 7 个</h3>
+    <p style="font-size:6.8pt;line-height:1.7;color:#4c4956">全环唯一的取牌口。花 1 AP 从该世明牌行取 1 张（每人每回合 1 次），立即补牌；该世卡全弃光时可在此「拾忆」。</p></div>
+  <div class="box" style="padding:2.4mm 3mm"><h3 style="font-size:8pt;color:#8c3226;margin-bottom:1mm">⚔️ 劫格 · 共 7 个</h3>
+    <p style="font-size:6.8pt;line-height:1.7;color:#4c4956">进入即结算 1 张试炼卡（每名玩家每轮最多 1 次）。花 1 魂片可「静心」跳过。</p></div>
+  <div class="box" style="padding:2.4mm 3mm"><h3 style="font-size:8pt;color:#a8823c;margin-bottom:1mm">🕯️ 渡格 · 共 7 个</h3>
+    <p style="font-size:6.8pt;line-height:1.7;color:#4c4956">花 1 AP：2 魂片买本世遗物，或 3 魂片让业火 -2。两项每回合各限 1 次。</p></div>
+</div>
+<p class="note">① 格型固定为 忆·劫·渡 顺序，不可调换；② 地图不裁切，整张 A4 铺桌；③ 棋子建议直径 ≤12mm，压在格上不遮图标；
+④ 业火轨、魂环槽、试炼堆/因缘堆/弃牌位都印在环心，开局先摆好再发牌；
+⑤ 记忆卡按「世」分 7 堆，每堆明牌 2 张 ＋ 牌堆 2 张，弃牌也按世分开——拾忆时要能一眼找到。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>地图 · 03 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">玩家板（一）· 每位玩家 1 张</h2>
+<p class="lead">玩家板用来放遗物、勾魂环、查行动。手牌不放在板上（放桌上即可），板面只留 3 个遗物槽。</p>
+<div class="pboard">
+  <div class="pb-mark">嵐</div>
+  <div class="pb-top"><div class="pb-name">阿 岚<span>LAN · THE FIRST DREAMER</span></div><div class="pb-tag">起始玩家标记持有者优先选板</div></div>
+  <div class="pb-main">
+    <div class="pb-box"><h4>七世魂环 · 闭合一世就涂掉一格</h4><div class="rings"><div class="ring-slot">①</div><div class="ring-slot">②</div><div class="ring-slot">③</div><div class="ring-slot">④</div><div class="ring-slot">⑤</div><div class="ring-slot">⑥</div><div class="ring-slot">⑦</div></div>
+      <div class="note" style="margin-top:1.8mm">「先看路，再迈步。」</div>
+      <h4 style="margin-top:3.2mm">遗物槽 · 上限 3 件（超出弃 1）</h4><div class="slots"><div class="slot">遗物</div><div class="slot">遗物</div><div class="slot">遗物</div></div>
+    </div>
+    <div class="pb-box"><h4>我的回合 · 3 AP</h4>
+      <div class="acts">
+        <span class="k">🚶</span> 顺流 1 格 <b>1AP</b> ／ 逆流 1 格 <b>2AP</b><br>
+        <span class="k">🔮</span> 忆格：取明牌 1 张，立即补牌（每回合 1 次）<br>
+        <span class="k">🕯</span> 渡格：2 魂片买遗物 ／ 3 魂片业火 -2<br>
+        <span class="k">🔗</span> 结环 <b>0AP</b>：3 张同世不同角色 → 业火 -3<br>
+        <span class="k">💔</span> 了因 1AP：弃 1 张 → 业火 -1<br>
+        <span class="k">🎴</span> 残响 0AP（每回合 1 次）：弃 1 张发动<br>
+        <span class="k">🤝</span> 共鸣 0AP（每回合 1 次）：同格换 ≤3 张<br>
+        <span class="k">⚔️</span> 进劫格必挨试炼（每轮 1 次，1 魂片可静心）
+      </div>
+    </div>
+  </div>
+  <div class="pb-strip">
+    <div class="pb-box"><h4>魂片托盘</h4><div class="note">起始 3 枚。收入：结环（忆值和 -5）、残响「拾遗」、渡口钱袋。<br>支出：静心 1 ／ 遗物 2 ／ 平息业火 3。</div></div>
+    <div class="pb-box"><h4>本局记录</h4><div class="note">开局人数：______　难度：______<br>已闭合魂环：______ / 7<br>业火最高：______　结束轮次：______</div></div>
+    <div class="pb-box"><h4>三条活命线</h4><div class="note">R-03 折叠铁砧（结环额外 -1）<br>R-06 缝合针（弃卡 -2，不花 AP）<br>R-13 余烬灯（业火上限 +2）</div></div>
+  </div>
+  <div class="pb-foot"><span>手牌上限 7 张 · 遗物上限 3 件 · 起始魂片 3 枚</span><span>结环魂片 = 三张忆值和 -5（最少 0）</span></div>
+</div>
+<div class="pboard">
+  <div class="pb-mark">滿</div>
+  <div class="pb-top"><div class="pb-name">小 满<span>MAN · THE CYCLE KEEPER</span></div><div class="pb-tag">推荐给负责「算账」的玩家</div></div>
+  <div class="pb-main">
+    <div class="pb-box"><h4>七世魂环 · 闭合一世就涂掉一格</h4><div class="rings"><div class="ring-slot">①</div><div class="ring-slot">②</div><div class="ring-slot">③</div><div class="ring-slot">④</div><div class="ring-slot">⑤</div><div class="ring-slot">⑥</div><div class="ring-slot">⑦</div></div>
+      <div class="note" style="margin-top:1.8mm">「记下来，就不会再错一次。」</div>
+      <h4 style="margin-top:3.2mm">遗物槽 · 上限 3 件（超出弃 1）</h4><div class="slots"><div class="slot">遗物</div><div class="slot">遗物</div><div class="slot">遗物</div></div>
+    </div>
+    <div class="pb-box"><h4>我的回合 · 3 AP</h4>
+      <div class="acts">
+        <span class="k">🚶</span> 顺流 1 格 <b>1AP</b> ／ 逆流 1 格 <b>2AP</b><br>
+        <span class="k">🔮</span> 忆格：取明牌 1 张，立即补牌（每回合 1 次）<br>
+        <span class="k">🕯</span> 渡格：2 魂片买遗物 ／ 3 魂片业火 -2<br>
+        <span class="k">🔗</span> 结环 <b>0AP</b>：3 张同世不同角色 → 业火 -3<br>
+        <span class="k">💔</span> 了因 1AP：弃 1 张 → 业火 -1<br>
+        <span class="k">🎴</span> 残响 0AP（每回合 1 次）：弃 1 张发动<br>
+        <span class="k">🤝</span> 共鸣 0AP（每回合 1 次）：同格换 ≤3 张<br>
+        <span class="k">⚔️</span> 进劫格必挨试炼（每轮 1 次，1 魂片可静心）
+      </div>
+    </div>
+  </div>
+  <div class="pb-strip">
+    <div class="pb-box"><h4>魂片托盘</h4><div class="note">起始 3 枚。收入：结环（忆值和 -5）、残响「拾遗」、渡口钱袋。<br>支出：静心 1 ／ 遗物 2 ／ 平息业火 3。</div></div>
+    <div class="pb-box"><h4>本局记录</h4><div class="note">开局人数：______　难度：______<br>已闭合魂环：______ / 7<br>业火最高：______　结束轮次：______</div></div>
+    <div class="pb-box"><h4>三条活命线</h4><div class="note">R-03 折叠铁砧（结环额外 -1）<br>R-06 缝合针（弃卡 -2，不花 AP）<br>R-13 余烬灯（业火上限 +2）</div></div>
+  </div>
+  <div class="pb-foot"><span>手牌上限 7 张 · 遗物上限 3 件 · 起始魂片 3 枚</span><span>结环魂片 = 三张忆值和 -5（最少 0）</span></div>
+</div>
+
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>玩家板 A/B · 04 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">玩家板（二）· 每位玩家 1 张</h2>
+<p class="lead">2 人局只取前两张；3 人局取三张；4 人局全用。板子上的名字只是称呼，可以自己改。</p>
+<div class="pboard">
+  <div class="pb-mark">周</div>
+  <div class="pb-top"><div class="pb-name">老 周<span>ZHOU · THE OLD HAND</span></div><div class="pb-tag">推荐给负责「跑图」的玩家</div></div>
+  <div class="pb-main">
+    <div class="pb-box"><h4>七世魂环 · 闭合一世就涂掉一格</h4><div class="rings"><div class="ring-slot">①</div><div class="ring-slot">②</div><div class="ring-slot">③</div><div class="ring-slot">④</div><div class="ring-slot">⑤</div><div class="ring-slot">⑥</div><div class="ring-slot">⑦</div></div>
+      <div class="note" style="margin-top:1.8mm">「走过的路，脚会记得。」</div>
+      <h4 style="margin-top:3.2mm">遗物槽 · 上限 3 件（超出弃 1）</h4><div class="slots"><div class="slot">遗物</div><div class="slot">遗物</div><div class="slot">遗物</div></div>
+    </div>
+    <div class="pb-box"><h4>我的回合 · 3 AP</h4>
+      <div class="acts">
+        <span class="k">🚶</span> 顺流 1 格 <b>1AP</b> ／ 逆流 1 格 <b>2AP</b><br>
+        <span class="k">🔮</span> 忆格：取明牌 1 张，立即补牌（每回合 1 次）<br>
+        <span class="k">🕯</span> 渡格：2 魂片买遗物 ／ 3 魂片业火 -2<br>
+        <span class="k">🔗</span> 结环 <b>0AP</b>：3 张同世不同角色 → 业火 -3<br>
+        <span class="k">💔</span> 了因 1AP：弃 1 张 → 业火 -1<br>
+        <span class="k">🎴</span> 残响 0AP（每回合 1 次）：弃 1 张发动<br>
+        <span class="k">🤝</span> 共鸣 0AP（每回合 1 次）：同格换 ≤3 张<br>
+        <span class="k">⚔️</span> 进劫格必挨试炼（每轮 1 次，1 魂片可静心）
+      </div>
+    </div>
+  </div>
+  <div class="pb-strip">
+    <div class="pb-box"><h4>魂片托盘</h4><div class="note">起始 3 枚。收入：结环（忆值和 -5）、残响「拾遗」、渡口钱袋。<br>支出：静心 1 ／ 遗物 2 ／ 平息业火 3。</div></div>
+    <div class="pb-box"><h4>本局记录</h4><div class="note">开局人数：______　难度：______<br>已闭合魂环：______ / 7<br>业火最高：______　结束轮次：______</div></div>
+    <div class="pb-box"><h4>三条活命线</h4><div class="note">R-03 折叠铁砧（结环额外 -1）<br>R-06 缝合针（弃卡 -2，不花 AP）<br>R-13 余烬灯（业火上限 +2）</div></div>
+  </div>
+  <div class="pb-foot"><span>手牌上限 7 张 · 遗物上限 3 件 · 起始魂片 3 枚</span><span>结环魂片 = 三张忆值和 -5（最少 0）</span></div>
+</div>
+<div class="pboard">
+  <div class="pb-mark">無</div>
+  <div class="pb-top"><div class="pb-name">无 名<span>NAMELESS · THE UNSEEN</span></div><div class="pb-tag">推荐给负责「喂试炼」的玩家</div></div>
+  <div class="pb-main">
+    <div class="pb-box"><h4>七世魂环 · 闭合一世就涂掉一格</h4><div class="rings"><div class="ring-slot">①</div><div class="ring-slot">②</div><div class="ring-slot">③</div><div class="ring-slot">④</div><div class="ring-slot">⑤</div><div class="ring-slot">⑥</div><div class="ring-slot">⑦</div></div>
+      <div class="note" style="margin-top:1.8mm">「我这一世，先不出声。」</div>
+      <h4 style="margin-top:3.2mm">遗物槽 · 上限 3 件（超出弃 1）</h4><div class="slots"><div class="slot">遗物</div><div class="slot">遗物</div><div class="slot">遗物</div></div>
+    </div>
+    <div class="pb-box"><h4>我的回合 · 3 AP</h4>
+      <div class="acts">
+        <span class="k">🚶</span> 顺流 1 格 <b>1AP</b> ／ 逆流 1 格 <b>2AP</b><br>
+        <span class="k">🔮</span> 忆格：取明牌 1 张，立即补牌（每回合 1 次）<br>
+        <span class="k">🕯</span> 渡格：2 魂片买遗物 ／ 3 魂片业火 -2<br>
+        <span class="k">🔗</span> 结环 <b>0AP</b>：3 张同世不同角色 → 业火 -3<br>
+        <span class="k">💔</span> 了因 1AP：弃 1 张 → 业火 -1<br>
+        <span class="k">🎴</span> 残响 0AP（每回合 1 次）：弃 1 张发动<br>
+        <span class="k">🤝</span> 共鸣 0AP（每回合 1 次）：同格换 ≤3 张<br>
+        <span class="k">⚔️</span> 进劫格必挨试炼（每轮 1 次，1 魂片可静心）
+      </div>
+    </div>
+  </div>
+  <div class="pb-strip">
+    <div class="pb-box"><h4>魂片托盘</h4><div class="note">起始 3 枚。收入：结环（忆值和 -5）、残响「拾遗」、渡口钱袋。<br>支出：静心 1 ／ 遗物 2 ／ 平息业火 3。</div></div>
+    <div class="pb-box"><h4>本局记录</h4><div class="note">开局人数：______　难度：______<br>已闭合魂环：______ / 7<br>业火最高：______　结束轮次：______</div></div>
+    <div class="pb-box"><h4>三条活命线</h4><div class="note">R-03 折叠铁砧（结环额外 -1）<br>R-06 缝合针（弃卡 -2，不花 AP）<br>R-13 余烬灯（业火上限 +2）</div></div>
+  </div>
+  <div class="pb-foot"><span>手牌上限 7 张 · 遗物上限 3 件 · 起始魂片 3 枚</span><span>结环魂片 = 三张忆值和 -5（最少 0）</span></div>
+</div>
+
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>玩家板 C/D · 05 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">标记与棋子 · 裁切页</h2>
+<p class="lead">魂片共 24 枚（4 人局够用；2 人局只用 16 枚）。建议把圆片贴在旧硬币或硬纸板上，手感会好很多。</p>
+<div class="marq">魂 片 · S H A R D S &nbsp;（每人 8 枚起）</div>
+<div class="tokgrid" style="grid-template-columns:repeat(8,23mm)"><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div><div class="tok"><div class="t1">✦</div><div class="t2">1 魂片</div></div></div>
+<div class="marq" style="margin-top:5mm">魂 环 标 记 · S P I R I T &nbsp; R I N G S &nbsp;（闭合一世后压在该世扇区）</div>
+<div class="tokgrid" style="grid-template-columns:repeat(7,23mm)"><div class="tok ring"><div class="t1">①</div><div class="t2">魂环</div></div><div class="tok ring"><div class="t1">②</div><div class="t2">魂环</div></div><div class="tok ring"><div class="t1">③</div><div class="t2">魂环</div></div><div class="tok ring"><div class="t1">④</div><div class="t2">魂环</div></div><div class="tok ring"><div class="t1">⑤</div><div class="t2">魂环</div></div><div class="tok ring"><div class="t1">⑥</div><div class="t2">魂环</div></div><div class="tok ring"><div class="t1">⑦</div><div class="t2">魂环</div></div></div>
+<div class="marq" style="margin-top:5mm">棋 子 与 标 记 · P A W N S &nbsp;（棋子建议贴在 12mm 直径圆片或硬币上）</div>
+<div class="tokgrid" style="grid-template-columns:repeat(6,23mm)"><div class="tok big"><div class="t1">嵐</div><div class="t2">阿岚</div></div><div class="tok big"><div class="t1">滿</div><div class="t2">小满</div></div><div class="tok big"><div class="t1">周</div><div class="t2">老周</div></div><div class="tok big"><div class="t1">無</div><div class="t2">无名</div></div><div class="tok big"><div class="t1">🔥</div><div class="t2">业火标记</div></div><div class="tok big"><div class="t1">始</div><div class="t2">起始玩家</div></div></div>
+<div class="box" style="margin-top:5mm;padding:2.6mm 3.4mm">
+<p style="font-size:6.8pt;line-height:1.75;color:#4c4956">
+<b style="color:#b4472e">用法：</b>① 魂片放在自己面前当钱；② 每闭合一世，把对应数字的魂环标记压在地图该世扇区上（永久不可夺）；
+③ 业火标记压在环心业火轨当前格，只有 1 枚；④ 起始玩家标记每轮结束传给左手边。</p>
+</div>
+<div class="marq" style="margin-top:5mm">分 世 标 签 · E R A &nbsp; T A G S &nbsp;（摆在桌上，标明每一世的明牌行与弃牌堆）</div>
+<div class="elabels"><div class="elabel"><div class="eb" style="background:#5b8a5a">①</div><div class="et"><b>牧野之世 · MEADOW</b><span>明牌行 2 张 ＋ 牌堆 2 张 ｜ 弃牌放此处</span></div></div><div class="elabel"><div class="eb" style="background:#b4472e">②</div><div class="et"><b>炉城之世 · FORGE</b><span>明牌行 2 张 ＋ 牌堆 2 张 ｜ 弃牌放此处</span></div></div><div class="elabel"><div class="eb" style="background:#3f7f74">③</div><div class="et"><b>药庐之世 · CLINIC</b><span>明牌行 2 张 ＋ 牌堆 2 张 ｜ 弃牌放此处</span></div></div><div class="elabel"><div class="eb" style="background:#3a4f86">④</div><div class="et"><b>观星之世 · OBSERVATORY</b><span>明牌行 2 张 ＋ 牌堆 2 张 ｜ 弃牌放此处</span></div></div><div class="elabel"><div class="eb" style="background:#37687f">⑤</div><div class="et"><b>渡口之世 · FORD</b><span>明牌行 2 张 ＋ 牌堆 2 张 ｜ 弃牌放此处</span></div></div><div class="elabel"><div class="eb" style="background:#6b4a72">⑥</div><div class="et"><b>宫阙之世 · PALACE</b><span>明牌行 2 张 ＋ 牌堆 2 张 ｜ 弃牌放此处</span></div></div><div class="elabel"><div class="eb" style="background:#5a534b">⑦</div><div class="et"><b>灰烬之世 · ASH</b><span>明牌行 2 张 ＋ 牌堆 2 张 ｜ 弃牌放此处</span></div></div></div>
+<p class="note" style="margin-top:3mm">⚠️ 若打印纸较薄，魂片很容易被吹走——建议贴一层透明胶，或直接改用硬币代替（1 角＝1 魂片，1 元＝5 魂片）。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>标记 · 06 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">记忆卡（资源卡）· M-01 ~ M-09</h2>
+<p class="lead">每世 4 张、共 28 张。结环需要<strong>同一世、角色互不相同</strong>的 3 张卡；卡面「忆值」之和减 5 就是结环拿到的魂片。</p>
+<div class="card-grid"><div class="card mem" style="--c:#5b8a5a">
+  <div class="c-band" style="background:#5b8a5a"><span class="cn">M-01 ①牧野</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🐑</div>
+    <div class="c-name">牧羊少年</div><div class="c-en">SHEPHERD BOY</div>
+    <div class="c-val">忆值 <b>3</b> · 守</div></div>
+  <div class="c-desc"><b>🚶 疾行</b>：本回合你的顺流移动免费 +1 格。</div>
+  <div class="c-hint">「风把草压成浪」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ①牧野之世</div>
+</div><div class="card mem" style="--c:#5b8a5a">
+  <div class="c-band" style="background:#5b8a5a"><span class="cn">M-02 ①牧野</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🧶</div>
+    <div class="c-name">织毡老妇</div><div class="c-en">FELT-WEAVER</div>
+    <div class="c-val">忆值 <b>2</b> · 造</div></div>
+  <div class="c-desc"><b>🪙 拾遗</b>：获得 3 枚魂片。</div>
+  <div class="c-hint">「风把草压成浪」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ①牧野之世</div>
+</div><div class="card mem" style="--c:#5b8a5a">
+  <div class="c-band" style="background:#5b8a5a"><span class="cn">M-03 ①牧野</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🏔</div>
+    <div class="c-name">山隘守望</div><div class="c-en">RIDGE WATCHER</div>
+    <div class="c-val">忆值 <b>2</b> · 窥</div></div>
+  <div class="c-desc"><b>🔭 窥视</b>：查看试炼牌堆顶 2 张，可任意排序。</div>
+  <div class="c-hint">「风把草压成浪」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ①牧野之世</div>
+</div><div class="card mem" style="--c:#5b8a5a">
+  <div class="c-band" style="background:#5b8a5a"><span class="cn">M-04 ①牧野</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🏹</div>
+    <div class="c-name">逐风猎手</div><div class="c-en">WIND HUNTER</div>
+    <div class="c-val">忆值 <b>1</b> · 争</div></div>
+  <div class="c-desc"><b>🤝 远唤</b>：与任意一位玩家交换 1 张记忆卡（无视距离）。</div>
+  <div class="c-hint">「风把草压成浪」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ①牧野之世</div>
+</div><div class="card mem" style="--c:#b4472e">
+  <div class="c-band" style="background:#b4472e"><span class="cn">M-05 ②炉城</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🔨</div>
+    <div class="c-name">锻骨铁匠</div><div class="c-en">BONE-SMITH</div>
+    <div class="c-val">忆值 <b>3</b> · 造</div></div>
+  <div class="c-desc"><b>🕯 熄灭</b>：业火 -1。</div>
+  <div class="c-hint">「铁锈味里长大」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ②炉城之世</div>
+</div><div class="card mem" style="--c:#b4472e">
+  <div class="c-band" style="background:#b4472e"><span class="cn">M-06 ②炉城</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">💨</div>
+    <div class="c-name">风箱学徒</div><div class="c-en">BELLOWS BOY</div>
+    <div class="c-val">忆值 <b>2</b> · 守</div></div>
+  <div class="c-desc"><b>🪙 拾遗</b>：获得 3 枚魂片。</div>
+  <div class="c-hint">「铁锈味里长大」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ②炉城之世</div>
+</div><div class="card mem" style="--c:#b4472e">
+  <div class="c-band" style="background:#b4472e"><span class="cn">M-07 ②炉城</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🔥</div>
+    <div class="c-name">守炉老人</div><div class="c-en">KILN KEEPER</div>
+    <div class="c-val">忆值 <b>2</b> · 疗</div></div>
+  <div class="c-desc"><b>🕯 熄灭</b>：业火 -1。</div>
+  <div class="c-hint">「铁锈味里长大」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ②炉城之世</div>
+</div><div class="card mem" style="--c:#b4472e">
+  <div class="c-band" style="background:#b4472e"><span class="cn">M-08 ②炉城</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">⛏</div>
+    <div class="c-name">熔渣拾荒者</div><div class="c-en">SLAG PICKER</div>
+    <div class="c-val">忆值 <b>1</b> · 争</div></div>
+  <div class="c-desc"><b>🛡 无感</b>：免疫你下一次要结算的试炼。</div>
+  <div class="c-hint">「铁锈味里长大」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ②炉城之世</div>
+</div><div class="card mem" style="--c:#3f7f74">
+  <div class="c-band" style="background:#3f7f74"><span class="cn">M-09 ③药庐</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🌿</div>
+    <div class="c-name">草堂医女</div><div class="c-en">HERB HEALER</div>
+    <div class="c-val">忆值 <b>3</b> · 疗</div></div>
+  <div class="c-desc"><b>🕯 熄灭</b>：业火 -1。</div>
+  <div class="c-hint">「救过人，也送走过人」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ③药庐之世</div>
+</div></div>
+<p class="note">卡号前段即世号：M-01~04 ① 牧野 / M-05~08 ② 炉城 / M-09~12 ③ 药庐 / M-13~16 ④ 观星 / M-17~20 ⑤ 渡口 / M-21~24 ⑥ 宫阙 / M-25~28 ⑦ 灰烬。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>记忆卡 01-09 · 07 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">记忆卡（资源卡）· M-10 ~ M-18</h2>
+<p class="lead">每世 4 张、共 28 张。结环需要<strong>同一世、角色互不相同</strong>的 3 张卡；卡面「忆值」之和减 5 就是结环拿到的魂片。</p>
+<div class="card-grid"><div class="card mem" style="--c:#3f7f74">
+  <div class="c-band" style="background:#3f7f74"><span class="cn">M-10 ③药庐</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🦴</div>
+    <div class="c-name">接骨郎中</div><div class="c-en">BONE-SETTER</div>
+    <div class="c-val">忆值 <b>2</b> · 疗</div></div>
+  <div class="c-desc"><b>🎴 强取</b>：立即从任一世明牌行取 1 张卡（不必在忆格）。</div>
+  <div class="c-hint">「救过人，也送走过人」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ③药庐之世</div>
+</div><div class="card mem" style="--c:#3f7f74">
+  <div class="c-band" style="background:#3f7f74"><span class="cn">M-11 ③药庐</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🧺</div>
+    <div class="c-name">山中采药人</div><div class="c-en">ROOT GATHERER</div>
+    <div class="c-val">忆值 <b>2</b> · 窥</div></div>
+  <div class="c-desc"><b>🔭 窥视</b>：查看试炼牌堆顶 2 张，可任意排序。</div>
+  <div class="c-hint">「救过人，也送走过人」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ③药庐之世</div>
+</div><div class="card mem" style="--c:#3f7f74">
+  <div class="c-band" style="background:#3f7f74"><span class="cn">M-12 ③药庐</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🏃</div>
+    <div class="c-name">疫年送药童</div><div class="c-en">COURIER CHILD</div>
+    <div class="c-val">忆值 <b>1</b> · 守</div></div>
+  <div class="c-desc"><b>🪙 拾遗</b>：获得 3 枚魂片。</div>
+  <div class="c-hint">「救过人，也送走过人」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ③药庐之世</div>
+</div><div class="card mem" style="--c:#3a4f86">
+  <div class="c-band" style="background:#3a4f86"><span class="cn">M-13 ④观星</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🗺</div>
+    <div class="c-name">星图绘者</div><div class="c-en">STAR-CARTOGRAPHER</div>
+    <div class="c-val">忆值 <b>3</b> · 窥</div></div>
+  <div class="c-desc"><b>🔭 窥视</b>：查看试炼牌堆顶 2 张，可任意排序。</div>
+  <div class="c-hint">「算准了星，没算准自己」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ④观星之世</div>
+</div><div class="card mem" style="--c:#3a4f86">
+  <div class="c-band" style="background:#3a4f86"><span class="cn">M-14 ④观星</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🔭</div>
+    <div class="c-name">夜观台守</div><div class="c-en">NIGHT WATCHER</div>
+    <div class="c-val">忆值 <b>2</b> · 窥</div></div>
+  <div class="c-desc"><b>🤝 远唤</b>：与任意一位玩家交换 1 张记忆卡（无视距离）。</div>
+  <div class="c-hint">「算准了星，没算准自己」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ④观星之世</div>
+</div><div class="card mem" style="--c:#3a4f86">
+  <div class="c-band" style="background:#3a4f86"><span class="cn">M-15 ④观星</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">📅</div>
+    <div class="c-name">历法编纂者</div><div class="c-en">CALENDAR KEEPER</div>
+    <div class="c-val">忆值 <b>2</b> · 造</div></div>
+  <div class="c-desc"><b>🧩 残缺</b>：本回合你的下一次结环只需 2 张同世卡（角色仍须不同）。</div>
+  <div class="c-hint">「算准了星，没算准自己」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ④观星之世</div>
+</div><div class="card mem" style="--c:#3a4f86">
+  <div class="c-band" style="background:#3a4f86"><span class="cn">M-16 ④观星</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🌠</div>
+    <div class="c-name">落第星官</div><div class="c-en">FALLEN ASTROLOGER</div>
+    <div class="c-val">忆值 <b>1</b> · 争</div></div>
+  <div class="c-desc"><b>🚶 疾行</b>：本回合你的顺流移动免费 +1 格。</div>
+  <div class="c-hint">「算准了星，没算准自己」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ④观星之世</div>
+</div><div class="card mem" style="--c:#37687f">
+  <div class="c-band" style="background:#37687f"><span class="cn">M-17 ⑤渡口</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">⛵</div>
+    <div class="c-name">摆渡女</div><div class="c-en">FERRYWOMAN</div>
+    <div class="c-val">忆值 <b>3</b> · 守</div></div>
+  <div class="c-desc"><b>🚶 疾行</b>：本回合你的顺流移动免费 +1 格。</div>
+  <div class="c-hint">「渡了很多人，自己没过河」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑤渡口之世</div>
+</div><div class="card mem" style="--c:#37687f">
+  <div class="c-band" style="background:#37687f"><span class="cn">M-18 ⑤渡口</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🌊</div>
+    <div class="c-name">水鬼传说</div><div class="c-en">RIVER WRAITH</div>
+    <div class="c-val">忆值 <b>2</b> · 争</div></div>
+  <div class="c-desc"><b>🛡 无感</b>：免疫你下一次要结算的试炼。</div>
+  <div class="c-hint">「渡了很多人，自己没过河」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑤渡口之世</div>
+</div></div>
+<p class="note">卡号前段即世号：M-01~04 ① 牧野 / M-05~08 ② 炉城 / M-09~12 ③ 药庐 / M-13~16 ④ 观星 / M-17~20 ⑤ 渡口 / M-21~24 ⑥ 宫阙 / M-25~28 ⑦ 灰烬。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>记忆卡 10-18 · 08 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">记忆卡（资源卡）· M-19 ~ M-27</h2>
+<p class="lead">每世 4 张、共 28 张。结环需要<strong>同一世、角色互不相同</strong>的 3 张卡；卡面「忆值」之和减 5 就是结环拿到的魂片。</p>
+<div class="card-grid"><div class="card mem" style="--c:#37687f">
+  <div class="c-band" style="background:#37687f"><span class="cn">M-19 ⑤渡口</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🪵</div>
+    <div class="c-name">修补船匠</div><div class="c-en">BOATWRIGHT</div>
+    <div class="c-val">忆值 <b>2</b> · 造</div></div>
+  <div class="c-desc"><b>🪙 拾遗</b>：获得 3 枚魂片。</div>
+  <div class="c-hint">「渡了很多人，自己没过河」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑤渡口之世</div>
+</div><div class="card mem" style="--c:#37687f">
+  <div class="c-band" style="background:#37687f"><span class="cn">M-20 ⑤渡口</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🎈</div>
+    <div class="c-name">等船的孩子</div><div class="c-en">WAITING CHILD</div>
+    <div class="c-val">忆值 <b>1</b> · 疗</div></div>
+  <div class="c-desc"><b>🕯 熄灭</b>：业火 -1。</div>
+  <div class="c-hint">「渡了很多人，自己没过河」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑤渡口之世</div>
+</div><div class="card mem" style="--c:#6b4a72">
+  <div class="c-band" style="background:#6b4a72"><span class="cn">M-21 ⑥宫阙</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🏮</div>
+    <div class="c-name">掌灯女官</div><div class="c-en">LAMP OFFICER</div>
+    <div class="c-val">忆值 <b>3</b> · 守</div></div>
+  <div class="c-desc"><b>🕯 熄灭</b>：业火 -1。</div>
+  <div class="c-hint">「灯下写的东西后来杀了人」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑥宫阙之世</div>
+</div><div class="card mem" style="--c:#6b4a72">
+  <div class="c-band" style="background:#6b4a72"><span class="cn">M-22 ⑥宫阙</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🎵</div>
+    <div class="c-name">无名乐师</div><div class="c-en">NAMELESS MUSICIAN</div>
+    <div class="c-val">忆值 <b>2</b> · 窥</div></div>
+  <div class="c-desc"><b>🤝 远唤</b>：与任意一位玩家交换 1 张记忆卡（无视距离）。</div>
+  <div class="c-hint">「灯下写的东西后来杀了人」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑥宫阙之世</div>
+</div><div class="card mem" style="--c:#6b4a72">
+  <div class="c-band" style="background:#6b4a72"><span class="cn">M-23 ⑥宫阙</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">📜</div>
+    <div class="c-name">密诏书写者</div><div class="c-en">EDICT SCRIBE</div>
+    <div class="c-val">忆值 <b>2</b> · 造</div></div>
+  <div class="c-desc"><b>🎴 强取</b>：立即从任一世明牌行取 1 张卡（不必在忆格）。</div>
+  <div class="c-hint">「灯下写的东西后来杀了人」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑥宫阙之世</div>
+</div><div class="card mem" style="--c:#6b4a72">
+  <div class="c-band" style="background:#6b4a72"><span class="cn">M-24 ⑥宫阙</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">⛓</div>
+    <div class="c-name">阶下囚徒</div><div class="c-en">PRISONER BELOW</div>
+    <div class="c-val">忆值 <b>1</b> · 争</div></div>
+  <div class="c-desc"><b>🧩 残缺</b>：本回合你的下一次结环只需 2 张同世卡（角色仍须不同）。</div>
+  <div class="c-hint">「灯下写的东西后来杀了人」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑥宫阙之世</div>
+</div><div class="card mem" style="--c:#5a534b">
+  <div class="c-band" style="background:#5a534b"><span class="cn">M-25 ⑦灰烬</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🔥</div>
+    <div class="c-name">焚城之子</div><div class="c-en">CHILD OF ASH</div>
+    <div class="c-val">忆值 <b>3</b> · 争</div></div>
+  <div class="c-desc"><b>🛡 无感</b>：免疫你下一次要结算的试炼。</div>
+  <div class="c-hint">「火是从自己手上起的」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑦灰烬之世</div>
+</div><div class="card mem" style="--c:#5a534b">
+  <div class="c-band" style="background:#5a534b"><span class="cn">M-26 ⑦灰烬</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🌾</div>
+    <div class="c-name">灰中拾穗者</div><div class="c-en">ASH GLEANER</div>
+    <div class="c-val">忆值 <b>2</b> · 守</div></div>
+  <div class="c-desc"><b>🪙 拾遗</b>：获得 3 枚魂片。</div>
+  <div class="c-hint">「火是从自己手上起的」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑦灰烬之世</div>
+</div><div class="card mem" style="--c:#5a534b">
+  <div class="c-band" style="background:#5a534b"><span class="cn">M-27 ⑦灰烬</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">🔔</div>
+    <div class="c-name">末代守钟人</div><div class="c-en">LAST BELLRINGER</div>
+    <div class="c-val">忆值 <b>2</b> · 窥</div></div>
+  <div class="c-desc"><b>🚶 疾行</b>：本回合你的顺流移动免费 +1 格。</div>
+  <div class="c-hint">「火是从自己手上起的」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑦灰烬之世</div>
+</div></div>
+<p class="note">卡号前段即世号：M-01~04 ① 牧野 / M-05~08 ② 炉城 / M-09~12 ③ 药庐 / M-13~16 ④ 观星 / M-17~20 ⑤ 渡口 / M-21~24 ⑥ 宫阙 / M-25~28 ⑦ 灰烬。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>记忆卡 19-27 · 09 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">记忆卡 M-28 ＋ 因缘卡（宝藏卡）F-01 ~ F-08</h2>
+<p class="lead">每逢<strong>闭合一枚魂环</strong>，立刻从因缘堆抽 1 张。7 枚环只抽 7 张，牌堆会剩 1 张——所以每一张都要用在刀刃上。</p>
+<div class="card-grid"><div class="card mem" style="--c:#5a534b">
+  <div class="c-band" style="background:#5a534b"><span class="cn">M-28 ⑦灰烬</span><span class="ct">MEMORY 记忆</span></div>
+  <div class="c-top"><div class="c-icon">👁</div>
+    <div class="c-name">不肯闭眼的人</div><div class="c-en">THE ONE WHO WON'T SLEEP</div>
+    <div class="c-val">忆值 <b>1</b> · 疗</div></div>
+  <div class="c-desc"><b>🧩 残缺</b>：本回合你的下一次结环只需 2 张同世卡（角色仍须不同）。</div>
+  <div class="c-hint">「火是从自己手上起的」· 结环需同世 3 张、角色不同</div>
+  <div class="c-foot">弃此卡时发动残响 · ⑦灰烬之世</div>
+</div><div class="card fate" style="--c:#4b4478">
+  <div class="c-band" style="background:#4b4478"><span class="cn">F-01</span><span class="ct">FATE 因缘</span></div>
+  <div class="c-top"><div class="c-icon">😢</div>
+    <div class="c-name">七世同悲</div><div class="c-en">SORROW OF SEVEN</div>
+    <div class="c-val">闭合魂环时抽取</div></div>
+  <div class="c-desc"><b>效果</b>：立即业火 -4。</div>
+  <div class="c-hint">因缘 · 七枚环只抽七张</div>
+  <div class="c-foot">一次性 · 用完即弃 · 不计入手牌上限</div>
+</div><div class="card fate" style="--c:#4b4478">
+  <div class="c-band" style="background:#4b4478"><span class="cn">F-02</span><span class="ct">FATE 因缘</span></div>
+  <div class="c-top"><div class="c-icon">🌊</div>
+    <div class="c-name">忆海回潮</div><div class="c-en">MEMORY TIDE</div>
+    <div class="c-val">闭合魂环时抽取</div></div>
+  <div class="c-desc"><b>效果</b>：立即从任一世（明牌行或牌堆）取 2 张记忆卡，分给任意玩家。</div>
+  <div class="c-hint">因缘 · 七枚环只抽七张</div>
+  <div class="c-foot">一次性 · 用完即弃 · 不计入手牌上限</div>
+</div><div class="card fate" style="--c:#4b4478">
+  <div class="c-band" style="background:#4b4478"><span class="cn">F-03</span><span class="ct">FATE 因缘</span></div>
+  <div class="c-top"><div class="c-icon">⚙</div>
+    <div class="c-name">环心重铸</div><div class="c-en">RING REFORGED</div>
+    <div class="c-val">闭合魂环时抽取</div></div>
+  <div class="c-desc"><b>效果</b>：保留此卡。你的下一次结环只需 2 张同世卡（角色仍须不同）。</div>
+  <div class="c-hint">因缘 · 七枚环只抽七张</div>
+  <div class="c-foot">一次性 · 用完即弃 · 不计入手牌上限</div>
+</div><div class="card fate" style="--c:#4b4478">
+  <div class="c-band" style="background:#4b4478"><span class="cn">F-04</span><span class="ct">FATE 因缘</span></div>
+  <div class="c-top"><div class="c-icon">🏃</div>
+    <div class="c-name">顺流千里</div><div class="c-en">THOUSAND-MILE CURRENT</div>
+    <div class="c-val">闭合魂环时抽取</div></div>
+  <div class="c-desc"><b>效果</b>：立即获得 2 AP，可分配给任意玩家。</div>
+  <div class="c-hint">因缘 · 七枚环只抽七张</div>
+  <div class="c-foot">一次性 · 用完即弃 · 不计入手牌上限</div>
+</div><div class="card fate" style="--c:#4b4478">
+  <div class="c-band" style="background:#4b4478"><span class="cn">F-05</span><span class="ct">FATE 因缘</span></div>
+  <div class="c-top"><div class="c-icon">🤝</div>
+    <div class="c-name">前世同盟</div><div class="c-en">PAST ALLIANCE</div>
+    <div class="c-val">闭合魂环时抽取</div></div>
+  <div class="c-desc"><b>效果</b>：免费获得场上任意 1 件未被购买的遗物。</div>
+  <div class="c-hint">因缘 · 七枚环只抽七张</div>
+  <div class="c-foot">一次性 · 用完即弃 · 不计入手牌上限</div>
+</div><div class="card fate" style="--c:#4b4478">
+  <div class="c-band" style="background:#4b4478"><span class="cn">F-06</span><span class="ct">FATE 因缘</span></div>
+  <div class="c-top"><div class="c-icon">🪞</div>
+    <div class="c-name">因果之镜</div><div class="c-en">KARMA MIRROR</div>
+    <div class="c-val">闭合魂环时抽取</div></div>
+  <div class="c-desc"><b>效果</b>：业火减半（向下取整）。当前 15 → 7。</div>
+  <div class="c-hint">因缘 · 七枚环只抽七张</div>
+  <div class="c-foot">一次性 · 用完即弃 · 不计入手牌上限</div>
+</div><div class="card fate" style="--c:#4b4478">
+  <div class="c-band" style="background:#4b4478"><span class="cn">F-07</span><span class="ct">FATE 因缘</span></div>
+  <div class="c-top"><div class="c-icon">🕊</div>
+    <div class="c-name">宿敌的宽恕</div><div class="c-en">RIVAL'S MERCY</div>
+    <div class="c-val">闭合魂环时抽取</div></div>
+  <div class="c-desc"><b>效果</b>：全队免疫下一次试炼，且业火 -1。</div>
+  <div class="c-hint">因缘 · 七枚环只抽七张</div>
+  <div class="c-foot">一次性 · 用完即弃 · 不计入手牌上限</div>
+</div><div class="card fate" style="--c:#4b4478">
+  <div class="c-band" style="background:#4b4478"><span class="cn">F-08</span><span class="ct">FATE 因缘</span></div>
+  <div class="c-top"><div class="c-icon">🕳</div>
+    <div class="c-name">时间的裂口</div><div class="c-en">RIFT OF TIME</div>
+    <div class="c-val">闭合魂环时抽取</div></div>
+  <div class="c-desc"><b>效果</b>：一位玩家立即移动到任意格（不触发试炼）。</div>
+  <div class="c-hint">因缘 · 七枚环只抽七张</div>
+  <div class="c-foot">一次性 · 用完即弃 · 不计入手牌上限</div>
+</div></div>
+<p class="note">因缘卡没有手牌上限，可以留着等时机。推荐留到业火 16 以上再打「七世同悲」或「因果之镜」。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>记忆卡 + 因缘卡 · 10 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">遗物卡（工具卡）· R-01 ~ R-09</h2>
+<p class="lead">只能在自己所在的<strong>那一世的渡格</strong>购买，价格 <strong>2 魂片</strong>，每人最多持有 3 件。买走的遗物不补，先到先得。</p>
+<div class="card-grid"><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-01</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🪈</div>
+    <div class="c-name">牧笛</div><div class="c-en">HERDER'S PIPE</div>
+    <div class="c-val">所属：①牧野之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：每轮开始，任选 1 位玩家免费顺流移动 1 格。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-02</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🌬</div>
+    <div class="c-name">顺风图</div><div class="c-en">WIND CHART</div>
+    <div class="c-val">所属：①牧野之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：你逆时针移动只花 1 AP。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-03</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🛠</div>
+    <div class="c-name">折叠铁砧</div><div class="c-en">FOLDING ANVIL</div>
+    <div class="c-val">所属：②炉城之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：你每次结环，业火额外 -1。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-04</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🔥</div>
+    <div class="c-name">炭火盆</div><div class="c-en">BRAZIER</div>
+    <div class="c-val">所属：②炉城之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：你的回合开始 +1 魂片。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-05</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🧪</div>
+    <div class="c-name">药囊</div><div class="c-en">MED KIT</div>
+    <div class="c-val">所属：③药庐之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：每轮 1 次：一位玩家免费免疫一次试炼，且业火 -1。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-06</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🪡</div>
+    <div class="c-name">缝合针</div><div class="c-en">SUTURE NEEDLE</div>
+    <div class="c-val">所属：③药庐之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：每轮 1 次：弃 1 张记忆卡，业火 -2（不花 AP）。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-07</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🔭</div>
+    <div class="c-name">星盘</div><div class="c-en">ASTROLABE</div>
+    <div class="c-val">所属：④观星之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：每轮 1 次：查看任一世牌堆顶 2 张，可交换顺序。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-08</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">📜</div>
+    <div class="c-name">前世图录</div><div class="c-en">PAST-LIFE CODEX</div>
+    <div class="c-val">所属：④观星之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：你的手牌上限 +2（变 9 张）。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-09</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">⛵</div>
+    <div class="c-name">摆渡篙</div><div class="c-en">FERRY POLE</div>
+    <div class="c-val">所属：⑤渡口之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：每轮 1 次：免费移动到相邻的渡格（不触发劫格）。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div></div>
+<p class="note">三条「活命线」：R-03 折叠铁砧（结环额外 -1 业火）· R-06 缝合针（弃卡 -2 业火）· R-13 余烬灯（业火上限 +2）。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>遗物卡 01-09 · 11 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">遗物卡 R-10 ~ R-14 ＋ 试炼卡（陷阱卡）T-01 ~ T-04</h2>
+<p class="lead">试炼卡在<strong>进入劫格</strong>时结算，每名玩家<strong>每轮最多 1 次</strong>；结算前可花 1 魂片「静心」跳过。</p>
+<div class="card-grid"><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-10</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🪙</div>
+    <div class="c-name">渡口钱袋</div><div class="c-en">FERRY PURSE</div>
+    <div class="c-val">所属：⑤渡口之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：你购买遗物少付 1 魂片。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-11</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🗝</div>
+    <div class="c-name">密令</div><div class="c-en">SECRET WRIT</div>
+    <div class="c-val">所属：⑥宫阙之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：每轮 1 次：令另一位玩家立即执行 1 AP 的行动。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-12</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🎭</div>
+    <div class="c-name">面具</div><div class="c-en">MASK</div>
+    <div class="c-val">所属：⑥宫阙之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：每轮 1 次：免疫一次试炼。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-13</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">🕯</div>
+    <div class="c-name">余烬灯</div><div class="c-en">EMBER LAMP</div>
+    <div class="c-val">所属：⑦灰烬之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：全队业火上限 +2（20 → 22）。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card rel" style="--c:#a8823c">
+  <div class="c-band" style="background:#a8823c"><span class="cn">R-14</span><span class="ct">RELIC 遗物</span></div>
+  <div class="c-top"><div class="c-icon">⚱</div>
+    <div class="c-name">骨灰瓮</div><div class="c-en">URN</div>
+    <div class="c-val">所属：⑦灰烬之世 · 2 魂片</div></div>
+  <div class="c-desc"><b>效果</b>：每轮开始：将试炼弃牌堆 1 张永久移出游戏。</div>
+  <div class="c-hint">遗物 · 用后不弃，持续生效</div>
+  <div class="c-foot">只能在本世渡格购买 · 持有上限 3 件</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-01</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">💢</div>
+    <div class="c-name">幻痛</div><div class="c-en">PHANTOM PAIN</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：业火 +1；弃 1 张手牌（自选）。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：手里留一张废牌专门喂它。</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-02</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">👤</div>
+    <div class="c-name">宿敌之影</div><div class="c-en">RIVAL'S SHADE</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：业火 +1；本回合剩余 AP -1。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：别把 AP 花光再踩劫格。</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-03</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">🌀</div>
+    <div class="c-name">记忆错位</div><div class="c-en">MISPLACED MEMORY</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：业火 +1；随机弃 1 张手牌。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：手牌越少越安全，别囤 7 张。</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-04</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">🔥</div>
+    <div class="c-name">业火倒卷</div><div class="c-en">BACKDRAFT</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：业火 +2。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：最疼的一张，值得花 1 魂片静心。</div>
+</div></div>
+<p class="note">T-04 业火倒卷（+2）是全套最疼的一张，也是唯一值得无条件静心的卡。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>遗物 + 试炼 · 12 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">试炼卡 T-05 ~ T-10 ＋ 空白卡 ×3</h2>
+<p class="lead">试炼牌堆抽空时，把弃牌堆洗回并<strong>业火 +2</strong>。这个「洗回惩罚」是全队拖延的代价——别指望试炼会自己变少。</p>
+<div class="card-grid"><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-05</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">🌫</div>
+    <div class="c-name">迷雾</div><div class="c-en">FOG OF LIVES</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：本回合不能再溯忆。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：永远先溯忆，再走动。</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-06</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">🩸</div>
+    <div class="c-name">前世之伤</div><div class="c-en">OLD WOUND</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：失去 2 魂片；不足则改为业火 +2。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：魂片别全花光。</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-07</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">🌑</div>
+    <div class="c-name">孤影</div><div class="c-en">LONELY SHADOW</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：业火 +1；与同格玩家各弃 1 张手牌。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：别两个人一起站劫格。</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-08</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">⏳</div>
+    <div class="c-name">时间反噬</div><div class="c-en">TIME RECOIL</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：你向逆流退 1 格（不触发新试炼）。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：退位可能刚好退到渡格，反而赚。</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-09</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">📜</div>
+    <div class="c-name">未了之约</div><div class="c-en">UNFINISHED PROMISE</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：业火 +1；当前世明牌行洗回牌堆，重发。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：明牌好时慎踩劫格。</div>
+</div><div class="card tri" style="--c:#8c3226">
+  <div class="c-band" style="background:#8c3226"><span class="cn">T-10</span><span class="ct">TRIAL 试炼</span></div>
+  <div class="c-top"><div class="c-icon">💥</div>
+    <div class="c-name">环心震动</div><div class="c-en">RING QUAKE</div>
+    <div class="c-val">结算后入试炼弃牌堆</div></div>
+  <div class="c-desc"><b>效果</b>：业火 +2；全队各弃 1 魂片。</div>
+  <div class="c-hint">进入劫格时结算 · 每轮每人 1 次 · 1 魂片可静心</div>
+  <div class="c-foot">应对：静心优先级最高。</div>
+</div><div class="card empty"><div class="e1">留 白 三 世</div><div class="e2">自行填写一张记忆卡</div></div><div class="card empty"><div class="e1">留 白 三 世</div><div class="e2">自行填写一张记忆卡</div></div><div class="card empty"><div class="e1">留 白 三 世</div><div class="e2">自行填写一张记忆卡</div></div></div>
+<p class="note">3 张空白卡留给你的自制内容：可以做「第八世」，也可以做备忘卡（写本轮分工）。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>试炼卡 · 13 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">统一卡背 · 打印在每张卡面纸的背面</h2>
+<p class="lead">60 张卡的卡背<strong>完全一致</strong>，所以不需要逐张对齐：把这一页在 7 张卡面纸的背面各打一次，
+正反错位 1-2mm 也看不出来。这也是本作刻意设计的地方——你不会从卡背判断出正面是什么。</p>
+<div class="card-grid"><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div><div class="card back"><div class="back-in">
+  <div class="bg">◎</div><div class="bt">魂 环</div><div class="bs">SPIRIT CIRCLE</div></div></div></div>
+<p class="note">如果打印机不支持双面，可以把卡背单独裁成 60 张、跟卡面一起塞进卡套（卡套里放两张纸更方便洗牌）。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>卡背 · 14 / 15</span></div>
+</section><section class="page">
+
+<h2 class="sec">速查卡 ×4 · 裁开后一人一张</h2>
+<p class="lead">裁切后分给每位玩家放在手边。四张内容互补：行动表、业火账、开局流程、人数难度。</p>
+<div class="grid2" style="gap:5mm 6mm"><div class="qcard"><h4>回合速查 · 3 AP</h4>
+<table>
+<tr><td>🚶 移动</td><td>顺流 1 格 <b>1AP</b> / 逆流 1 格 <b>2AP</b></td></tr>
+<tr><td>🔮 溯忆</td><td>忆格取明牌 1 张并补牌（每人每回合 1 次，2 人局 2 次）</td></tr>
+<tr><td>🕯 渡世</td><td>渡格：2 魂片买遗物 / 3 魂片业火 -2（各限 1 次）</td></tr>
+<tr><td>🔗 结环</td><td><b>0AP</b>：弃 3 张同世不同角色 → 业火 -3</td></tr>
+<tr><td>💔 了因</td><td>1AP：弃 1 张 → 业火 -1</td></tr>
+<tr><td>🎴 残响</td><td>0AP，每回合 1 次：弃 1 张发动其残响</td></tr>
+<tr><td>🤝 共鸣</td><td>0AP，每回合 1 次：同格交换 ≤3 张卡</td></tr>
+<tr><td>⚔️ 劫格</td><td>进入必结算试炼（每轮 1 次）；1 魂片可静心</td></tr>
+</table>
+<div style="font-size:6pt;line-height:1.7;color:#4c4956;margin-top:1.4mm">
+<div class="big" style="font-size:6.8pt">三条铁律</div>
+① 先溯忆，再走动（迷雾会让你这回合再也拿不到卡）<br>
+② 结环凑 3+2+2（忆值和 7）＝ 2 枚魂片；1+2+2 白干<br>
+③ 不逆流，除非目标世顺时针要绕 9 格以上
+</div>
+<div style="font-size:6pt;line-height:1.6;color:#4c4956;margin-top:2mm">
+<div class="big" style="font-size:6.8pt">残响八型（弃 1 张卡发动）</div>
+🚶 疾行 顺流 +1 格　　🪙 拾遗 得 3 魂片<br>
+🕯 熄灭 业火 -1　　　🎴 强取 任取 1 张明牌<br>
+🔭 窥视 看试炼顶 2 张　🤝 远唤 与任意人换卡<br>
+🧩 残缺 结环只需 2 张　🛡 无感 免 1 次试炼
+</div>
+<div style="font-size:6pt;line-height:1.7;color:#4c4956;margin-top:1.8mm;border-top:.2mm dotted #cfc9ba;padding-top:1.4mm">
+<b>四类卡一句话</b><br>记忆 ＝ 成套材料（也可当燃料）／遗物 ＝ 持续能力<br>试炼 ＝ 过路税（可静心）／因缘 ＝ 一次性保命牌
+</div>
+<div style="margin-top:auto;border-top:.3mm solid #cbc5b6;padding-top:1.4mm">
+<div class="big">结环产出</div>
+<div style="font-size:6.4pt;line-height:1.6">业火 -3 · 魂片 = 忆值和 -5 · 抽 1 张因缘卡 · 盖 1 枚魂环</div></div></div><div class="qcard"><h4>业火与胜负</h4>
+<table>
+<tr><td>每轮末</td><td>业火 + 难度值（简单 2/2/3，标准 3/3/4，困难 3/4/4）</td></tr>
+<tr><td>结环</td><td><b>-3</b>（R-03 再 -1）</td></tr>
+<tr><td>了因</td><td>-1（1AP + 1 张卡）</td></tr>
+<tr><td>渡世</td><td>-2（3 魂片）</td></tr>
+<tr><td>试炼</td><td>多为 +1，T-04 与 T-10 为 +2</td></tr>
+<tr><td>洗回试炼堆</td><td>+2</td></tr>
+</table>
+<div style="font-size:6pt;line-height:1.75;color:#4c4956;margin-top:1.6mm">
+<div class="big" style="font-size:6.8pt">一轮的业火账（4 人 · 标准）</div>
+轮末 +3　7 轮共 +21<br>
+若这 7 轮闭合 7 环：7 × (-3) = -21<br>
+→ 收支刚好打平，剩下的余量全给试炼<br>
+所以：<b>每少闭 1 环，就多欠 3 点业火</b>
+</div>
+<div style="font-size:6pt;line-height:1.72;color:#4c4956;margin-top:1.8mm">
+<div class="big" style="font-size:6.8pt">业火警戒线</div>
+0-9　安全：专心取卡，魂片留着买遗物<br>
+10-14　注意：开始留 1 张因缘保命牌<br>
+15-19　危险：每回合至少减 1，别再买遗物<br>
+20　失败：环心烧穿，七世同灭
+</div>
+<div style="font-size:6pt;line-height:1.7;color:#4c4956;margin-top:1.8mm;border-top:.2mm dotted #cfc9ba;padding-top:1.4mm">
+<b>静心还是硬挨？</b><br>T-04 业火倒卷 / T-10 环心震动 → 一定静心（+2）<br>其余 → 硬挨，把魂片留给遗物与平息业火
+</div>
+<div style="margin-top:auto;border-top:.3mm solid #cbc5b6;padding-top:1.4mm">
+<div class="big">胜利：七环全闭</div>
+<div style="font-size:6.4pt;line-height:1.6">失败：业火 ≥ 20<br>（3 人局 22 · 有 R-13 时 +2）</div></div></div><div class="qcard"><h4>开局 60 秒</h4>
+<table>
+<tr><td>1</td><td>铺地图，业火标记放 0</td></tr>
+<tr><td>2</td><td>记忆卡按世分 7 堆：每堆明牌 2 + 牌堆 2</td></tr>
+<tr><td>3</td><td>遗物卡按世分 7 堆，正面朝上放渡格旁</td></tr>
+<tr><td>4</td><td>试炼 10 张、因缘 8 张洗匀放环心</td></tr>
+<tr><td>5</td><td>每人 1 板 + 1 棋子 + 3 魂片</td></tr>
+<tr><td>6</td><td>全部棋子放 ① 牧野忆格</td></tr>
+<tr><td>7</td><td>最近做过梦的人先手</td></tr>
+</table>
+<div style="font-size:6pt;line-height:1.75;color:#4c4956;margin-top:1.6mm">
+<div class="big" style="font-size:6.8pt">分世建议</div>
+4 人：A 管 ①②　B 管 ③④　C 管 ⑤⑥　D 管 ⑦<br>
+3 人：①② / ③④ / ⑤⑥⑦<br>
+2 人：①②③ / ④⑤⑥⑦（⑦ 共同负责）<br>
+只攒自己那几世的卡，其它的靠共鸣送出去。
+</div>
+<div style="font-size:6pt;line-height:1.75;color:#4c4956;margin-top:1.8mm">
+<div class="big" style="font-size:6.8pt">第 1 轮怎么走</div>
+① 先溯忆（别先走，怕迷雾）<br>
+② 走到渡格，买一件遗物或直接过<br>
+③ 别在第一轮踩劫格赌运气——先把明牌行摸熟<br>
+④ 报数：我在哪 / 我缺哪张 / 业火多少
+</div>
+<div style="font-size:6pt;line-height:1.7;color:#4c4956;margin-top:1.8mm;border-top:.2mm dotted #cfc9ba;padding-top:1.4mm">
+<b>桌面布局</b><br>地图居中 → 7 堆明牌行沿地图外圈摆开<br>→ 遗物放各世渡格旁 → 试炼/因缘堆在环心<br>→ 弃牌按世分成 7 小堆（用分世标签）
+</div>
+<div style="margin-top:auto;border-top:.3mm solid #cbc5b6;padding-top:1.4mm">
+<div class="big">第一件事：分世</div>
+<div style="font-size:6.4pt;line-height:1.6">4 人每人认领 2 世，只攒自己那几世的卡。</div></div></div><div class="qcard"><h4>人数与难度校准</h4>
+<table>
+<tr><td>2 人</td><td>3 AP · 每回合溯忆 <b>2 次</b> · 上限 20</td></tr>
+<tr><td>3 人</td><td>3 AP · 溯忆 1 次 · 上限 <b>22</b></td></tr>
+<tr><td>4 人</td><td>3 AP · 溯忆 1 次 · 上限 20</td></tr>
+</table>
+<table style="margin-top:1.4mm">
+<tr><td>简单</td><td>业火 +2 / +2 / +3</td></tr>
+<tr><td>标准</td><td>业火 +3 / +3 / +4</td></tr>
+<tr><td>困难</td><td>业火 +3 / +4 / +4</td></tr>
+</table>
+<div style="font-size:6pt;line-height:1.75;color:#4c4956;margin-top:1.6mm">
+<div class="big" style="font-size:6.8pt">首局建议</div>
+先用「简单」跑一遍，把环形路线走顺。<br>
+通过 2 次后打「标准」：胜率约 65%，输的局多半差最后一环。<br>
+「困难」是给已经能背下七世顺序的队伍准备的。
+</div>
+<div style="font-size:6pt;line-height:1.72;color:#4c4956;margin-top:1.8mm">
+<div class="big" style="font-size:6.8pt">变体一览</div>
+独魂　一人控 2 人，共享手牌，上限 22<br>
+五环短局　只用 ①②③④⑤，上限 14<br>
+宿敌　每人 1 张私心因缘卡，翻开业火 +2<br>
+噩梦　劫格每次进入都结算，洗回 +3
+</div>
+<div style="margin-top:auto;border-top:.3mm solid #cbc5b6;padding-top:1.4mm">
+<div class="big">手牌上限 7 · 遗物上限 3</div>
+<div style="font-size:6.4pt;line-height:1.6">首局建议：胜负之外，先玩「简单」熟悉环形路线。</div></div></div></div>
+<p class="note" style="margin-top:3mm">本作无骰子：唯一的随机源是 10 张试炼卡的顺序。如果输了，复盘一定能指出是哪一步走错了——这就是它值得再开一局的原因。</p>
+<div class="pfoot"><span>魂环：七世回响 · SPIRIT CIRCLE: SEVEN LIVES ECHO</span><span>速查卡 · 15 / 15</span></div>
+</section>
+</body>
+</html>
