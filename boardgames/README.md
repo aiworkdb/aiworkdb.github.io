@@ -179,6 +179,7 @@ boardgames/
 | [刺客伍六七：暗影理发店](category/strategy/scissor-seven-shadow-barber/README.md) | 策略 | 2-4人 | 45-60分钟 | 中等 |
 | [魂环：七世回响](category/cooperative/spirit-circle-seven-echoes/README.md) | 合作 | 2-4人 | 60-80分钟 | 中等偏难 |
 | [燕云十六声：十六弦](category/card/sixteen-strings-of-yanyun/README.md) | 卡牌 | 2-4人 | 35-50分钟 | 中等 |
+| [偷偷藏不住：藏不住的心事](category/party/hidden-crush-too-obvious/README.md) | 派对 | 3-8人 | 10-20分钟 | 简单 |
 
 ## 添加新桌游
 
