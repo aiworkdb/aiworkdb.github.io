@@ -181,6 +181,7 @@ boardgames/
 | [燕云十六声：十六弦](category/card/sixteen-strings-of-yanyun/README.md) | 卡牌 | 2-4人 | 35-50分钟 | 中等 |
 | [偷偷藏不住：藏不住的心事](category/party/hidden-crush-too-obvious/README.md) | 派对 | 3-8人 | 10-20分钟 | 简单 |
 | [镇魂街：灵闸夜战](category/strategy/rakshasa-street-spirit-gate/README.md) | 策略 | 2-4人 | 40-70分钟 | 中等 |
+| [我推的孩子：巨蛋应援夜](category/party/oshi-no-ko-dome-night/README.md) | 派对 | 3-6人 | 30-40分钟 | 简单偏中 |
 
 ## 添加新桌游
 
