@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>终末地：四号谷地协议 · 打印道具</title>
+<style>
+:root{
+  --paper:#f7f3ea; --ink:#15202b; --ink2:#3c4a57; --mute:#7a8794;
+  --navy:#101b2d; --navy2:#18273e; --navy3:#22344f; --amber:#f0a500; --orange:#d9691a;
+  --red:#b3271e; --teal:#0f766e; --violet:#4f46e5; --line:#dcd3c0; --cream:#fffdf7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2b3038;font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+svg.ic{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-.12em}
+.pg{width:210mm;height:297mm;padding:8mm 9mm 7mm;margin:0 auto 6mm;background:var(--paper);position:relative;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.35)}
+.pfoot{position:absolute;bottom:3.2mm;left:9mm;right:9mm;border-top:.3mm solid #d8d0bd;padding-top:1mm;display:flex;justify-content:space-between;font-size:6.2pt;color:#8c887e;letter-spacing:.06em}
+.phead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.55mm solid var(--ink);padding-bottom:1.5mm;margin-bottom:2.8mm}
+.phead b{font-size:12.5pt;letter-spacing:.06em;color:var(--ink)}
+.phead span{font-size:6.4pt;letter-spacing:.16em;color:var(--mute);font-weight:600}
+.sec-t{font-size:8.8pt;font-weight:800;letter-spacing:.05em;color:var(--ink);display:flex;align-items:center;gap:1.6mm;margin:0 0 1.5mm}
+.sec-t::before{content:"";width:1.7mm;height:3.8mm;background:var(--amber);border-radius:.4mm}
+.sec-t small{font-size:5.8pt;color:var(--mute);letter-spacing:.12em;font-weight:600;margin-left:auto}
+.lead{font-size:7.4pt;line-height:1.7;color:var(--ink2)}
+.box{border:.35mm solid var(--line);background:var(--cream);border-radius:1.6mm;padding:2.2mm 2.6mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.6mm}
+.tb{width:100%;border-collapse:collapse;font-size:6.9pt;line-height:1.55}
+.tb th{background:var(--ink);color:#fff;font-weight:700;padding:1.1mm 1.5mm;text-align:left;letter-spacing:.04em}
+.tb td{border-bottom:.25mm solid #e3dac8;padding:1mm 1.5mm;vertical-align:top;color:#33414f}
+.tb tr:nth-child(even) td{background:#faf6ec}
+.tb b{color:var(--red)}
+.chk{list-style:none}
+.chk li{position:relative;padding-left:5.6mm;font-size:7.6pt;line-height:1.72;color:var(--ink2);margin-bottom:1.5mm}
+.chk li::before{content:"";position:absolute;left:0;top:1.05mm;width:3mm;height:3mm;border:.35mm solid var(--ink);border-radius:.5mm;background:#fff}
+.chk b{color:var(--ink)}
+
+/* ---------- print hint ---------- */
+.print-hint{max-width:210mm;margin:8mm auto 0;background:#fff8e8;border:.5mm solid var(--amber);border-radius:2.4mm;padding:4mm 6mm;font-size:9.4pt;line-height:1.75;color:#3d3428;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.print-hint strong{color:var(--red)}
+.print-hint ul{margin:1.4mm 0 0 5mm}
+.print-hint li{margin-bottom:.6mm}
+.hint-gap{height:6mm}
+
+/* ---------- cover ---------- */
+.cover{padding:0;color:#fff;background:radial-gradient(ellipse at 50% 12%,#294066 0%,#152744 46%,#0c1526 100%);display:flex;flex-direction:column}
+.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) .3mm,transparent .3mm),linear-gradient(90deg,rgba(255,255,255,.035) .3mm,transparent .3mm);background-size:10mm 10mm;pointer-events:none}
+.cover::after{content:"";position:absolute;left:0;right:0;top:0;height:7mm;background:repeating-linear-gradient(135deg,#f0a500 0 5mm,#152744 5mm 10mm)}
+.cov-top{position:relative;z-index:2;margin-top:15mm;padding:0 16mm;display:flex;justify-content:space-between;font-size:6.6pt;letter-spacing:.26em;color:#9fb2cf}
+.cov-mid{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 14mm 16mm;margin-top:10mm}
+.cov-emblem{width:30mm;height:30mm;border-radius:50%;border:.5mm solid rgba(240,165,0,.75);display:flex;align-items:center;justify-content:center;color:#f0a500;position:relative;margin-bottom:7mm;background:radial-gradient(circle,rgba(240,165,0,.22),rgba(240,165,0,0) 70%)}
+.cov-ring{position:absolute;inset:-4mm;border-radius:50%;border:.3mm dashed rgba(240,165,0,.4)}
+.cov-emblem svg{width:17mm;height:17mm;fill:#f0a500}
+.cov-kicker{font-size:10pt;letter-spacing:.5em;color:#f5c468;font-weight:700;margin-bottom:3mm}
+.cov-title{font-size:43pt;font-weight:900;letter-spacing:.1em;line-height:1.1;color:#fff;text-shadow:0 0 12mm rgba(240,165,0,.35)}
+.cov-title span{color:#f0a500}
+.cov-sub{font-size:13pt;font-weight:700;letter-spacing:.3em;color:#dbe5f5;margin-top:3.6mm}
+.cov-en{font-size:9.4pt;letter-spacing:.32em;color:#8ea6c9;margin-top:5mm;font-weight:600}
+.cov-bar{width:74mm;height:.5mm;background:linear-gradient(90deg,transparent,#f0a500,transparent);margin:5mm 0 4.2mm}
+.cov-desc{font-size:8.8pt;line-height:2;color:#cfdaec;max-width:150mm}
+.cov-desc b{color:#f0a500;font-weight:700}
+.cov-profs{display:flex;gap:5mm;margin-top:6.5mm}
+.cov-prof{width:23mm;height:23mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm;border:.45mm solid rgba(255,255,255,.35);box-shadow:0 1.6mm 4mm rgba(0,0,0,.35);font-size:7pt;font-weight:700;letter-spacing:.08em}
+.cov-prof svg{width:9mm;height:9mm;fill:#fff}
+.cov-prof.p-ENG{background:radial-gradient(circle at 35% 28%,#e08a3c,#b45309)}
+.cov-prof.p-COM{background:radial-gradient(circle at 35% 28%,#e2645b,#8f1d16)}
+.cov-prof.p-EXP{background:radial-gradient(circle at 35% 28%,#3fa79b,#0b5c55)}
+.cov-prof.p-SCI{background:radial-gradient(circle at 35% 28%,#8a83f5,#372da8)}
+.cov-meta{display:flex;gap:2.6mm;margin-top:6.5mm;flex-wrap:wrap;justify-content:center}
+.cov-meta span{font-size:7.4pt;border:.35mm solid rgba(240,165,0,.55);color:#f9d48e;padding:1.3mm 4mm;border-radius:14mm;letter-spacing:.1em;background:rgba(255,255,255,.04)}
+.cov-quote{margin-top:5mm;font-size:8.2pt;line-height:1.9;color:#a9bad6;letter-spacing:.05em}
+.cov-foot{position:absolute;z-index:3;left:16mm;right:16mm;bottom:11mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:6.2pt;color:#8699b8;letter-spacing:.14em}
+.cov-foot b{color:#f0a500}
+.cov-stripe{position:absolute;left:0;right:0;bottom:0;height:4mm;background:repeating-linear-gradient(135deg,#f0a500 0 4mm,#152744 4mm 8mm)}
+
+/* ---------- generic printable pieces ---------- */
+.cutline{border:.4mm dashed #b9ae98;border-radius:2mm}
+.tag{display:inline-block;font-size:6pt;font-weight:700;letter-spacing:.08em;padding:.5mm 1.6mm;border-radius:6mm;background:var(--ink);color:#fff}
+
+/* ---------- cheat sheet (P04) ---------- */
+.qs-wrap{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3mm;height:272mm}
+.qs{border:.45mm dashed #b7ab92;border-radius:2.4mm;background:linear-gradient(170deg,#fffdf7,#fbf5e8);padding:0;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.qs-h{background:var(--navy);color:#fff;padding:2mm 3mm 1.8mm;display:flex;justify-content:space-between;align-items:baseline;border-bottom:.8mm solid var(--amber)}
+.qs-h b{font-size:8.2pt;letter-spacing:.1em}
+.qs-h span{font-size:5.2pt;letter-spacing:.14em;color:#f5c468}
+.qs-b{padding:2mm 2.6mm 2.2mm;display:flex;flex-direction:column;gap:1.4mm;flex:1}
+.qs-t{font-size:6.2pt;font-weight:800;letter-spacing:.06em;color:var(--red);display:flex;align-items:center;gap:1mm}
+.qs-t::before{content:"";width:1.2mm;height:2.8mm;background:var(--red);border-radius:.3mm}
+.qs p,.qs li{font-size:5.7pt;line-height:1.6;color:var(--ink2)}
+.qs b{color:var(--ink)}
+.qs ol,.qs ul{margin-left:3.4mm}
+.qs .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:1mm;text-align:center}
+.qs .flow div{background:#fff;border:.3mm solid var(--line);border-radius:1.2mm;padding:.8mm .4mm;font-size:4.7pt;line-height:1.35;color:var(--ink2)}
+.qs .flow b{display:block;font-size:5.6pt;color:var(--navy)}
+.qs .mini-tb{width:100%;border-collapse:collapse;font-size:5.2pt;line-height:1.55}
+.qs .mini-tb th{background:#e9e0cd;color:var(--ink);padding:.5mm .8mm;text-align:left;font-weight:700}
+.qs .mini-tb td{padding:.45mm .8mm;border-bottom:.2mm solid #e7decb;color:var(--ink2)}
+.qs .er{display:grid;grid-template-columns:repeat(8,1fr);gap:.7mm;margin-top:.4mm}
+.qs .er div{border-radius:1mm;text-align:center;padding:.55mm 0;font-size:4.8pt;font-weight:700;color:#fff;line-height:1.25}
+.qs .er div small{display:block;font-size:4pt;font-weight:400;opacity:.85}
+.qs-foot{margin-top:auto;border-top:.25mm dashed var(--line);padding-top:.8mm;font-size:4.6pt;color:#948a76;letter-spacing:.06em;display:flex;justify-content:space-between}
+
+/* ---------- map / console page (P03) ---------- */
+.map-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.4mm}
+.map-title{font-size:17pt;font-weight:900;letter-spacing:.08em;color:var(--navy);line-height:1.1}
+.map-title small{display:block;font-size:6.4pt;letter-spacing:.24em;color:var(--mute);font-weight:600;margin-top:1mm}
+.map-badge{border:.45mm solid var(--navy);border-radius:1.6mm;padding:1.4mm 2.6mm;text-align:right;font-size:6.2pt;color:var(--ink2);line-height:1.5}
+.map-badge b{display:block;font-size:8.4pt;color:var(--red);letter-spacing:.06em}
+.console{background:linear-gradient(165deg,#1a2c47 0%,#101b2d 58%,#0b1322 100%);border-radius:3mm;padding:3.2mm 3.4mm;color:#fff;height:250mm;display:flex;flex-direction:column;gap:2.4mm;position:relative;overflow:hidden;border:.5mm solid #0a1220}
+.console::before{content:"";position:absolute;width:150mm;height:150mm;border-radius:50%;background:radial-gradient(circle,rgba(240,165,0,.14),rgba(0,0,0,0) 68%);top:-50mm;right:-30mm}
+.console::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.6mm;background:repeating-linear-gradient(135deg,rgba(240,165,0,.85) 0 4mm,rgba(16,27,45,0) 4mm 8mm);opacity:.7}
+.cz{position:relative;z-index:1;background:rgba(255,255,255,.055);border:.3mm solid rgba(255,255,255,.18);border-radius:2mm;padding:2mm 2.4mm}
+.cz-t{font-size:6.8pt;font-weight:700;letter-spacing:.16em;color:#f5c468;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.4mm}
+.cz-t small{font-size:5.4pt;color:#8fa3c2;letter-spacing:.06em;font-weight:400}
+.zone-row{display:grid;grid-template-columns:23mm 1fr 23mm;gap:2.6mm;align-items:stretch}
+.zbox{border:.4mm dashed rgba(255,255,255,.35);border-radius:1.8mm;background:rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm;color:#cfdaec;font-size:5.6pt;text-align:center;padding:1.6mm 1mm;min-height:34mm}
+.zbox b{font-size:7pt;color:#fff;letter-spacing:.08em}
+.zbox .zic{font-size:11pt;color:#f0a500;line-height:1}
+.market{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8mm}
+.mslot{border:.45mm solid rgba(240,165,0,.75);border-radius:1.6mm;background:linear-gradient(170deg,rgba(255,246,226,.13),rgba(240,165,0,.06));min-height:34mm;padding:1.4mm 1.2mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative}
+.mslot .no{position:absolute;top:1mm;left:1.4mm;width:4.2mm;height:4.2mm;border-radius:50%;background:#f0a500;color:#152744;font-size:5.6pt;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mslot .cc{width:8.4mm;height:11.6mm;border:.3mm solid rgba(255,255,255,.45);border-radius:.9mm;margin-top:2.4mm;background:rgba(255,255,255,.08)}
+.mslot small{font-size:5pt;color:#c9d5e8;line-height:1.45;text-align:center}
+.mslot b{font-size:5.8pt;color:#fff;letter-spacing:.06em}
+.track{display:grid;grid-template-columns:repeat(8,1fr);gap:1.6mm;position:relative}
+.tnode{border-radius:1.8mm;padding:1.5mm 1mm 1.3mm;display:flex;flex-direction:column;align-items:center;gap:.4mm;color:#fff;position:relative;border:.35mm solid rgba(255,255,255,.25)}
+.tnode b.r{font-size:5.4pt;letter-spacing:.1em;opacity:.85}
+.tnode b.e{font-size:15pt;font-weight:900;line-height:1}
+.tnode small{font-size:4.9pt;opacity:.9}
+.tnode .tick{position:absolute;top:50%;right:-1.55mm;width:1.5mm;height:.5mm;background:rgba(255,255,255,.55)}
+.tnode:last-child .tick{display:none}
+.tnode.e2{background:linear-gradient(160deg,#0f766e,#0b4f4a)}
+.tnode.e3{background:linear-gradient(160deg,#b8890e,#8a6407)}
+.tnode.e4{background:linear-gradient(160deg,#c4630f,#8f4406)}
+.tnode.e5{background:linear-gradient(160deg,#b6471c,#84300f)}
+.tnode.e6{background:linear-gradient(160deg,#a4221e,#6f120f)}
+.track-legend{display:flex;justify-content:space-between;font-size:5.2pt;color:#9fb2cf;margin-top:1.1mm;letter-spacing:.04em}
+.track-legend b{color:#f5c468}
+.console-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:2.4mm;flex:1;min-height:0}
+.panel{background:rgba(255,255,255,.055);border:.3mm solid rgba(255,255,255,.18);border-radius:2mm;padding:2mm 2.4mm;display:flex;flex-direction:column;gap:.9mm}
+.panel h5{font-size:6.5pt;color:#f5c468;letter-spacing:.14em;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.panel h5 small{font-size:5pt;color:#8fa3c2;letter-spacing:.04em;font-weight:400}
+.panel p,.panel li{font-size:5.9pt;line-height:1.6;color:#d2dcec}
+.panel b{color:#fff}
+.panel .num{color:#f0a500;font-weight:700}
+.act-list{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm}
+.act{background:rgba(0,0,0,.2);border:.25mm solid rgba(255,255,255,.14);border-radius:1.4mm;padding:1.2mm 1.4mm;font-size:5.5pt;line-height:1.5;color:#c9d5e8}
+.act b{display:block;font-size:6.1pt;color:#fff;letter-spacing:.05em;margin-bottom:.3mm}
+.act i{font-style:normal;color:#f5c468}
+.prof-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4mm}
+.pf-mini{border-radius:1.4mm;padding:1.2mm 1mm;text-align:center;color:#fff;font-size:5.2pt;line-height:1.45}
+.pf-mini b{display:block;font-size:6.3pt;letter-spacing:.06em}
+.pf-mini svg{width:4.6mm;height:4.6mm;fill:#fff;margin-bottom:.3mm}
+.pf-mini.m-ENG{background:linear-gradient(160deg,#d9691a,#9a4208)}
+.pf-mini.m-COM{background:linear-gradient(160deg,#c0392f,#7e1a14)}
+.pf-mini.m-EXP{background:linear-gradient(160deg,#159288,#0a5851)}
+.pf-mini.m-SCI{background:linear-gradient(160deg,#5b52e0,#2f2790)}
+.seq{display:flex;align-items:center;gap:.8mm;flex-wrap:wrap}
+.seq span{background:rgba(240,165,0,.16);border:.25mm solid rgba(240,165,0,.55);color:#ffe2ad;font-size:5.2pt;padding:.5mm 1.3mm;border-radius:1mm;letter-spacing:.03em}
+.seq i{font-style:normal;color:#8fa3c2;font-size:5pt}
+
+/* ---------- board page (P05/P06) chain boards ---------- */
+.boards{display:grid;grid-template-rows:1fr 1fr;gap:4mm;height:272mm}
+.board{border:.55mm solid var(--navy);border-radius:2.6mm;background:linear-gradient(170deg,#fffdf7,#f8f1e2);padding:2.6mm 3mm 2.8mm;position:relative;display:flex;flex-direction:column;gap:2mm;overflow:hidden}
+.board::before{content:"";position:absolute;top:0;left:0;right:0;height:1.6mm;background:repeating-linear-gradient(135deg,var(--amber) 0 3mm,var(--navy) 3mm 6mm)}
+.b-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.35mm solid var(--line);padding-bottom:1.4mm;margin-top:1mm}
+.b-head b{font-size:10pt;letter-spacing:.08em;color:var(--navy)}
+.b-head b em{font-style:normal;color:var(--orange)}
+.b-head small{font-size:5.6pt;letter-spacing:.16em;color:var(--mute);font-weight:600}
+.b-name{font-size:6.4pt;color:var(--mute);white-space:nowrap}
+.b-name u{display:inline-block;width:30mm;border-bottom:.3mm solid var(--ink);text-decoration:none;margin-left:1mm}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;flex:1;min-height:0}
+.slot{border:.45mm dashed #a8987c;border-radius:2mm;background:rgba(255,255,255,.55);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;padding:1.6mm;min-height:50mm}
+.slot .pos{position:absolute;top:1.4mm;left:1.8mm;font-size:6.2pt;font-weight:800;color:var(--navy);letter-spacing:.12em}
+.slot .pos small{display:block;font-size:4.8pt;color:var(--mute);letter-spacing:.08em;font-weight:600}
+.slot .ghost{font-size:6.2pt;color:#9e9078;letter-spacing:.08em;text-align:center;line-height:1.6}
+.slot .ghost b{display:block;font-size:7.4pt;color:#84765e}
+.slot .res-note{position:absolute;bottom:1.2mm;left:0;right:0;text-align:center;font-size:4.8pt;color:#948a76;letter-spacing:.04em}
+.slot.mid{background:rgba(240,165,0,.10);border-color:#c99a2e}
+.slot.mid .ghost b{color:#9a6c0c}
+.b-tracks{display:grid;grid-template-columns:1fr;gap:1.4mm}
+.trk{display:flex;align-items:center;gap:1.6mm}
+.trk-l{flex:0 0 20mm;font-size:6.2pt;font-weight:800;color:var(--navy);letter-spacing:.06em;line-height:1.3}
+.trk-l small{display:block;font-size:4.6pt;color:var(--mute);letter-spacing:.04em;font-weight:500}
+.trk-cells{display:grid;gap:.7mm;flex:1}
+.trk-cells.sup{grid-template-columns:repeat(13,1fr)}
+.trk-cells.vp{grid-template-columns:repeat(21,1fr)}
+.cell{border:.3mm solid #bfb297;border-radius:.9mm;background:#fff;display:flex;align-items:center;justify-content:center;font-size:4.8pt;font-weight:700;color:#8b7f68;height:6.4mm}
+.cell.hot{background:var(--navy);color:#ffd57a;border-color:var(--navy)}
+.cell.vp-hot{background:#f0a500;color:#152744;border-color:#c28700}
+.b-foot{display:flex;justify-content:space-between;font-size:5pt;color:#948a76;letter-spacing:.04em;border-top:.25mm dashed var(--line);padding-top:1mm}
+.b-foot b{color:var(--red)}
+
+/* ---------- erosion markers (P07) ---------- */
+.ero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm}
+.ero{border-radius:2.2mm;padding:0;overflow:hidden;background:var(--navy);color:#fff;position:relative;height:60mm;border:.45mm solid #0a1220;display:flex;flex-direction:column}
+.ero .e-stripe{height:2mm;background:repeating-linear-gradient(135deg,var(--amber) 0 2.6mm,#152744 2.6mm 5.2mm)}
+.ero .e-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2mm 1mm 1.4mm;position:relative;overflow:hidden}
+.ero .e-body::before{content:"";position:absolute;width:34mm;height:34mm;border-radius:50%;border:.35mm dashed rgba(255,255,255,.25)}
+.ero .e-r{font-size:6pt;letter-spacing:.24em;color:#f5c468;font-weight:700;position:relative;z-index:1}
+.ero .e-num{font-size:34pt;font-weight:900;line-height:1;position:relative;z-index:1;margin:1.4mm 0 .6mm}
+.ero .e-lab{font-size:5.6pt;letter-spacing:.2em;color:#cfdaec;position:relative;z-index:1}
+.ero .e-foot{background:rgba(255,255,255,.07);padding:1.2mm 1.6mm;display:flex;justify-content:space-between;align-items:center;font-size:5pt;color:#cfdaec;letter-spacing:.04em;border-top:.25mm solid rgba(255,255,255,.16)}
+.ero .e-foot b{color:#f5c468;font-size:6pt}
+.ero.g2{background:linear-gradient(165deg,#0f766e,#0a4440)}
+.ero.g3{background:linear-gradient(165deg,#9a740e,#6b4f07)}
+.ero.g4{background:linear-gradient(165deg,#b4570f,#7c3a06)}
+.ero.g5{background:linear-gradient(165deg,#a43e19,#6f270c)}
+.ero.g6{background:linear-gradient(165deg,#971c19,#5f0e0c)}
+.ero.g7{background:linear-gradient(165deg,#7c1716,#420808)}
+.ero.g8{background:linear-gradient(165deg,#5b1013,#2c0507)}
+.ero.g6 .e-num,.ero.g7 .e-num,.ero.g8 .e-num{color:#ffd9a0;text-shadow:0 0 6mm rgba(240,165,0,.4)}
+.extra-row{display:grid;grid-template-columns:1fr 62mm;gap:3mm;margin-top:3mm}
+.first-tok{border:.45mm dashed #b7ab92;border-radius:2.4mm;background:#fffdf7;padding:2.4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;text-align:center}
+.hex{width:30mm;height:30mm;background:linear-gradient(160deg,#f0a500,#c26a08);clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#152744;font-weight:900;letter-spacing:.08em}
+.hex b{font-size:10pt}
+.hex small{font-size:5.2pt;letter-spacing:.16em;font-weight:700}
+
+/* ---------- cards ---------- */
+.cards-page{display:flex;flex-direction:column;padding-top:6.4mm;padding-bottom:5.4mm}
+.cards-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.4mm solid var(--ink);padding-bottom:1mm;margin-bottom:2.4mm}
+.cards-head b{font-size:9pt;letter-spacing:.1em}
+.cards-head span{font-size:5.8pt;letter-spacing:.14em;color:var(--mute)}
+.card-grid{display:grid;grid-template-columns:repeat(3,60mm);grid-template-rows:repeat(3,84mm);column-gap:6mm;row-gap:3mm;justify-content:space-between}
+.card{width:60mm;height:84mm;border-radius:2.2mm;background:linear-gradient(175deg,#fffdf9,#fbf6ec);border:.4mm solid #c9bfa9;position:relative;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:0 .4mm 1mm rgba(0,0,0,.10)}
+.card::before{content:"";position:absolute;inset:1.1mm;border:.22mm solid rgba(21,32,43,.18);border-radius:1.6mm;pointer-events:none;z-index:2}
+.c-top{display:flex;align-items:stretch;justify-content:space-between;color:#fff;padding:1.5mm 2mm 1.3mm;position:relative;z-index:1}
+.c-top .c-code{font-size:5.6pt;font-weight:800;letter-spacing:.08em;background:rgba(0,0,0,.25);padding:.5mm 1.3mm;border-radius:1mm;align-self:center}
+.c-top .c-prof{text-align:center;line-height:1.15}
+.c-top .c-prof b{display:block;font-size:9.6pt;letter-spacing:.16em;font-weight:900}
+.c-top .c-prof i{font-style:normal;font-size:4.5pt;letter-spacing:.16em;opacity:.85;font-weight:600}
+.c-top .c-lv{display:flex;flex-direction:column;align-items:flex-end;line-height:1;align-self:center}
+.c-top .c-lv i{font-style:normal;font-size:4.6pt;letter-spacing:.08em;opacity:.9;font-weight:700}
+.c-top .c-lv b{font-size:15pt;font-weight:900;letter-spacing:-.02em}
+.c-ENG .c-top{background:linear-gradient(135deg,#d9691a,#a34507)}
+.c-COM .c-top{background:linear-gradient(135deg,#b3271e,#7c140f)}
+.c-EXP .c-top{background:linear-gradient(135deg,#0f766e,#0a504b)}
+.c-SCI .c-top{background:linear-gradient(135deg,#4f46e5,#2f279b)}
+.c-art{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6mm 2mm 1mm;z-index:1;overflow:hidden}
+.c-art .wm{position:absolute;width:36mm;height:36mm;opacity:.16;top:50%;left:50%;transform:translate(-50%,-60%);fill:currentColor;z-index:0}
+.c-art::before{content:"";position:absolute;width:46mm;height:46mm;border-radius:50%;border:.3mm dashed rgba(21,32,43,.16);top:50%;left:50%;transform:translate(-50%,-60%)}
+.c-ENG .c-art{color:#c2610c}
+.c-COM .c-art{color:#b3271e}
+.c-EXP .c-art{color:#0f766e}
+.c-SCI .c-art{color:#4f46e5}
+.c-callsign{font-size:17pt;font-weight:900;letter-spacing:.14em;color:var(--ink);position:relative;z-index:1}
+.c-role{font-size:5.2pt;letter-spacing:.14em;color:#7c7466;margin-top:.6mm;position:relative;z-index:1;font-weight:600}
+.c-cost{font-size:5pt;color:#8a7f6c;margin-top:1.1mm;position:relative;z-index:1;letter-spacing:.04em}
+.c-effect{margin:0 2mm;border-radius:1.4mm;padding:1.5mm 1.8mm;font-size:6.8pt;line-height:1.5;font-weight:700;color:var(--ink);background:var(--soft);border:.3mm solid var(--line-strong);position:relative;z-index:1;text-align:center}
+.c-effect b{display:block;font-size:5pt;letter-spacing:.18em;font-weight:800;margin-bottom:.2mm;color:var(--c)}
+.c-res{margin:1.2mm 2mm .8mm;font-size:4.9pt;line-height:1.45;color:#776d5c;text-align:center;position:relative;z-index:1;letter-spacing:.02em}
+.c-res b{color:var(--c)}
+.c-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:.9mm 2mm 1.3mm;border-top:.25mm dashed #d8cdb8;font-size:4.3pt;letter-spacing:.1em;color:#a2967f;position:relative;z-index:1}
+.c-foot b{color:#776c58}
+.c-ENG{--c:#b45309;--soft:#fff3e2;--line-strong:#e9c391}
+.c-COM{--c:#a01d17;--soft:#fdecea;--line-strong:#e6b4ae}
+.c-EXP{--c:#0b5f58;--soft:#e7f6f3;--line-strong:#a8d8d1}
+.c-SCI{--c:#3f37c9;--soft:#ededff;--line-strong:#bdb9f0}
+.card.blank{background:linear-gradient(175deg,#fbfaf6,#f3efe5);border-style:dashed}
+.card.blank .c-top{background:linear-gradient(135deg,#5c6672,#3c4753)}
+.card.blank .c-art{color:#6b7280}
+.card.blank .c-callsign{font-size:11pt;letter-spacing:.2em;color:#5c6672}
+.c-blank-lines{margin:0 3mm 2mm;display:flex;flex-direction:column;gap:1.2mm;position:relative;z-index:1}
+.c-blank-lines span{border-bottom:.25mm solid #b9b1a1;font-size:5pt;color:#8a8172;padding-bottom:.4mm;letter-spacing:.08em}
+
+/* ---------- index / checklist (P14) ---------- */
+.idx-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.idx-block{border:.35mm solid var(--line);border-radius:1.8mm;overflow:hidden;background:var(--cream)}
+.idx-h{color:#fff;padding:1.3mm 2mm;display:flex;justify-content:space-between;align-items:center;font-size:7.2pt;font-weight:800;letter-spacing:.1em}
+.idx-h small{font-size:5pt;letter-spacing:.14em;font-weight:600;opacity:.85}
+.idx-ENG .idx-h{background:#b45309}.idx-COM .idx-h{background:#9f1d16}.idx-EXP .idx-h{background:#0b5f58}.idx-SCI .idx-h{background:#3f37c9}
+.idx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 2mm;padding:1.4mm 2mm 1.8mm}
+.idx-row{display:flex;align-items:baseline;gap:1.2mm;font-size:6.4pt;padding:.7mm 0;border-bottom:.2mm dashed #e4dac6;color:var(--ink2)}
+.idx-row b{font-size:5.8pt;color:var(--mute);font-family:Consolas,monospace;letter-spacing:.02em}
+.idx-row span{font-weight:700;color:var(--ink)}
+.idx-row i{font-style:normal;margin-left:auto;font-size:5.6pt;color:var(--mute)}
+
+/* ---------- tokens (P15) ---------- */
+.tok-wrap{display:flex;flex-direction:column;gap:4.6mm}
+.pawns{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;justify-items:center}
+.pawn{width:41mm;height:41mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;border:.45mm solid #1b2635;box-shadow:inset 0 0 0 1.6mm rgba(255,255,255,.22)}
+.pawn svg{width:10mm;height:10mm;fill:#fff;margin-bottom:.8mm}
+.pawn b{font-size:8.4pt;letter-spacing:.1em}
+.pawn small{font-size:4.8pt;letter-spacing:.14em;opacity:.9;font-weight:600}
+.pawn.p1{background:radial-gradient(circle at 34% 28%,#e08a3c,#a84207)}
+.pawn.p2{background:radial-gradient(circle at 34% 28%,#c9483d,#7d1712)}
+.pawn.p3{background:radial-gradient(circle at 34% 28%,#1f9a8f,#0a544e)}
+.pawn.p4{background:radial-gradient(circle at 34% 28%,#6a61e8,#2d2595)}
+.hex-row{display:flex;gap:4mm;align-items:center;justify-content:center}
+.tok-note{font-size:6.8pt;line-height:1.65;color:var(--ink2);text-align:center}
+.sup-tokens{display:grid;grid-template-columns:repeat(8,1fr);gap:2mm}
+.sup{background:linear-gradient(160deg,#fff7e6,#f7e6c4);border:.4mm dashed #b99b62;border-radius:1.6mm;padding:2.2mm 0;text-align:center;font-size:5.2pt;color:#7a5a22;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.sup b{display:block;font-size:8.6pt;color:#a2530c;line-height:1}
+
+/* ---------- log / variant page (P16) ---------- */
+.log-tb{width:100%;border-collapse:collapse;font-size:7pt}
+.log-tb th{background:var(--navy);color:#fff;padding:1.6mm 1.6mm;font-size:6.8pt;letter-spacing:.06em;text-align:center}
+.log-tb td{border-bottom:.25mm solid #d9cfba;height:10.2mm;text-align:center;color:#9a8f7c;font-size:6.4pt;background:#fffdf7}
+.log-tb td:first-child{font-weight:800;color:var(--ink)}
+.log-tb td small{display:block;font-size:4.8pt;color:#a89c88}
+.note{border-left:1.2mm solid var(--amber);background:#fffaf0;padding:1.8mm 2.6mm;font-size:6.8pt;line-height:1.7;color:var(--ink2)}
+.note b{color:var(--red)}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:0}
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .print-hint {
+        display: none;
+    }
+    .hint-gap {
+        display: none;
+    }
+    body{background:#fff}
+    .pg{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+    .pg:last-child{break-after:auto;page-break-after:auto}
+}
+
+.fill-panel{margin-top:3mm}
+.bar-row{display:grid;grid-template-columns:22mm 1fr 44mm;gap:2.4mm;align-items:center;margin-bottom:1.7mm}
+.bar-lbl{font-size:6.8pt;font-weight:800;color:var(--ink);letter-spacing:.04em}
+.bar-lbl small{display:block;font-size:5pt;color:var(--mute);font-weight:600;letter-spacing:.08em}
+.bar3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm}
+.bar{height:8mm;border-radius:1mm;display:flex;align-items:center;justify-content:center;color:#fff;font-size:6.2pt;font-weight:800;letter-spacing:.03em}
+.bar.b1{opacity:.62}.bar.b2{opacity:.82}.bar.b3{opacity:1}
+.bar-v{font-size:5.4pt;color:var(--mute);text-align:right;letter-spacing:.04em}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;margin-top:3.4mm}
+.mini-card{border:.35mm solid var(--line);border-radius:1.8mm;background:var(--cream);padding:2.4mm 2.8mm}
+.mini-card h6{font-size:7.4pt;font-weight:800;color:var(--navy);letter-spacing:.06em;margin-bottom:1mm;display:flex;justify-content:space-between;align-items:baseline}
+.mini-card h6 small{font-size:5pt;color:var(--mute);font-weight:600;letter-spacing:.1em}
+.mini-card p,.mini-card li{font-size:6.6pt;line-height:1.68;color:var(--ink2)}
+.mini-card b{color:var(--red)}
+.tip-demo{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2mm;margin-top:2mm}
+.demo-cell{border:.35mm solid var(--line);border-radius:1.4mm;background:#fff;padding:1.8mm;text-align:center;font-size:6.2pt;line-height:1.6;color:var(--ink2)}
+.demo-cell b{display:block;font-size:7pt;color:var(--navy);letter-spacing:.06em;margin-bottom:.4mm}
+
+</style>
+</head>
+<body>
+<div class="print-hint">
+<strong>⚠️ 重要打印提示：</strong>
+<ul>
+<li>使用 <strong>A4 纸张</strong> 打印，缩放选「实际大小 / 100%」，建议设置<strong>最小边距</strong>。</li>
+<li>在打印对话框中，务必<strong>勾选「背景图形」</strong>选项，否则卡牌色块、地图和标记会丢失背景。</li>
+<li>干员牌 / 协议链板 / 侵蚀标记建议使用 <strong>200-250g 卡纸</strong> 打印；说明与记录表普通纸即可。</li>
+<li>共 16 页（P01-P16）：封面 1 · 说明 1 · 地图 1 · 速查卡 4 张 1 页 · 链板 4 张 2 页 · 侵蚀标记 1 页 · 干员牌 48+6 空白 6 页 · 索引 1 · 棋子标记 1 · 记录表 1。</li>
+<li>干员牌成品 60×84mm，沿卡片边缘裁切；配套规则见 <strong>README.md</strong>。</li>
+</ul>
+</div>
+<div class="hint-gap"></div>
+<section class="pg cover">
+<div class="cov-top"><span>TALOS-II · VALLEY IV · PROTOCOL CORE</span><span>PRINTABLES · P01 / 16</span></div>
+<div class="cov-mid">
+  <div class="cov-emblem"><span class="cov-ring"></span><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></div>
+  <div class="cov-kicker">塔卫二 · 四号谷地</div>
+  <h1 class="cov-title">终末地<span>：</span>四号谷地协议</h1>
+  <div class="cov-sub">ENDFIELD : VALLEY IV PROTOCOL</div>
+  <div class="cov-en">A CARD GAME OF RESONANCE &amp; EROSION</div>
+  <div class="cov-bar"></div>
+  <p class="cov-desc">在侵蚀潮吞没谷地之前，把干员编进 <b>三格协议链</b>，让相邻同职业的他们<b>共振</b>。<br>三名干员，八个协议轮次，一条会共振的链。</p>
+  <div class="cov-profs"><div class="cov-prof p-ENG"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg><span>工程</span></div><div class="cov-prof p-COM"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg><span>战斗</span></div><div class="cov-prof p-EXP"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg><span>勘探</span></div><div class="cov-prof p-SCI"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg><span>科研</span></div></div>
+  <div class="cov-meta"><span>2-4 人</span><span>35-50 分钟</span><span>12 岁以上</span><span>难度：中等</span><span>卡牌 · 引擎构筑</span></div>
+  <div class="cov-quote">「协议核心只剩八个轮次。把人放对位置，比多拿一张牌更重要。」</div>
+</div>
+<div class="cov-foot"><span>原创规则桌游 · 2026 · <b>打印道具全集 P01-P16</b></span><span>印刷建议：A4 · 最小边距 · 勾选背景图形</span></div>
+<div class="cov-stripe"></div>
+</section>
+<section class="pg">
+<div class="phead"><b>打印与装配说明</b><span>PRINT &amp; ASSEMBLY GUIDE</span></div>
+<div class="grid2" style="grid-template-columns:1.04fr 1fr;gap:3.2mm">
+  <div>
+    <div class="sec-t">打印设置清单<small>BEFORE PRINT</small></div>
+    <div class="box">
+      <ul class="chk">
+        <li><b>纸张：A4 纵向</b>，缩放选「实际大小 / 100%」，不要勾选「适合页面」。</li>
+        <li><b>边距：最小 / 无</b>；打印对话框勾选 <b>「背景图形」</b>，否则色块与卡面会变白。</li>
+        <li><b>页数：</b>共 16 页（P01-P16）。建议先印 P04 速查卡试色。</li>
+        <li><b>纸张建议：</b>干员牌 / 链板 / 标记用 <b>200-250g 卡纸</b>；说明页普通纸即可。</li>
+        <li>黑白打印也能玩，但职业以文字+图标双标注，不会认错。</li>
+      </ul>
+    </div>
+    <div class="sec-t" style="margin-top:3.2mm">装配步骤<small>ASSEMBLY</small></div>
+    <div class="box">
+      <ul class="chk">
+        <li><b>裁牌：</b>沿卡牌四周白边裁成 60×84mm，圆角更顺手；建议切纸刀。</li>
+        <li><b>套牌（可选）：</b>干员牌会被反复招募/弃掉，套透明牌套更耐用。</li>
+        <li><b>链板：</b>P05-P06 每页 2 张，沿中间虚线裁开，共 4 张。</li>
+        <li><b>棋子：</b>P15 圆片剪下后贴在旧硬币或硬纸板上，手感接近木质棋子。</li>
+        <li><b>侵蚀标记：</b>P07 的 8 枚按轮次 1-8 排好放在盒里，每轮翻出对应那一枚。</li>
+        <li><b>收纳：</b>48 张干员牌 + 8 枚侵蚀标记 + 棋子装一个小盒，开箱即玩。</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="sec-t">组件与用纸清单<small>COMPONENT LIST</small></div>
+    <table class="tb"><thead><tr><th>页</th><th>组件</th><th>数量</th><th>建议纸张</th><th>裁切尺寸</th></tr></thead><tbody><tr><td><b>P01</b></td><td>封面</td><td>1</td><td>普通纸（可选）</td><td>—</td></tr><tr><td><b>P03</b></td><td>协议台地图（中央板）</td><td>1</td><td>200g 卡纸</td><td>整页使用，无需裁切</td></tr><tr><td><b>P04</b></td><td>一页速查卡</td><td>4</td><td>普通卡纸</td><td>裁成 4 张（约 95×135mm）</td></tr><tr><td><b>P05-P06</b></td><td>玩家协议链板</td><td>4</td><td>200g 卡纸</td><td>每页 2 张，沿虚线裁开</td></tr><tr><td><b>P07</b></td><td>侵蚀潮标记 / 首位标记</td><td>8 + 2</td><td>200g 卡纸</td><td>侵蚀标记约 44×60mm</td></tr><tr><td><b>P08-P13</b></td><td>干员牌</td><td>48 + 6 空白</td><td>250g 卡纸</td><td>每页 9 张，裁成 60×84mm</td></tr><tr><td><b>P14</b></td><td>卡牌编号清单</td><td>1</td><td>普通纸</td><td>对照用，不必裁</td></tr><tr><td><b>P15</b></td><td>玩家棋子 / 物资标记</td><td>4 + 1 + 16</td><td>200g 卡纸</td><td>棋子圆片贴在硬币上更稳</td></tr><tr><td><b>P16</b></td><td>变体与单人挑战记录</td><td>1</td><td>普通纸</td><td>可反复复印</td></tr></tbody></table>
+    <div class="note" style="margin-top:3mm"><b>开局只需 3 步：</b>①每人拿 1 张链板 + 棋子放物资 4 / 协议点 0；②每人抽 3 张干员牌；③翻市场 4 张（2 人）或 5 张（3-4 人）。</div>
+    <div class="note" style="margin-top:2.4mm;border-left-color:#0f766e"><b>省纸小贴士：</b>2 人局只需 2 张链板与 3 枚棋子；5 人扩展多印 1 份 P05-P06 即可。速查卡 P04 一页 4 张，够一桌人用。</div>
+    <div class="note" style="margin-top:2.4mm;border-left-color:#4f46e5"><b>找不到卡纸？</b>用普通 A4 打印后塞进牌套，再垫一张旧扑克牌，同样能洗牌。</div>
+  </div>
+</div>
+
+<div class="fill-panel">
+  <div class="sec-t">首局搭桌 · 5 步开打<small>SETUP IN 5 STEPS</small></div>
+  <div class="tip-demo" style="grid-template-columns:repeat(5,1fr);margin-top:0">
+    <div class="demo-cell"><b>① 铺协议台</b>P03 整页放<br>桌子中央</div>
+    <div class="demo-cell"><b>② 发链板棋子</b>每人 1 张链板<br>物资 4 · 协议点 0</div>
+    <div class="demo-cell"><b>③ 发手牌</b>洗混 48 张<br>每人抽 3 张</div>
+    <div class="demo-cell"><b>④ 翻市场</b>2 人翻 4 张<br>3-4 人翻 5 张</div>
+    <div class="demo-cell"><b>⑤ 定先手</b>给首位标记<br>每轮传左手边</div>
+  </div>
+</div>
+<div class="three-col">
+  <div class="mini-card"><h6>目标<small>GOAL</small></h6><p>8 轮后<b>协议点最多</b>者胜。平局依次比战力 → 剩余物资，仍相同则共享胜利。</p></div>
+  <div class="mini-card"><h6>每轮做什么<small>ROUND</small></h6><p>补市场 → 两小轮行动 → 工程产出 → 侵蚀结算 → 手牌弃到 5 张。每人每轮共 2 个行动点。</p></div>
+  <div class="mini-card"><h6>分从哪来<small>SCORE</small></h6><p>守住侵蚀 <b>+2</b>、调试 <b>+2</b>、勘探落地 <b>+1/2/3</b>、共振每对 <b>+1</b>（另 +1 物资）。</p></div>
+</div>
+<div class="three-col" style="margin-top:2.6mm">
+  <div class="mini-card"><h6>行动能跳过吗？<small>Q1</small></h6><p>不能。想到不做什么时，「整备」<b>+2 物资</b>永远合法，不会卡死。</p></div>
+  <div class="mini-card"><h6>共振是光环吗？<small>Q4</small></h6><p>不是。只在<b>新牌落位那一刻</b>按左右邻同职业结算一次，夹心可算 2 对。</p></div>
+  <div class="mini-card"><h6>手牌有上限吗？<small>Q8</small></h6><p>轮内不限，<b>轮末弃到 5 张</b>。手牌多容易被看穿需求，好牌也不会等你。</p></div>
+</div>
+<div class="note" style="margin-top:2.6mm"><b>打印顺序建议：</b>先印 P04 速查卡试色 → 再印 P08-P13 干员牌 → 最后印链板与标记；不同克重的卡纸分开批次打印，避免打印机反复调厚度。</div>
+
+<div class="pfoot"><span>终末地：四号谷地协议 · 打印道具</span><span>P02 / 16 · 先读我，再裁切</span></div>
+</section>
+<section class="pg" style="padding:7mm 8.5mm 6.4mm">
+<div class="map-head">
+  <div class="map-title">四号谷地 · 协议台<small>VALLEY IV PROTOCOL CONSOLE · 中央公用地图</small></div>
+  <div class="map-badge"><b>共享市场 + 回合侵蚀轨</b>打印后整页摆桌面中央<br>所有信息公开（手牌除外）</div>
+</div>
+<div class="console">
+  <div class="cz">
+    <div class="cz-t"><span>① 市场与牌堆区 <small>MARKET / DECKS</small></span><small>每被招募走 1 张 → 立刻从牌堆顶补 1 张到同一位置</small></div>
+    <div class="zone-row">
+      <div class="zbox"><span class="zic">▲</span><b>干员牌堆</b>48 张 · 面朝下<br>抽完洗弃牌堆</div>
+      <div class="market"><div class="mslot"><span class="no">1</span><div class="cc"></div><b>干员牌</b><small>正面朝上<br>任取 1 张</small></div><div class="mslot"><span class="no">2</span><div class="cc"></div><b>干员牌</b><small>正面朝上<br>任取 1 张</small></div><div class="mslot"><span class="no">3</span><div class="cc"></div><b>干员牌</b><small>正面朝上<br>任取 1 张</small></div><div class="mslot"><span class="no">4</span><div class="cc"></div><b>干员牌</b><small>正面朝上<br>任取 1 张</small></div><div class="mslot"><span class="no">5</span><div class="cc"></div><b>干员牌</b><small>正面朝上<br>任取 1 张</small></div></div>
+      <div class="zbox"><span class="zic">▼</span><b>弃牌堆</b>替换/弃牌<br>面朝上叠放</div>
+    </div>
+  </div>
+  <div class="cz">
+    <div class="cz-t"><span>② 协议核心 · 回合与侵蚀轨 <small>PROTOCOL CORE · ROUND &amp; EROSION TRACK</small></span><small>守住 +2 分 · 守不住扣 (E − 战力) 分（最低 0）</small></div>
+    <div class="track"><div class="tnode e2"><b class="r">第 1 轮</b><b class="e">2</b><small>侵蚀强度 E</small><span class="tick"></span></div><div class="tnode e2"><b class="r">第 2 轮</b><b class="e">2</b><small>侵蚀强度 E</small><span class="tick"></span></div><div class="tnode e3"><b class="r">第 3 轮</b><b class="e">3</b><small>侵蚀强度 E</small><span class="tick"></span></div><div class="tnode e3"><b class="r">第 4 轮</b><b class="e">3</b><small>侵蚀强度 E</small><span class="tick"></span></div><div class="tnode e4"><b class="r">第 5 轮</b><b class="e">4</b><small>侵蚀强度 E</small><span class="tick"></span></div><div class="tnode e4"><b class="r">第 6 轮</b><b class="e">4</b><small>侵蚀强度 E</small><span class="tick"></span></div><div class="tnode e5"><b class="r">第 7 轮</b><b class="e">5</b><small>侵蚀强度 E</small><span class="tick"></span></div><div class="tnode e6"><b class="r">第 8 轮</b><b class="e">6</b><small>侵蚀强度 E</small><span class="tick"></span></div></div>
+    <div class="track-legend"><span>第 1-2 轮 <b>E=2</b>：1 张战斗 Lv.1 即可守</span><span>第 3-4 轮 <b>E=3</b>：战斗 Lv.2 或 2 张 Lv.1</span><span>第 5-6 轮 <b>E=4</b>：两张战斗 / 一张 Lv.3</span><span>第 7 轮 <b>E=5</b> · 第 8 轮 <b>E=6</b>：必须双战斗</span></div>
+  </div>
+  <div class="console-grid">
+    <div class="panel">
+      <h5>③ 侵蚀结算 <small>每轮产出之后</small></h5>
+      <p><b>战力</b> = 链上战斗干员之和（Lv.1 = <span class="num">2</span>，Lv.2 = <span class="num">3</span>，Lv.3 = <span class="num">4</span>）</p>
+      <p><b>战力 ≥ E</b> → 协议点 <span class="num">+2</span>；<b>战力 &lt; E</b> → 失去 <span class="num">E − 战力</span> 点（最低 0）。</p>
+      <p>产出阶段：链上每张工程 → <span class="num">+1 / +2 / +3 物资</span>。</p>
+      <h5 style="margin-top:1.4mm">终局与平局 <small>第 8 轮侵蚀后</small></h5>
+      <p>协议点最高者胜；平分依次比 <b>当前战力 → 剩余物资 → 共享胜利</b>。</p>
+      <h5 style="margin-top:1.4mm">行动点 <small>每轮 2 AP</small></h5>
+      <p>两小轮行动：每人先各做 1 个，再由先手开始各做第 2 个；<b>不能跳过</b>，保底选「整备」。</p>
+    </div>
+    <div class="panel">
+      <h5>④ 四职业速览 <small>费用 = 等级</small></h5>
+      <div class="prof-strip">
+        <div class="pf-mini m-ENG"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg><b>工程</b>+1/2/3 物资<br>每轮产出</div>
+        <div class="pf-mini m-COM"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg><b>战斗</b>战力 2/3/4<br>常驻防卫</div>
+        <div class="pf-mini m-EXP"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg><b>勘探</b>+1/2/3 协议点<br>落地一次</div>
+        <div class="pf-mini m-SCI"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg><b>科研</b>抽 1/2/3 张<br>落地一次</div>
+      </div>
+      <h5 style="margin-top:1.6mm">共振规则 <small>落位瞬间，一次性</small></h5>
+      <p>新干员与<b>左邻或右邻同职业</b>：每形成一对 → 立即 <span class="num">+1 协议点 +1 物资</span>。夹在两张同职业中间 = 2 对。</p>
+      <h5 style="margin-top:1.6mm">部署结算顺序 <small>照做不会漏</small></h5>
+      <div class="seq"><span>① 选牌选槽</span><i>→</i><span>② 付等级物资</span><i>→</i><span>③ 弃旧牌</span><i>→</i><span>④ 放新牌</span><i>→</i><span>⑤ 共振</span><i>→</i><span>⑥ 投产</span></div>
+    </div>
+  </div>
+  <div class="cz">
+    <div class="cz-t"><span>⑤ 行动速查 <small>每个行动 = 1 AP</small></span><small>每人每轮 2 个行动</small></div>
+    <div class="act-list">
+      <div class="act"><b>招募</b>从市场任取 1 张入手；立刻从牌堆顶补 1 张。</div>
+      <div class="act"><b>部署</b><i>付等级物资</i>放入空槽或替换；结算共振 → 投产。</div>
+      <div class="act"><b>整备</b><i>+2 物资</i>攒钱 / 平局抢物资的保底行动。</div>
+      <div class="act"><b>调试</b><i>付 3 物资 → +2 协议点</i>把多余物资变成分。</div>
+    </div>
+  </div>
+</div>
+<div class="pfoot"><span>终末地：四号谷地协议 · 中央协议台</span><span>P03 / 16 · 打印后整页摆桌面中央</span></div>
+</section>
+<section class="pg" style="padding:7mm 8mm 6mm"><div class="phead"><b>一页速查卡 ×4</b><span>QUICK REFERENCE · CUT INTO 4</span></div><div class="qs-wrap"><div class="qs">
+<div class="qs-h"><b>四号谷地协议 · 速查卡</b><span>2-4P · 8 ROUNDS</span></div>
+<div class="qs-b">
+  <div class="qs-t">每轮 5 步</div>
+  <div class="flow">
+    <div><b>① 补市场</b>补到 4（2人）<br>/ 5 张（3-4人）</div>
+    <div><b>② 两小轮行动</b>每人各 1 个 × 2 次<br>都从先手开始</div>
+    <div><b>③ 产出</b>工程 +1/2/3<br>物资</div>
+    <div><b>④ 侵蚀</b>战力 ≥ E：+2 分<br>否则扣缺口</div>
+    <div><b>⑤ 收尾</b>手牌弃到 5<br>先手传左手</div>
+  </div>
+  <div class="qs-t">侵蚀轨（守住 +2 / 守不住扣 E−战力）</div>
+  <div class="er"><div style="background:#0f766e">R1<small>E=2</small></div><div style="background:#0f766e">R2<small>E=2</small></div><div style="background:#9a740e">R3<small>E=3</small></div><div style="background:#9a740e">R4<small>E=3</small></div><div style="background:#b4570f">R5<small>E=4</small></div><div style="background:#b4570f">R6<small>E=4</small></div><div style="background:#a43e19">R7<small>E=5</small></div><div style="background:#971c19">R8<small>E=6</small></div></div>
+  <div class="qs-t">4 个行动（各 1 AP · 每轮每人 2 个）</div>
+  <table class="mini-tb"><tr><th>行动</th><th>花费</th><th>效果</th></tr>
+    <tr><td><b>招募</b></td><td>—</td><td>市场取 1 张入手，立刻补 1 张</td></tr>
+    <tr><td><b>部署</b></td><td>等级物资</td><td>放空槽或替换；结算共振 → 投产</td></tr>
+    <tr><td><b>整备</b></td><td>—</td><td>+2 物资</td></tr>
+    <tr><td><b>调试</b></td><td>3 物资</td><td>+2 协议点</td></tr></table>
+  <div class="qs-t">4 职业（部署费用 = 等级）</div>
+  <table class="mini-tb"><tr><th>职业</th><th>Lv.1</th><th>Lv.2</th><th>Lv.3</th><th>类型</th></tr>
+    <tr><td><b>⚙ 工程</b></td><td>+1 物资</td><td>+2</td><td>+3</td><td>每轮产出</td></tr>
+    <tr><td><b>⚔ 战斗</b></td><td>战力 2</td><td>3</td><td>4</td><td>常驻战力</td></tr>
+    <tr><td><b>🧭 勘探</b></td><td>+1 分</td><td>+2</td><td>+3</td><td>落地一次</td></tr>
+    <tr><td><b>🔬 科研</b></td><td>抽 1</td><td>抽 2</td><td>抽 3</td><td>落地一次</td></tr></table>
+  <div class="qs-t">共振与结算</div>
+  <p><b>共振：</b>新牌落位时与左/右邻同职业，每对 <b>+1 分 +1 物资</b>（夹心 2 对）；一次性，不是光环。</p>
+  <p><b>顺序：</b>选牌选槽 → 付物资 → 弃旧牌 → 放新牌 → 共振 → 投产。</p>
+  <p><b>胜利：</b>8 轮后协议点最高；平局比战力 → 物资 → 共享。</p>
+  <div class="qs-foot"><span>VALLEY IV PROTOCOL · QUICK SHEET</span><span>printables.html</span></div>
+</div>
+</div><div class="qs">
+<div class="qs-h"><b>四号谷地协议 · 速查卡</b><span>2-4P · 8 ROUNDS</span></div>
+<div class="qs-b">
+  <div class="qs-t">每轮 5 步</div>
+  <div class="flow">
+    <div><b>① 补市场</b>补到 4（2人）<br>/ 5 张（3-4人）</div>
+    <div><b>② 两小轮行动</b>每人各 1 个 × 2 次<br>都从先手开始</div>
+    <div><b>③ 产出</b>工程 +1/2/3<br>物资</div>
+    <div><b>④ 侵蚀</b>战力 ≥ E：+2 分<br>否则扣缺口</div>
+    <div><b>⑤ 收尾</b>手牌弃到 5<br>先手传左手</div>
+  </div>
+  <div class="qs-t">侵蚀轨（守住 +2 / 守不住扣 E−战力）</div>
+  <div class="er"><div style="background:#0f766e">R1<small>E=2</small></div><div style="background:#0f766e">R2<small>E=2</small></div><div style="background:#9a740e">R3<small>E=3</small></div><div style="background:#9a740e">R4<small>E=3</small></div><div style="background:#b4570f">R5<small>E=4</small></div><div style="background:#b4570f">R6<small>E=4</small></div><div style="background:#a43e19">R7<small>E=5</small></div><div style="background:#971c19">R8<small>E=6</small></div></div>
+  <div class="qs-t">4 个行动（各 1 AP · 每轮每人 2 个）</div>
+  <table class="mini-tb"><tr><th>行动</th><th>花费</th><th>效果</th></tr>
+    <tr><td><b>招募</b></td><td>—</td><td>市场取 1 张入手，立刻补 1 张</td></tr>
+    <tr><td><b>部署</b></td><td>等级物资</td><td>放空槽或替换；结算共振 → 投产</td></tr>
+    <tr><td><b>整备</b></td><td>—</td><td>+2 物资</td></tr>
+    <tr><td><b>调试</b></td><td>3 物资</td><td>+2 协议点</td></tr></table>
+  <div class="qs-t">4 职业（部署费用 = 等级）</div>
+  <table class="mini-tb"><tr><th>职业</th><th>Lv.1</th><th>Lv.2</th><th>Lv.3</th><th>类型</th></tr>
+    <tr><td><b>⚙ 工程</b></td><td>+1 物资</td><td>+2</td><td>+3</td><td>每轮产出</td></tr>
+    <tr><td><b>⚔ 战斗</b></td><td>战力 2</td><td>3</td><td>4</td><td>常驻战力</td></tr>
+    <tr><td><b>🧭 勘探</b></td><td>+1 分</td><td>+2</td><td>+3</td><td>落地一次</td></tr>
+    <tr><td><b>🔬 科研</b></td><td>抽 1</td><td>抽 2</td><td>抽 3</td><td>落地一次</td></tr></table>
+  <div class="qs-t">共振与结算</div>
+  <p><b>共振：</b>新牌落位时与左/右邻同职业，每对 <b>+1 分 +1 物资</b>（夹心 2 对）；一次性，不是光环。</p>
+  <p><b>顺序：</b>选牌选槽 → 付物资 → 弃旧牌 → 放新牌 → 共振 → 投产。</p>
+  <p><b>胜利：</b>8 轮后协议点最高；平局比战力 → 物资 → 共享。</p>
+  <div class="qs-foot"><span>VALLEY IV PROTOCOL · QUICK SHEET</span><span>printables.html</span></div>
+</div>
+</div><div class="qs">
+<div class="qs-h"><b>四号谷地协议 · 速查卡</b><span>2-4P · 8 ROUNDS</span></div>
+<div class="qs-b">
+  <div class="qs-t">每轮 5 步</div>
+  <div class="flow">
+    <div><b>① 补市场</b>补到 4（2人）<br>/ 5 张（3-4人）</div>
+    <div><b>② 两小轮行动</b>每人各 1 个 × 2 次<br>都从先手开始</div>
+    <div><b>③ 产出</b>工程 +1/2/3<br>物资</div>
+    <div><b>④ 侵蚀</b>战力 ≥ E：+2 分<br>否则扣缺口</div>
+    <div><b>⑤ 收尾</b>手牌弃到 5<br>先手传左手</div>
+  </div>
+  <div class="qs-t">侵蚀轨（守住 +2 / 守不住扣 E−战力）</div>
+  <div class="er"><div style="background:#0f766e">R1<small>E=2</small></div><div style="background:#0f766e">R2<small>E=2</small></div><div style="background:#9a740e">R3<small>E=3</small></div><div style="background:#9a740e">R4<small>E=3</small></div><div style="background:#b4570f">R5<small>E=4</small></div><div style="background:#b4570f">R6<small>E=4</small></div><div style="background:#a43e19">R7<small>E=5</small></div><div style="background:#971c19">R8<small>E=6</small></div></div>
+  <div class="qs-t">4 个行动（各 1 AP · 每轮每人 2 个）</div>
+  <table class="mini-tb"><tr><th>行动</th><th>花费</th><th>效果</th></tr>
+    <tr><td><b>招募</b></td><td>—</td><td>市场取 1 张入手，立刻补 1 张</td></tr>
+    <tr><td><b>部署</b></td><td>等级物资</td><td>放空槽或替换；结算共振 → 投产</td></tr>
+    <tr><td><b>整备</b></td><td>—</td><td>+2 物资</td></tr>
+    <tr><td><b>调试</b></td><td>3 物资</td><td>+2 协议点</td></tr></table>
+  <div class="qs-t">4 职业（部署费用 = 等级）</div>
+  <table class="mini-tb"><tr><th>职业</th><th>Lv.1</th><th>Lv.2</th><th>Lv.3</th><th>类型</th></tr>
+    <tr><td><b>⚙ 工程</b></td><td>+1 物资</td><td>+2</td><td>+3</td><td>每轮产出</td></tr>
+    <tr><td><b>⚔ 战斗</b></td><td>战力 2</td><td>3</td><td>4</td><td>常驻战力</td></tr>
+    <tr><td><b>🧭 勘探</b></td><td>+1 分</td><td>+2</td><td>+3</td><td>落地一次</td></tr>
+    <tr><td><b>🔬 科研</b></td><td>抽 1</td><td>抽 2</td><td>抽 3</td><td>落地一次</td></tr></table>
+  <div class="qs-t">共振与结算</div>
+  <p><b>共振：</b>新牌落位时与左/右邻同职业，每对 <b>+1 分 +1 物资</b>（夹心 2 对）；一次性，不是光环。</p>
+  <p><b>顺序：</b>选牌选槽 → 付物资 → 弃旧牌 → 放新牌 → 共振 → 投产。</p>
+  <p><b>胜利：</b>8 轮后协议点最高；平局比战力 → 物资 → 共享。</p>
+  <div class="qs-foot"><span>VALLEY IV PROTOCOL · QUICK SHEET</span><span>printables.html</span></div>
+</div>
+</div><div class="qs">
+<div class="qs-h"><b>四号谷地协议 · 速查卡</b><span>2-4P · 8 ROUNDS</span></div>
+<div class="qs-b">
+  <div class="qs-t">每轮 5 步</div>
+  <div class="flow">
+    <div><b>① 补市场</b>补到 4（2人）<br>/ 5 张（3-4人）</div>
+    <div><b>② 两小轮行动</b>每人各 1 个 × 2 次<br>都从先手开始</div>
+    <div><b>③ 产出</b>工程 +1/2/3<br>物资</div>
+    <div><b>④ 侵蚀</b>战力 ≥ E：+2 分<br>否则扣缺口</div>
+    <div><b>⑤ 收尾</b>手牌弃到 5<br>先手传左手</div>
+  </div>
+  <div class="qs-t">侵蚀轨（守住 +2 / 守不住扣 E−战力）</div>
+  <div class="er"><div style="background:#0f766e">R1<small>E=2</small></div><div style="background:#0f766e">R2<small>E=2</small></div><div style="background:#9a740e">R3<small>E=3</small></div><div style="background:#9a740e">R4<small>E=3</small></div><div style="background:#b4570f">R5<small>E=4</small></div><div style="background:#b4570f">R6<small>E=4</small></div><div style="background:#a43e19">R7<small>E=5</small></div><div style="background:#971c19">R8<small>E=6</small></div></div>
+  <div class="qs-t">4 个行动（各 1 AP · 每轮每人 2 个）</div>
+  <table class="mini-tb"><tr><th>行动</th><th>花费</th><th>效果</th></tr>
+    <tr><td><b>招募</b></td><td>—</td><td>市场取 1 张入手，立刻补 1 张</td></tr>
+    <tr><td><b>部署</b></td><td>等级物资</td><td>放空槽或替换；结算共振 → 投产</td></tr>
+    <tr><td><b>整备</b></td><td>—</td><td>+2 物资</td></tr>
+    <tr><td><b>调试</b></td><td>3 物资</td><td>+2 协议点</td></tr></table>
+  <div class="qs-t">4 职业（部署费用 = 等级）</div>
+  <table class="mini-tb"><tr><th>职业</th><th>Lv.1</th><th>Lv.2</th><th>Lv.3</th><th>类型</th></tr>
+    <tr><td><b>⚙ 工程</b></td><td>+1 物资</td><td>+2</td><td>+3</td><td>每轮产出</td></tr>
+    <tr><td><b>⚔ 战斗</b></td><td>战力 2</td><td>3</td><td>4</td><td>常驻战力</td></tr>
+    <tr><td><b>🧭 勘探</b></td><td>+1 分</td><td>+2</td><td>+3</td><td>落地一次</td></tr>
+    <tr><td><b>🔬 科研</b></td><td>抽 1</td><td>抽 2</td><td>抽 3</td><td>落地一次</td></tr></table>
+  <div class="qs-t">共振与结算</div>
+  <p><b>共振：</b>新牌落位时与左/右邻同职业，每对 <b>+1 分 +1 物资</b>（夹心 2 对）；一次性，不是光环。</p>
+  <p><b>顺序：</b>选牌选槽 → 付物资 → 弃旧牌 → 放新牌 → 共振 → 投产。</p>
+  <p><b>胜利：</b>8 轮后协议点最高；平局比战力 → 物资 → 共享。</p>
+  <div class="qs-foot"><span>VALLEY IV PROTOCOL · QUICK SHEET</span><span>printables.html</span></div>
+</div>
+</div></div><div class="pfoot"><span>终末地：四号谷地协议 · 速查卡（裁成 4 张，每人 1 张）</span><span>P04 / 16</span></div></section>
+<section class="pg" style="padding:7mm 9mm 6.4mm"><div class="phead"><b>玩家协议链板 ×2（甲 / 乙）</b><span>PLAYER BOARDS · CUT ALONG DASHED LINE</span></div><div class="boards"><div class="board">
+<div class="b-head"><b>协议链板 <em>PROTOCOL CHAIN</em></b><span class="b-name">管理员 / 小队：<u></u></span></div>
+<div class="slots"><div class="slot"><span class="pos">左槽<small>LEFT</small></span><div class="ghost"><b>放 1 张干员牌</b>只在右边有邻居</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div><div class="slot mid"><span class="pos">中槽<small>MIDDLE</small></span><div class="ghost"><b>放 1 张干员牌</b>左右都能共振 · 夹心位</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div><div class="slot"><span class="pos">右槽<small>RIGHT</small></span><div class="ghost"><b>放 1 张干员牌</b>只在左边有邻居</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div></div>
+<div class="b-tracks">
+  <div class="trk"><div class="trk-l">物资轨<small>SUPPLY 0-12</small></div><div class="trk-cells sup"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell hot">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div></div></div>
+  <div class="trk"><div class="trk-l">协议点轨<small>PROTOCOL PTS 0-40</small></div><div class="trk-cells vp" style="grid-template-columns:repeat(21,1fr)"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell">18</div><div class="cell">19</div><div class="cell vp-hot">20</div></div></div>
+  <div class="trk"><div class="trk-l" style="visibility:hidden">占位</div><div class="trk-cells vp" style="grid-template-columns:repeat(20,1fr)"><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell">25</div><div class="cell">26</div><div class="cell">27</div><div class="cell">28</div><div class="cell">29</div><div class="cell">30</div><div class="cell">31</div><div class="cell">32</div><div class="cell">33</div><div class="cell">34</div><div class="cell">35</div><div class="cell">36</div><div class="cell">37</div><div class="cell">38</div><div class="cell">39</div><div class="cell">40</div></div></div>
+</div>
+<div class="b-foot"><span>起始：手牌 3 · 物资 4 · 协议点 0 · 链全空；首位棋子贴在 <b>4</b> 与 <b>0</b></span><span><b>8 轮后协议点最高者胜</b>（平分：战力 → 物资）</span></div>
+</div><div class="board">
+<div class="b-head"><b>协议链板 <em>PROTOCOL CHAIN</em></b><span class="b-name">管理员 / 小队：<u></u></span></div>
+<div class="slots"><div class="slot"><span class="pos">左槽<small>LEFT</small></span><div class="ghost"><b>放 1 张干员牌</b>只在右边有邻居</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div><div class="slot mid"><span class="pos">中槽<small>MIDDLE</small></span><div class="ghost"><b>放 1 张干员牌</b>左右都能共振 · 夹心位</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div><div class="slot"><span class="pos">右槽<small>RIGHT</small></span><div class="ghost"><b>放 1 张干员牌</b>只在左边有邻居</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div></div>
+<div class="b-tracks">
+  <div class="trk"><div class="trk-l">物资轨<small>SUPPLY 0-12</small></div><div class="trk-cells sup"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell hot">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div></div></div>
+  <div class="trk"><div class="trk-l">协议点轨<small>PROTOCOL PTS 0-40</small></div><div class="trk-cells vp" style="grid-template-columns:repeat(21,1fr)"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell">18</div><div class="cell">19</div><div class="cell vp-hot">20</div></div></div>
+  <div class="trk"><div class="trk-l" style="visibility:hidden">占位</div><div class="trk-cells vp" style="grid-template-columns:repeat(20,1fr)"><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell">25</div><div class="cell">26</div><div class="cell">27</div><div class="cell">28</div><div class="cell">29</div><div class="cell">30</div><div class="cell">31</div><div class="cell">32</div><div class="cell">33</div><div class="cell">34</div><div class="cell">35</div><div class="cell">36</div><div class="cell">37</div><div class="cell">38</div><div class="cell">39</div><div class="cell">40</div></div></div>
+</div>
+<div class="b-foot"><span>起始：手牌 3 · 物资 4 · 协议点 0 · 链全空；首位棋子贴在 <b>4</b> 与 <b>0</b></span><span><b>8 轮后协议点最高者胜</b>（平分：战力 → 物资）</span></div>
+</div></div><div class="pfoot"><span>终末地：四号谷地协议 · 协议链板（裁成 4 张：P05 ×2 + P06 ×2）</span><span>P05 / 16</span></div></section>
+<section class="pg" style="padding:7mm 9mm 6.4mm"><div class="phead"><b>玩家协议链板 ×2（丙 / 丁）</b><span>PLAYER BOARDS · CUT ALONG DASHED LINE</span></div><div class="boards"><div class="board">
+<div class="b-head"><b>协议链板 <em>PROTOCOL CHAIN</em></b><span class="b-name">管理员 / 小队：<u></u></span></div>
+<div class="slots"><div class="slot"><span class="pos">左槽<small>LEFT</small></span><div class="ghost"><b>放 1 张干员牌</b>只在右边有邻居</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div><div class="slot mid"><span class="pos">中槽<small>MIDDLE</small></span><div class="ghost"><b>放 1 张干员牌</b>左右都能共振 · 夹心位</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div><div class="slot"><span class="pos">右槽<small>RIGHT</small></span><div class="ghost"><b>放 1 张干员牌</b>只在左边有邻居</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div></div>
+<div class="b-tracks">
+  <div class="trk"><div class="trk-l">物资轨<small>SUPPLY 0-12</small></div><div class="trk-cells sup"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell hot">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div></div></div>
+  <div class="trk"><div class="trk-l">协议点轨<small>PROTOCOL PTS 0-40</small></div><div class="trk-cells vp" style="grid-template-columns:repeat(21,1fr)"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell">18</div><div class="cell">19</div><div class="cell vp-hot">20</div></div></div>
+  <div class="trk"><div class="trk-l" style="visibility:hidden">占位</div><div class="trk-cells vp" style="grid-template-columns:repeat(20,1fr)"><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell">25</div><div class="cell">26</div><div class="cell">27</div><div class="cell">28</div><div class="cell">29</div><div class="cell">30</div><div class="cell">31</div><div class="cell">32</div><div class="cell">33</div><div class="cell">34</div><div class="cell">35</div><div class="cell">36</div><div class="cell">37</div><div class="cell">38</div><div class="cell">39</div><div class="cell">40</div></div></div>
+</div>
+<div class="b-foot"><span>起始：手牌 3 · 物资 4 · 协议点 0 · 链全空；首位棋子贴在 <b>4</b> 与 <b>0</b></span><span><b>8 轮后协议点最高者胜</b>（平分：战力 → 物资）</span></div>
+</div><div class="board">
+<div class="b-head"><b>协议链板 <em>PROTOCOL CHAIN</em></b><span class="b-name">管理员 / 小队：<u></u></span></div>
+<div class="slots"><div class="slot"><span class="pos">左槽<small>LEFT</small></span><div class="ghost"><b>放 1 张干员牌</b>只在右边有邻居</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div><div class="slot mid"><span class="pos">中槽<small>MIDDLE</small></span><div class="ghost"><b>放 1 张干员牌</b>左右都能共振 · 夹心位</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div><div class="slot"><span class="pos">右槽<small>RIGHT</small></span><div class="ghost"><b>放 1 张干员牌</b>只在左边有邻居</div><span class="res-note">相邻同职业 = 共振 +1 分 +1 物资</span></div></div>
+<div class="b-tracks">
+  <div class="trk"><div class="trk-l">物资轨<small>SUPPLY 0-12</small></div><div class="trk-cells sup"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell hot">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div></div></div>
+  <div class="trk"><div class="trk-l">协议点轨<small>PROTOCOL PTS 0-40</small></div><div class="trk-cells vp" style="grid-template-columns:repeat(21,1fr)"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell">18</div><div class="cell">19</div><div class="cell vp-hot">20</div></div></div>
+  <div class="trk"><div class="trk-l" style="visibility:hidden">占位</div><div class="trk-cells vp" style="grid-template-columns:repeat(20,1fr)"><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell">25</div><div class="cell">26</div><div class="cell">27</div><div class="cell">28</div><div class="cell">29</div><div class="cell">30</div><div class="cell">31</div><div class="cell">32</div><div class="cell">33</div><div class="cell">34</div><div class="cell">35</div><div class="cell">36</div><div class="cell">37</div><div class="cell">38</div><div class="cell">39</div><div class="cell">40</div></div></div>
+</div>
+<div class="b-foot"><span>起始：手牌 3 · 物资 4 · 协议点 0 · 链全空；首位棋子贴在 <b>4</b> 与 <b>0</b></span><span><b>8 轮后协议点最高者胜</b>（平分：战力 → 物资）</span></div>
+</div></div><div class="pfoot"><span>终末地：四号谷地协议 · 协议链板（2 人局只需 P05）</span><span>P06 / 16</span></div></section>
+<section class="pg">
+<div class="phead"><b>侵蚀潮标记 ×8 · 首位玩家标记 ×2</b><span>EROSION TOKENS · 明牌陷阱 · P07</span></div>
+<p class="lead">侵蚀潮是本作的「明牌陷阱」：<b>每轮强度公开写在轨上</b>，不需要翻牌猜。每轮开始把对应轮次的侵蚀标记摆到协议台回合轨上；第 8 轮结算完游戏结束。</p>
+<div class="ero-grid"><div class="ero g2"><div class="e-stripe"></div><div class="e-body"><div class="e-r">ROUND 1 · 第 1 轮</div><div class="e-num">E=2</div><div class="e-lab">侵蚀强度</div></div><div class="e-foot"><span>战力 ≥ 2 → <b>+2 分</b></span><span>否则 −(缺口)</span></div></div><div class="ero g2"><div class="e-stripe"></div><div class="e-body"><div class="e-r">ROUND 2 · 第 2 轮</div><div class="e-num">E=2</div><div class="e-lab">侵蚀强度</div></div><div class="e-foot"><span>战力 ≥ 2 → <b>+2 分</b></span><span>否则 −(缺口)</span></div></div><div class="ero g3"><div class="e-stripe"></div><div class="e-body"><div class="e-r">ROUND 3 · 第 3 轮</div><div class="e-num">E=3</div><div class="e-lab">侵蚀强度</div></div><div class="e-foot"><span>战力 ≥ 3 → <b>+2 分</b></span><span>否则 −(缺口)</span></div></div><div class="ero g3"><div class="e-stripe"></div><div class="e-body"><div class="e-r">ROUND 4 · 第 4 轮</div><div class="e-num">E=3</div><div class="e-lab">侵蚀强度</div></div><div class="e-foot"><span>战力 ≥ 3 → <b>+2 分</b></span><span>否则 −(缺口)</span></div></div><div class="ero g4"><div class="e-stripe"></div><div class="e-body"><div class="e-r">ROUND 5 · 第 5 轮</div><div class="e-num">E=4</div><div class="e-lab">侵蚀强度</div></div><div class="e-foot"><span>战力 ≥ 4 → <b>+2 分</b></span><span>否则 −(缺口)</span></div></div><div class="ero g4"><div class="e-stripe"></div><div class="e-body"><div class="e-r">ROUND 6 · 第 6 轮</div><div class="e-num">E=4</div><div class="e-lab">侵蚀强度</div></div><div class="e-foot"><span>战力 ≥ 4 → <b>+2 分</b></span><span>否则 −(缺口)</span></div></div><div class="ero g5"><div class="e-stripe"></div><div class="e-body"><div class="e-r">ROUND 7 · 第 7 轮</div><div class="e-num">E=5</div><div class="e-lab">侵蚀强度</div></div><div class="e-foot"><span>战力 ≥ 5 → <b>+2 分</b></span><span>否则 −(缺口)</span></div></div><div class="ero g6"><div class="e-stripe"></div><div class="e-body"><div class="e-r">ROUND 8 · 第 8 轮</div><div class="e-num">E=6</div><div class="e-lab">侵蚀强度</div></div><div class="e-foot"><span>战力 ≥ 6 → <b>+2 分</b></span><span>否则 −(缺口)</span></div></div></div>
+<div class="extra-row">
+  <div class="box">
+    <div class="sec-t" style="margin-bottom:1.2mm">侵蚀强度与最省战力对照<small>EROSION TABLE</small></div>
+    <table class="tb"><thead><tr><th>轮</th><th>E</th><th>最省战力方案</th><th>不设防损失</th></tr></thead><tbody><tr><td><b>1</b></td><td>2</td><td>1 张战斗 Lv.1（战力 2）</td><td>−2 分</td></tr><tr><td><b>2</b></td><td>2</td><td>同上</td><td>−2 分</td></tr><tr><td><b>3</b></td><td>3</td><td>1 张战斗 Lv.2（战力 3）或 2×Lv.1</td><td>−1 分</td></tr><tr><td><b>4</b></td><td>3</td><td>同上</td><td>−1 分</td></tr><tr><td><b>5</b></td><td>4</td><td>战斗 Lv.3（4）或 2 张战斗</td><td>−2 分</td></tr><tr><td><b>6</b></td><td>4</td><td>同上</td><td>−2 分</td></tr><tr><td><b>7</b></td><td>5</td><td>战斗 Lv.3 + Lv.1（6）或 2×Lv.2（6）</td><td>−1 分</td></tr><tr><td><b>8</b></td><td>6</td><td>2 张战斗（4+3 或 3+3）</td><td>−3 分</td></tr></tbody></table>
+    <p class="lead" style="margin-top:1.4mm;font-size:6.4pt"><b>提示：</b>守不住的实际代价 = 缺口 + 2（丢掉的防卫奖励）——第 5 轮只有 2 战力，实际净亏 2 分。战力是常驻评分，不消耗，但链上必须一直留着战斗干员。</p>
+  </div>
+  <div class="first-tok">
+    <div class="hex"><b>首位</b><small>FIRST PLAYER</small></div>
+    <div class="hex" style="background:linear-gradient(160deg,#22344f,#101b2d);color:#ffd57a"><b>首位</b><small>FIRST PLAYER</small></div>
+    <p class="tok-note">每轮结束把首位标记<br>传给<b>左手边</b>的玩家<br><small>（裁下保养，贴硬纸更耐用）</small></p>
+  </div>
+</div>
+
+<div class="three-col" style="margin-top:3.2mm">
+  <div class="mini-card"><h6>守住值多少？<small>REWARD</small></h6><p>守住 <b>+2 协议点</b>；守不住扣 <b>E − 战力</b>，最低扣到 0；不扣物资、不弃牌。</p></div>
+  <div class="mini-card"><h6>谁算战力？<small>POWER</small></h6><p>只算链上的<b>战斗干员</b>：Lv.1=2 / Lv.2=3 / Lv.3=4，常驻不消耗。E=5/6 至少要两张战斗。</p></div>
+  <div class="mini-card"><h6>什么时候放线？<small>TIMING</small></h6><p>第 7-8 轮是分水岭。差 1-2 分守不住时，先算<b>分差</b>，再决定拆引擎还是调试。</p></div>
+</div>
+<div class="note" style="margin-top:2.8mm"><b>记住：</b>侵蚀是<b>明牌陷阱</b>——每轮开始前 E 就公开在轨上，开轮先算清「这一轮要几张战斗才守得住」，而不是结算时才发现漏防。</div>
+
+<div class="pfoot"><span>终末地：四号谷地协议 · 侵蚀标记（第 1-8 轮各 1 枚）与首位标记</span><span>P07 / 16</span></div>
+</section>
+<section class="pg cards-page">
+<div class="cards-head"><b>干员牌 · 01-09 <span style="font-weight:400">/ 54</span></b><span>OPERATOR CARDS · 4 职业 × 3 等级 · 裁成 60×84mm</span></div>
+<div class="card-grid"><article class="card c-ENG"><div class="c-top"><span class="c-code">E01</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">铆钉</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +1 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>01 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E02</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">扳手</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +1 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>02 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E03</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">垫片</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +1 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>03 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E04</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">焊条</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +1 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>04 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E05</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">吊臂</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +2 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>05 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E06</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">液压</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +2 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>06 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E07</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">齿轮</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +2 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>07 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E08</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">锅炉</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +2 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>08 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E09</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">熔炉</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +3 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>09 / 48</b></div></article></div>
+<div class="pfoot"><span>终末地：四号谷地协议 · 干员牌（卡片尺寸 60×84mm · 卡纸打印）</span><span>P08 / 16</span></div>
+</section>
+<section class="pg cards-page">
+<div class="cards-head"><b>干员牌 · 10-18 <span style="font-weight:400">/ 54</span></b><span>OPERATOR CARDS · 4 职业 × 3 等级 · 裁成 60×84mm</span></div>
+<div class="card-grid"><article class="card c-ENG"><div class="c-top"><span class="c-code">E10</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">主轴</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +3 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>10 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E11</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">涡轮</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +3 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>11 / 48</b></div></article><article class="card c-ENG"><div class="c-top"><span class="c-code">E12</span><div class="c-prof"><b>工程</b><i>ENGINEER</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">重工</div><div class="c-role">工业产线 · 每轮产出</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>产出</b>每轮结束时 +3 物资</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>12 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E13</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">哨兵</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>产出</b>提供 2 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>13 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E14</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">短刃</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>产出</b>提供 2 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>14 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E15</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">铁壁</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>产出</b>提供 2 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>15 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E16</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">盾卫</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>产出</b>提供 2 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>16 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E17</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">破阵</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>产出</b>提供 3 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>17 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E18</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">猎犬</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>产出</b>提供 3 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>18 / 48</b></div></article></div>
+<div class="pfoot"><span>终末地：四号谷地协议 · 干员牌（卡片尺寸 60×84mm · 卡纸打印）</span><span>P09 / 16</span></div>
+</section>
+<section class="pg cards-page">
+<div class="cards-head"><b>干员牌 · 19-27 <span style="font-weight:400">/ 54</span></b><span>OPERATOR CARDS · 4 职业 × 3 等级 · 裁成 60×84mm</span></div>
+<div class="card-grid"><article class="card c-COM"><div class="c-top"><span class="c-code">E19</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">铳手</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>产出</b>提供 3 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>19 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E20</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">突击</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>产出</b>提供 3 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>20 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E21</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">霜刃</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>产出</b>提供 4 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>21 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E22</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">重炮</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>产出</b>提供 4 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>22 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E23</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">断岳</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>产出</b>提供 4 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>23 / 48</b></div></article><article class="card c-COM"><div class="c-top"><span class="c-code">E24</span><div class="c-prof"><b>战斗</b><i>COMBAT</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg></span><div class="c-callsign">铁幕</div><div class="c-role">防卫前线 · 常驻战力</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>产出</b>提供 4 点战力</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>24 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E25</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">信标</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>投产</b>部署时 +1 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>25 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E26</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">测绘</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>投产</b>部署时 +1 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>26 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E27</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">探路</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>投产</b>部署时 +1 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>27 / 48</b></div></article></div>
+<div class="pfoot"><span>终末地：四号谷地协议 · 干员牌（卡片尺寸 60×84mm · 卡纸打印）</span><span>P10 / 16</span></div>
+</section>
+<section class="pg cards-page">
+<div class="cards-head"><b>干员牌 · 28-36 <span style="font-weight:400">/ 54</span></b><span>OPERATOR CARDS · 4 职业 × 3 等级 · 裁成 60×84mm</span></div>
+<div class="card-grid"><article class="card c-EXP"><div class="c-top"><span class="c-code">E28</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">取样</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>投产</b>部署时 +1 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>28 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E29</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">勘界</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>投产</b>部署时 +2 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>29 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E30</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">远望</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>投产</b>部署时 +2 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>30 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E31</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">钻探</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>投产</b>部署时 +2 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>31 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E32</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">标本</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>投产</b>部署时 +2 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>32 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E33</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">拓荒</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>投产</b>部署时 +3 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>33 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E34</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">界碑</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>投产</b>部署时 +3 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>34 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E35</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">星图</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>投产</b>部署时 +3 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>35 / 48</b></div></article><article class="card c-EXP"><div class="c-top"><span class="c-code">E36</span><div class="c-prof"><b>勘探</b><i>EXPLORER</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg></span><div class="c-callsign">先驱</div><div class="c-role">外勤勘探 · 落地得分</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>投产</b>部署时 +3 协议点</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>36 / 48</b></div></article></div>
+<div class="pfoot"><span>终末地：四号谷地协议 · 干员牌（卡片尺寸 60×84mm · 卡纸打印）</span><span>P11 / 16</span></div>
+</section>
+<section class="pg cards-page">
+<div class="cards-head"><b>干员牌 · 37-45 <span style="font-weight:400">/ 54</span></b><span>OPERATOR CARDS · 4 职业 × 3 等级 · 裁成 60×84mm</span></div>
+<div class="card-grid"><article class="card c-SCI"><div class="c-top"><span class="c-code">E37</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">试管</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 1 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>37 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E38</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">样本</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 1 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>38 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E39</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">笔记</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 1 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>39 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E40</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>1</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">显微</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 1 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 1 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>40 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E41</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">试剂</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 2 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>41 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E42</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">回路</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 2 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>42 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E43</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">催化</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 2 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>43 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E44</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>2</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">校准</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 2 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 2 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>44 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E45</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">中枢</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 3 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>45 / 48</b></div></article></div>
+<div class="pfoot"><span>终末地：四号谷地协议 · 干员牌（卡片尺寸 60×84mm · 卡纸打印）</span><span>P12 / 16</span></div>
+</section>
+<section class="pg cards-page">
+<div class="cards-head"><b>干员牌 · 46-54 <span style="font-weight:400">/ 54</span></b><span>OPERATOR CARDS · 4 职业 × 3 等级 · 裁成 60×84mm</span></div>
+<div class="card-grid"><article class="card c-SCI"><div class="c-top"><span class="c-code">E46</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">推演</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 3 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>46 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E47</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">蓝本</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 3 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>47 / 48</b></div></article><article class="card c-SCI"><div class="c-top"><span class="c-code">E48</span><div class="c-prof"><b>科研</b><i>RESEARCH</i></div><div class="c-lv"><i>LV.</i><b>3</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg></span><div class="c-callsign">奇点</div><div class="c-role">技术研发 · 落地抽牌</div><div class="c-cost">部署费用 3 物资</div></div><div class="c-effect"><b>投产</b>部署时抽 3 张牌</div><div class="c-res">共振：与相邻同职业成对 → <b>+1 分 +1 物资</b></div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>48 / 48</b></div></article><article class="card c-SCI blank"><div class="c-top"><span class="c-code">B--</span><div class="c-prof"><b>空白干员</b><i>BLANK TEMPLATE</i></div><div class="c-lv"><i>LV.</i><b>?</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">自 制 干 员</div><div class="c-role">呼号 / 职业 / 等级 / 效果</div></div><div class="c-blank-lines"><span>呼号：</span><span>职业：□工程 □战斗 □勘探 □科研</span><span>等级 / 费用：□1 □2 □3</span><span>效果（参照同职业同等级标准值）：</span></div><div class="c-res">共振：与相邻同职业成对 → +1 分 +1 物资</div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>B01</b></div></article><article class="card c-SCI blank"><div class="c-top"><span class="c-code">B--</span><div class="c-prof"><b>空白干员</b><i>BLANK TEMPLATE</i></div><div class="c-lv"><i>LV.</i><b>?</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">自 制 干 员</div><div class="c-role">呼号 / 职业 / 等级 / 效果</div></div><div class="c-blank-lines"><span>呼号：</span><span>职业：□工程 □战斗 □勘探 □科研</span><span>等级 / 费用：□1 □2 □3</span><span>效果（参照同职业同等级标准值）：</span></div><div class="c-res">共振：与相邻同职业成对 → +1 分 +1 物资</div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>B02</b></div></article><article class="card c-ENG blank"><div class="c-top"><span class="c-code">B--</span><div class="c-prof"><b>空白干员</b><i>BLANK TEMPLATE</i></div><div class="c-lv"><i>LV.</i><b>?</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">自 制 干 员</div><div class="c-role">呼号 / 职业 / 等级 / 效果</div></div><div class="c-blank-lines"><span>呼号：</span><span>职业：□工程 □战斗 □勘探 □科研</span><span>等级 / 费用：□1 □2 □3</span><span>效果（参照同职业同等级标准值）：</span></div><div class="c-res">共振：与相邻同职业成对 → +1 分 +1 物资</div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>B03</b></div></article><article class="card c-COM blank"><div class="c-top"><span class="c-code">B--</span><div class="c-prof"><b>空白干员</b><i>BLANK TEMPLATE</i></div><div class="c-lv"><i>LV.</i><b>?</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">自 制 干 员</div><div class="c-role">呼号 / 职业 / 等级 / 效果</div></div><div class="c-blank-lines"><span>呼号：</span><span>职业：□工程 □战斗 □勘探 □科研</span><span>等级 / 费用：□1 □2 □3</span><span>效果（参照同职业同等级标准值）：</span></div><div class="c-res">共振：与相邻同职业成对 → +1 分 +1 物资</div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>B04</b></div></article><article class="card c-EXP blank"><div class="c-top"><span class="c-code">B--</span><div class="c-prof"><b>空白干员</b><i>BLANK TEMPLATE</i></div><div class="c-lv"><i>LV.</i><b>?</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">自 制 干 员</div><div class="c-role">呼号 / 职业 / 等级 / 效果</div></div><div class="c-blank-lines"><span>呼号：</span><span>职业：□工程 □战斗 □勘探 □科研</span><span>等级 / 费用：□1 □2 □3</span><span>效果（参照同职业同等级标准值）：</span></div><div class="c-res">共振：与相邻同职业成对 → +1 分 +1 物资</div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>B05</b></div></article><article class="card c-SCI blank"><div class="c-top"><span class="c-code">B--</span><div class="c-prof"><b>空白干员</b><i>BLANK TEMPLATE</i></div><div class="c-lv"><i>LV.</i><b>?</b></div></div><div class="c-art"><span class="wm"><svg class="wm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg></span><div class="c-callsign">自 制 干 员</div><div class="c-role">呼号 / 职业 / 等级 / 效果</div></div><div class="c-blank-lines"><span>呼号：</span><span>职业：□工程 □战斗 □勘探 □科研</span><span>等级 / 费用：□1 □2 □3</span><span>效果（参照同职业同等级标准值）：</span></div><div class="c-res">共振：与相邻同职业成对 → +1 分 +1 物资</div><div class="c-foot"><span>VALLEY IV PROTOCOL</span><b>B06</b></div></article></div>
+<div class="pfoot"><span>终末地：四号谷地协议 · 干员牌（卡片尺寸 60×84mm · 卡纸打印）</span><span>P13 / 16</span></div>
+</section>
+<section class="pg">
+<div class="phead"><b>卡牌清单与编号速查</b><span>OPERATOR INDEX · 48 + 6 BLANKS</span></div>
+<p class="lead" style="margin-bottom:2.4mm">同职业同等级的牌<b>完全等价</b>，呼号只是方便口头报牌。打印页 P08-P13 共 54 张：E01-E48 为正式干员牌，B01-B06 为空白模板（自制变体 / 备牌）。</p>
+<div class="idx-grid"><div class="idx-block idx-ENG"><div class="idx-h"><span>⚙️ 工程 ENG</span><small>E01-E12</small></div><div class="idx-grid2"><div class="idx-row"><b>E01</b><span>铆钉</span><i>Lv.1 · +1 物资/轮</i></div><div class="idx-row"><b>E02</b><span>扳手</span><i>Lv.1 · +1 物资/轮</i></div><div class="idx-row"><b>E03</b><span>垫片</span><i>Lv.1 · +1 物资/轮</i></div><div class="idx-row"><b>E04</b><span>焊条</span><i>Lv.1 · +1 物资/轮</i></div><div class="idx-row"><b>E05</b><span>吊臂</span><i>Lv.2 · +2 物资/轮</i></div><div class="idx-row"><b>E06</b><span>液压</span><i>Lv.2 · +2 物资/轮</i></div><div class="idx-row"><b>E07</b><span>齿轮</span><i>Lv.2 · +2 物资/轮</i></div><div class="idx-row"><b>E08</b><span>锅炉</span><i>Lv.2 · +2 物资/轮</i></div><div class="idx-row"><b>E09</b><span>熔炉</span><i>Lv.3 · +3 物资/轮</i></div><div class="idx-row"><b>E10</b><span>主轴</span><i>Lv.3 · +3 物资/轮</i></div><div class="idx-row"><b>E11</b><span>涡轮</span><i>Lv.3 · +3 物资/轮</i></div><div class="idx-row"><b>E12</b><span>重工</span><i>Lv.3 · +3 物资/轮</i></div></div></div><div class="idx-block idx-COM"><div class="idx-h"><span>⚔️ 战斗 COM</span><small>E13-E24</small></div><div class="idx-grid2"><div class="idx-row"><b>E13</b><span>哨兵</span><i>Lv.1 · 战力 2</i></div><div class="idx-row"><b>E14</b><span>短刃</span><i>Lv.1 · 战力 2</i></div><div class="idx-row"><b>E15</b><span>铁壁</span><i>Lv.1 · 战力 2</i></div><div class="idx-row"><b>E16</b><span>盾卫</span><i>Lv.1 · 战力 2</i></div><div class="idx-row"><b>E17</b><span>破阵</span><i>Lv.2 · 战力 3</i></div><div class="idx-row"><b>E18</b><span>猎犬</span><i>Lv.2 · 战力 3</i></div><div class="idx-row"><b>E19</b><span>铳手</span><i>Lv.2 · 战力 3</i></div><div class="idx-row"><b>E20</b><span>突击</span><i>Lv.2 · 战力 3</i></div><div class="idx-row"><b>E21</b><span>霜刃</span><i>Lv.3 · 战力 4</i></div><div class="idx-row"><b>E22</b><span>重炮</span><i>Lv.3 · 战力 4</i></div><div class="idx-row"><b>E23</b><span>断岳</span><i>Lv.3 · 战力 4</i></div><div class="idx-row"><b>E24</b><span>铁幕</span><i>Lv.3 · 战力 4</i></div></div></div><div class="idx-block idx-EXP"><div class="idx-h"><span>🧭 勘探 EXP</span><small>E25-E36</small></div><div class="idx-grid2"><div class="idx-row"><b>E25</b><span>信标</span><i>Lv.1 · +1 分</i></div><div class="idx-row"><b>E26</b><span>测绘</span><i>Lv.1 · +1 分</i></div><div class="idx-row"><b>E27</b><span>探路</span><i>Lv.1 · +1 分</i></div><div class="idx-row"><b>E28</b><span>取样</span><i>Lv.1 · +1 分</i></div><div class="idx-row"><b>E29</b><span>勘界</span><i>Lv.2 · +2 分</i></div><div class="idx-row"><b>E30</b><span>远望</span><i>Lv.2 · +2 分</i></div><div class="idx-row"><b>E31</b><span>钻探</span><i>Lv.2 · +2 分</i></div><div class="idx-row"><b>E32</b><span>标本</span><i>Lv.2 · +2 分</i></div><div class="idx-row"><b>E33</b><span>拓荒</span><i>Lv.3 · +3 分</i></div><div class="idx-row"><b>E34</b><span>界碑</span><i>Lv.3 · +3 分</i></div><div class="idx-row"><b>E35</b><span>星图</span><i>Lv.3 · +3 分</i></div><div class="idx-row"><b>E36</b><span>先驱</span><i>Lv.3 · +3 分</i></div></div></div><div class="idx-block idx-SCI"><div class="idx-h"><span>🔬 科研 SCI</span><small>E37-E48</small></div><div class="idx-grid2"><div class="idx-row"><b>E37</b><span>试管</span><i>Lv.1 · 抽 1 张</i></div><div class="idx-row"><b>E38</b><span>样本</span><i>Lv.1 · 抽 1 张</i></div><div class="idx-row"><b>E39</b><span>笔记</span><i>Lv.1 · 抽 1 张</i></div><div class="idx-row"><b>E40</b><span>显微</span><i>Lv.1 · 抽 1 张</i></div><div class="idx-row"><b>E41</b><span>试剂</span><i>Lv.2 · 抽 2 张</i></div><div class="idx-row"><b>E42</b><span>回路</span><i>Lv.2 · 抽 2 张</i></div><div class="idx-row"><b>E43</b><span>催化</span><i>Lv.2 · 抽 2 张</i></div><div class="idx-row"><b>E44</b><span>校准</span><i>Lv.2 · 抽 2 张</i></div><div class="idx-row"><b>E45</b><span>中枢</span><i>Lv.3 · 抽 3 张</i></div><div class="idx-row"><b>E46</b><span>推演</span><i>Lv.3 · 抽 3 张</i></div><div class="idx-row"><b>E47</b><span>蓝本</span><i>Lv.3 · 抽 3 张</i></div><div class="idx-row"><b>E48</b><span>奇点</span><i>Lv.3 · 抽 3 张</i></div></div></div></div>
+<div class="grid2" style="margin-top:3mm;gap:3mm">
+  <div class="box"><div class="sec-t">数量核对<small>CHECK</small></div>
+    <table class="tb"><thead><tr><th>职业</th><th>Lv.1</th><th>Lv.2</th><th>Lv.3</th><th>编号</th></tr></thead><tbody>
+    <tr><td>⚙️ 工程</td><td>4</td><td>4</td><td>4</td><td>E01-E12</td></tr>
+    <tr><td>⚔️ 战斗</td><td>4</td><td>4</td><td>4</td><td>E13-E24</td></tr>
+    <tr><td>🧭 勘探</td><td>4</td><td>4</td><td>4</td><td>E25-E36</td></tr>
+    <tr><td>🔬 科研</td><td>4</td><td>4</td><td>4</td><td>E37-E48</td></tr>
+    <tr><td><b>合计</b></td><td><b>16</b></td><td><b>16</b></td><td><b>16</b></td><td><b>48</b></td></tr></tbody></table>
+  </div>
+  <div class="box"><div class="sec-t">空白模板怎么用<small>DIY</small></div>
+    <ul class="chk" style="font-size:6.8pt">
+      <li><b>仿写：</b>照同职业同等级的数值写（工程 +1/2/3 物资、战斗 2/3/4 战力、勘探 +1/2/3 分、科研抽 1/2/3 张）。</li>
+      <li><b>备牌：</b>正式牌丢失或折角时，用模板手写一张同数值的顶上。</li>
+      <li><b>不要超模：</b>新效果不比同等级强，就能保持平衡（见 README 变体 6）。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="fill-panel">
+  <div class="sec-t">30 秒读懂一张干员牌<small>READ A CARD</small></div>
+  <div class="tip-demo" style="grid-template-columns:repeat(5,1fr);margin-top:0">
+    <div class="demo-cell"><b>① 左上编号</b>E01-E48 与<br>职业色条</div>
+    <div class="demo-cell"><b>② 右上等级</b>Lv.1-3<br>即部署费用</div>
+    <div class="demo-cell"><b>③ 中央呼号</b>同职业同等级<br>完全等价</div>
+    <div class="demo-cell"><b>④ 产出框</b>每轮产出 / 战力 /<br>落地一次性效果</div>
+    <div class="demo-cell"><b>⑤ 底部提醒</b>共振：落位时与<br>邻同职业成对 +1+1</div>
+  </div>
+</div>
+<div class="three-col">
+  <div class="mini-card"><h6>先问：守得住吗？<small>DEFEND</small></h6><p>对照侵蚀轨 E 看战力缺口。不够就先拿<b>战斗</b>，永远别空防开局（第 1-2 轮 E=2）。</p></div>
+  <div class="mini-card"><h6>再问：能兑现吗？<small>CASH IN</small></h6><p><b>勘探 / 科研</b>是一次性，落地拿完就换；<b>工程</b>要早买，第 5 轮后别再买新引擎。</p></div>
+  <div class="mini-card"><h6>最后问：能共振吗？<small>RESONATE</small></h6><p>新牌落位瞬间才结算。把牌塞进两张同职业<b>中间</b>，一次拿 2 对（+2 分 +2 物资）。</p></div>
+</div>
+<div class="note" style="margin-top:2.8mm"><b>编号速记：</b>E01-E12 工程 · E13-E24 战斗 · E25-E36 勘探 · E37-E48 科研；每段前 4 张 Lv.1、中 4 张 Lv.2、后 4 张 Lv.3，对应本页四色区块。</div>
+<div class="fill-panel">
+  <div class="sec-t">四职业一句话定位<small>ROLE CHEAT SHEET</small></div>
+  <table class="tb"><thead><tr><th>职业</th><th>一句话定位</th><th>优先拿</th><th>别做</th></tr></thead><tbody>
+    <tr><td><b>⚙️ 工程</b></td><td>经济引擎，物资滚雪球</td><td>早拿 Lv.2/3，越早越赚</td><td>第 6 轮后别再买新引擎</td></tr>
+    <tr><td><b>⚔️ 战斗</b></td><td>防线地基，守住才有的赚</td><td>至少备 2 张，应对 E=5/6</td><td>别把战斗当得分牌乱换</td></tr>
+    <tr><td><b>🧭 勘探</b></td><td>一次性提速，1 物资换 1 分</td><td>缺分差时顺手拿 Lv.1</td><td>别让它长期占着槽位</td></tr>
+    <tr><td><b>🔬 科研</b></td><td>手牌润滑，抽牌找关键张</td><td>手牌快空或找第二张战斗时</td><td>别为抽牌而抽牌</td></tr>
+  </tbody></table>
+</div>
+
+<div class="pfoot"><span>终末地：四号谷地协议 · 卡牌索引（对照打印页编号）</span><span>P14 / 16</span></div>
+</section>
+<section class="pg">
+<div class="phead"><b>玩家棋子 · 首位标记 · 物资标记</b><span>PAWNS &amp; TOKENS · CUT &amp; PLAY</span></div>
+<p class="lead" style="margin-bottom:2.6mm">4 枚棋子用于在协议链板的<b>物资轨 / 协议点轨</b>上指示你的当前数值（也可只当身份标记）；首位标记每轮结束顺时针传递；物资标记可摆在链板上数物资，<b>用 6 面骰或豆子代替也完全没问题</b>。</p>
+<div class="tok-wrap">
+  <div class="sec-t">玩家棋子 ×4<small>直径 41mm 圆片 · 建议贴旧硬币或硬纸板</small></div>
+  <div class="pawns"><div class="pawn p1"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 2.6a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>
+<rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/>
+<rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/>
+<g transform="rotate(45 12 12)"><rect x="10.7" y="1" width="2.6" height="3.6" rx=".6"/><rect x="10.7" y="19.4" width="2.6" height="3.6" rx=".6"/><rect x="1" y="10.7" width="3.6" height="2.6" rx=".6"/><rect x="19.4" y="10.7" width="3.6" height="2.6" rx=".6"/></g></svg><b>管理员 I</b><small>甲 · PLAYER</small></div><div class="pawn p2"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="rotate(-38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g>
+<g transform="rotate(38 12 12)"><path d="M12 1.4l2.1 3.3v9.2h-4.2V4.7L12 1.4Z"/><rect x="7.2" y="14" width="9.6" height="1.9" rx=".9"/><rect x="11" y="15.9" width="2" height="5.2" rx=".8"/><circle cx="12" cy="21.8" r="1.5"/></g></svg><b>管理员 II</b><small>乙 · PLAYER</small></div><div class="pawn p3"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+<path d="M17 7l-3.6 6.4L7 17l3.6-6.4L17 7Zm-5 5-1.2 2.2L13 13l-1-1Z"/>
+<circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="21" cy="12" r="1"/></svg><b>管理员 III</b><small>丙 · PLAYER</small></div><div class="pawn p4"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2h6v2h-1v4.3l4.3 7.5a2 2 0 0 1-1.7 3H7.4a2 2 0 0 1-1.7-3L10 8.3V4H9V2Zm3 10.2-4 6.8h8l-4-6.8Z"/>
+<circle cx="10.6" cy="17.4" r=".8"/><circle cx="13.6" cy="15.9" r=".6"/></svg><b>管理员 IV</b><small>丁 · PLAYER</small></div></div>
+  <div class="sec-t">首位玩家标记 ×2<small>两枚备用 · 每轮结束后传给左手边</small></div>
+  <div class="hex-row"><div class="hex"><b>首位</b><small>FIRST PLAYER</small></div><div class="hex" style="background:linear-gradient(160deg,#22344f,#101b2d);color:#ffd57a"><b>首位</b><small>FIRST PLAYER</small></div></div>
+  <div class="sec-t">物资标记 ×16<small>约 22×10mm 小方块 · 不够就用骰子记录 0-12</small></div>
+  <div class="sup-tokens"><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div><div class="sup"><b>物</b>物资</div></div>
+  <div class="box">
+    <div class="sec-t" style="margin-bottom:1mm">装配与使用建议<small>TIPS</small></div>
+    <ul class="chk" style="font-size:7pt">
+      <li><b>棋子怎么用：</b>把棋子放在「物资轨」的当前数字格上；计分时再拿另一枚指协议点，或直接用铅笔写。<b>物资上限 12 格，超出写纸上。</b></li>
+      <li><b>物资标记怎么用：</b>不用推移棋子也行——每有 1 点物资摆 1 枚标记，花掉就收回。</li>
+      <li><b>缺件替代：</b>棋子→不同颜色的瓶盖；首位标记→任意显眼小物件；物资→骰子读数。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="fill-panel">
+  <div class="sec-t">组件尺寸与材质速查<small>CUT &amp; MATERIAL</small></div>
+  <table class="tb"><thead><tr><th>组件</th><th>裁切尺寸</th><th>建议材质</th><th>数量</th><th>装配提示</th></tr></thead><tbody>
+    <tr><td><b>玩家棋子</b></td><td>直径 41mm 圆片</td><td>200g 卡纸 + 贴旧硬币</td><td>4</td><td>圆片贴在硬币或硬纸板上更压手</td></tr>
+    <tr><td><b>首位玩家标记</b></td><td>30mm 六边形</td><td>200g 卡纸</td><td>2</td><td>一枚上场，一枚备用（或 5 人扩展）</td></tr>
+    <tr><td><b>物资标记</b></td><td>约 22×10mm 小方块</td><td>200g 卡纸</td><td>16</td><td>不够就改用骰子记录 0-12</td></tr>
+  </tbody></table>
+  <div class="note" style="margin-top:2.6mm"><b>棋子放哪：</b>一枚棋子放在链板「物资轨」当前数字上指示物资；协议点用另一枚指，或直接用铅笔写在链板右侧的空格。首位标记放在桌面中央，每轮结束传给左手边玩家。</div>
+</div>
+<div class="three-col">
+  <div class="mini-card"><h6>圆片更耐玩<small>WEIGHT</small></h6><p>卡纸剪下后贴一枚旧硬币或 2mm 硬纸板，抓起手感好、反复用也不卷边。</p></div>
+  <div class="mini-card"><h6>六边形直裁<small>HEX CUT</small></h6><p>沿六边形外框剪即可；先塑封再剪更耐磨。两枚一深一浅，5 人局也够用。</p></div>
+  <div class="mini-card"><h6>分袋收纳<small>STORAGE</small></h6><p>4 色棋子 + 首位标记 + 物资标记装一个小自封袋，和 48 张干员牌一起入盒。</p></div>
+</div>
+
+<div class="pfoot"><span>终末地：四号谷地协议 · 棋子与标记（圆片 / 六边形 / 方块沿虚线裁切）</span><span>P15 / 16</span></div>
+</section>
+<section class="pg">
+<div class="phead"><b>单人演习记录 · 对局速记 · 变体清单</b><span>SCORE SHEET &amp; VARIANTS · P16</span></div>
+<div class="grid2" style="grid-template-columns:1.08fr 1fr;gap:3.6mm">
+  <div>
+    <div class="sec-t">单人协议演习记录表<small>SOLO DRILL · 8 ROUNDS</small></div>
+    <table class="log-tb"><thead><tr><th>轮次</th><th>轮末战力</th><th>本轮得分<br>（+共振/勘探/防卫）</th><th>累计<br>协议点</th><th>轮末<br>物资</th><th>备忘</th></tr></thead><tbody><tr><td>第 1 轮<small>E=2</small></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>第 2 轮<small>E=2</small></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>第 3 轮<small>E=3</small></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>第 4 轮<small>E=3</small></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>第 5 轮<small>E=4</small></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>第 6 轮<small>E=4</small></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>第 7 轮<small>E=5</small></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>第 8 轮<small>E=6</small></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <div class="note" style="margin-top:2.4mm"><b>评级：</b>24 分合格 · 28 分优秀 · 32 分王牌管理员。<br><b>目标：</b>每轮先问「战力够不够守今天？」，再问「这轮的钱花在引擎还是立刻得分？」</div>
+    <div class="sec-t" style="margin-top:3.2mm">变体勾选清单<small>VARIANTS</small></div>
+    <div class="box">
+      <ul class="chk" style="font-size:6.9pt">
+        <li>□ <b>资源寒冬</b>：起始物资 2，整备 +1。</li>
+        <li>□ <b>黑潮加码</b>：侵蚀 2/3/3/4/5/5/6/7。</li>
+        <li>□ <b>扩张协议链</b>：4 槽、市场 6 张、起始物资 5。</li>
+        <li>□ <b>五号小队</b>：5 人，市场 6 张。</li>
+        <li>□ <b>单人演习</b>：按左表打 8 轮。</li>
+        <li>□ <b>DIY 干员</b>：用 B01-B06 空白模板。</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="sec-t">对局速记<small>MATCH RECORD</small></div>
+    <table class="log-tb"><thead><tr><th>玩家 / 管理员</th><th>协议点</th><th>战力</th><th>物资</th><th>名次</th></tr></thead><tbody>
+      <tr><td> </td><td></td><td></td><td></td><td></td></tr>
+      <tr><td> </td><td></td><td></td><td></td><td></td></tr>
+      <tr><td> </td><td></td><td></td><td></td><td></td></tr>
+      <tr><td> </td><td></td><td></td><td></td><td></td></tr>
+    </tbody></table>
+    <div class="note" style="margin-top:2.4mm;border-left-color:#0f766e"><b>平局判定：</b>协议点相同 → 当前总战力 → 剩余物资 → 共享胜利。记完战力与物资再排名次，避免争议。</div>
+    <div class="sec-t" style="margin-top:3.2mm">一局三个关键时点<small>KEY MOMENTS</small></div>
+    <div class="box">
+      <ul class="chk" style="font-size:6.9pt">
+        <li><b>第 1-2 轮：</b>先摆 1 张战斗（守 E=2），再摆工程；别空防开局。</li>
+        <li><b>第 5-6 轮：</b>检查第 7-8 轮战力（E=5、6）——最迟现在备第二张战斗。</li>
+        <li><b>第 8 轮：</b>先算分差。守得住就「调试 / 整备」；守不住才拆引擎换战斗（见 README 示例 B）。</li>
+      </ul>
+    </div>
+    <div class="note" style="margin-top:2.8mm"><b>设计说明：</b>本作是原创规则卡牌桌游，题材气质致敬《明日方舟：终末地》；数值基准、调参记录与全部规则见 README.md（规则与数值附录），全部打印道具见 printables.html。</div>
+  </div>
+</div>
+
+<div class="fill-panel">
+  <div class="sec-t">协议点来源分解 · 每人每局<small>SCORE BREAKDOWN · 4P × 400 GAMES</small></div>
+  <div class="bar-row"><div class="bar-lbl">侵蚀防卫<small>DEFENSE</small></div><div><div class="bar b3" style="width:100%;background:#b3271e">+10.6</div></div><div class="bar-v">每轮守住 +2 · 占终分 53%</div></div>
+  <div class="bar-row"><div class="bar-lbl">调试兑现<small>CONVERT</small></div><div><div class="bar b3" style="width:99%;background:#d9691a">+10.5</div></div><div class="bar-v">3 物资 → 2 分 · 占 52%</div></div>
+  <div class="bar-row"><div class="bar-lbl">勘探投产<small>EXPLORE</small></div><div><div class="bar b3" style="width:24.5%;background:#f0a500">+2.6</div></div><div class="bar-v">落地一次性 · 占 13%</div></div>
+  <div class="bar-row"><div class="bar-lbl">共振<small>RESONANCE</small></div><div><div class="bar b3" style="width:12.3%;background:#0f766e">+1.3</div></div><div class="bar-v">落位每对 +1 · 占 7%</div></div>
+  <div class="bar-row"><div class="bar-lbl">被侵蚀扣分<small>EROSION LOSS</small></div><div><div class="bar b3" style="width:46.2%;background:#52667a">−4.9</div></div><div class="bar-v">平均每局漏守丢 4.9 分</div></div>
+  <div class="note" style="margin-top:1.6mm"><b>读法：</b>防卫与调试几乎平分秋色，两者合计约九成收入；漏守平均吃掉约 5 分，所以第 7-8 轮（E=5/6）前一定要备好第二张战斗。五项合计净分 20.1，与 4 人局模拟均值 20.5 基本吻合（完整模拟见 README 附录 A）。</div>
+</div>
+
+<div class="pfoot"><span>终末地：四号谷地协议 · 记录表与变体清单（可复印）</span><span>P16 / 16 · END</span></div>
+</section>
+</body>
+</html>
