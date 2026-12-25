@@ -184,6 +184,7 @@ boardgames/
 | [我推的孩子：巨蛋应援夜](category/party/oshi-no-ko-dome-night/README.md) | 派对 | 3-6人 | 30-40分钟 | 简单偏中 |
 | [终末地：四号谷地协议](category/card/endfield-valley-iv-protocol/README.md) | 卡牌 | 2-4人 | 35-50分钟 | 中等 |
 | [魔法使之夜：三咲町五夜](category/cooperative/mahoyo-misaki-five-nights/README.md) | 合作 | 1-4人 | 50-70分钟 | 中等偏难 |
+| [雪中悍刀行：北凉刀歌](category/strategy/sword-snow-stride-blade/README.md) | 策略 | 2-4人 | 50-70分钟 | 中等偏难 |
 
 ## 添加新桌游
 
