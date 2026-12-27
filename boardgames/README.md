@@ -186,6 +186,7 @@ boardgames/
 | [魔法使之夜：三咲町五夜](category/cooperative/mahoyo-misaki-five-nights/README.md) | 合作 | 1-4人 | 50-70分钟 | 中等偏难 |
 | [雪中悍刀行：北凉刀歌](category/strategy/sword-snow-stride-blade/README.md) | 策略 | 2-4人 | 50-70分钟 | 中等偏难 |
 | [海贼王：拉夫德鲁航路](category/cooperative/one-piece-final-log/README.md) | 合作 | 2-5人 | 40-60分钟 | 中等偏难 |
+| [真假美猴王：七十二变](category/party/monkey-king-72-transforms/README.md) | 派对 | 4-8人 | 25-40分钟 | 简单偏中 |
 
 ## 添加新桌游
 
