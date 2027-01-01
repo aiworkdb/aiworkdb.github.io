@@ -189,6 +189,7 @@ boardgames/
 | [真假美猴王：七十二变](category/party/monkey-king-72-transforms/README.md) | 派对 | 4-8人 | 25-40分钟 | 简单偏中 |
 | [林冲：风雪山神庙](category/card/linchong-snowstorm-temple/README.md) | 卡牌 | 2-4人 | 30-45分钟 | 中等 |
 | [蛋仔派对：皇冠滚滚赛](category/party/eggy-party-crown-roll/README.md) | 派对 | 3-6人 | 30-45分钟 | 简单偏中 |
+| [原神：七心归座](category/strategy/genshin-seven-gnoses/README.md) | 策略 | 2-4人 | 50-70分钟 | 中等偏难 |
 
 ## 添加新桌游
 

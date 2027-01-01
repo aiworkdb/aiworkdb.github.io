@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原神：七心归座 · 打印道具（14 页 A4）</title>
+<style>
+:root{
+  --paper:#FAF6EC; --paper2:#FFFDF8; --ink:#1E2A48; --ink2:#44506C; --line:#E7D8BE; --mute:#93866F;
+  --gold:#C79A2E; --crimson:#9E3B2E; --navy:#1B2A52; --teal:#1E9C82;
+  --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D9D4C8;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+svg.ic{display:inline-block;vertical-align:-.16em}
+.print-hint{max-width:210mm;margin:6mm auto;background:#FFFDF4;border:.45mm solid #E0BE5A;
+  padding:4mm 6mm;font-size:9pt;line-height:1.8;color:#4A4630;border-radius:2.2mm}
+.print-hint strong{color:var(--crimson)}
+.print-hint ul{padding-left:5mm}
+.print-hint li{margin:.6mm 0}
+.hint-gap{height:3mm}
+.pg{width:210mm;height:297mm;padding:7mm 7mm 6mm;margin:0 auto 6mm;background:var(--paper);
+  position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.pfoot{position:absolute;bottom:2.4mm;left:7mm;right:7mm;font-size:5.8pt;color:#AF9F86;
+  border-top:.3mm solid var(--line);padding-top:1mm;display:flex;justify-content:space-between;letter-spacing:.06em}
+.phead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.5mm solid var(--gold);
+  padding-bottom:1.1mm;margin-bottom:2mm}
+.phead b{font-size:12.5pt;letter-spacing:.08em;color:var(--ink);font-weight:900}
+.phead span{font-size:6pt;color:var(--mute);letter-spacing:.16em}
+.lead{font-size:6.6pt;color:#6A5E4C;line-height:1.55;margin-bottom:1.4mm}
+.lead b{color:var(--crimson)}
+
+/* ---------- generic boxes ---------- */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2.8mm}
+.box{border:.4mm solid var(--line);background:var(--paper2);padding:2mm 2.4mm;border-radius:2mm}
+.box h3{font-size:7.8pt;color:var(--ink);letter-spacing:.05em;margin-bottom:1mm;border-bottom:.3mm dashed var(--line);
+  padding-bottom:.6mm;display:flex;align-items:center;gap:1.2mm;font-weight:900}
+.box h3 i{font-style:normal;display:inline-flex;width:4.2mm;height:4.2mm;border-radius:50%;background:var(--crimson);color:#fff;
+  font-size:5.8pt;align-items:center;justify-content:center;font-weight:800;flex:none}
+.box p,.box li{font-size:6.5pt;line-height:1.62;color:var(--ink2)}
+.box ul,.box ol{padding-left:3.8mm}
+.box b{color:var(--crimson)}
+.tb{width:100%;border-collapse:collapse;font-size:6.2pt;line-height:1.38}
+.tb th,.tb td{border:.26mm solid var(--line);padding:.6mm 1mm;text-align:left;vertical-align:middle}
+.tb th{background:#F6EBCF;color:#5E4A24;font-weight:800;letter-spacing:.02em}
+.tb td.c,.tb th.c{text-align:center}
+.tb tr:nth-child(even) td{background:rgba(255,255,255,.55)}
+.tb .ec{display:inline-flex;align-items:center;gap:.5mm;font-weight:800}
+.tb .ec svg{width:3mm;height:3mm}
+.callout{border-left:1.1mm solid var(--gold);background:#FBF3DD;padding:1.3mm 2.2mm;border-radius:0 1.5mm 1.5mm 0;
+  font-size:6.4pt;line-height:1.58;color:#5A4B30}
+.callout b{color:var(--crimson)}
+
+/* ---------- cover ---------- */
+.pg-cover{padding:0;background:#0F1A36}
+.cover{height:297mm;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 12mm;
+  background:radial-gradient(circle at 50% 22%,#2A3F7A 0%,#1A2A58 38%,#0E1730 78%,#090F20 100%)}
+.cov-stars{position:absolute;inset:0;z-index:0}
+.cov-ring{position:absolute;top:52mm;left:50%;transform:translateX(-50%);width:168mm;height:168mm;z-index:1}
+.cov-glow{position:absolute;top:96mm;left:50%;transform:translateX(-50%);width:120mm;height:120mm;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,140,.28),rgba(255,214,140,0) 68%);z-index:0}
+.cov-kicker{position:relative;z-index:5;margin-top:20mm;font-size:7.6pt;letter-spacing:.46em;color:#F2D799;
+  font-weight:800;text-indent:.46em;background:rgba(255,255,255,.06);border:.3mm solid rgba(242,215,153,.45);
+  padding:1.2mm 5mm;border-radius:10mm}
+.cov-t1{position:relative;z-index:5;margin-top:6mm;font-family:var(--serif);font-size:66pt;font-weight:900;
+  letter-spacing:.08em;color:#FFF7E2;line-height:1.02;text-indent:.08em;text-shadow:0 1.2mm 3mm rgba(0,0,0,.45)}
+.cov-t1 span{color:#F4C558}
+.cov-t2{position:relative;z-index:5;margin-top:3mm;font-size:11pt;letter-spacing:.32em;color:#BFD3F2;text-indent:.32em;font-weight:700}
+.cov-en{position:relative;z-index:5;margin-top:4.5mm;font-size:7pt;letter-spacing:.3em;font-weight:800;
+  color:#F2D799;border-top:.3mm solid rgba(242,215,153,.5);border-bottom:.3mm solid rgba(242,215,153,.5);
+  padding:1.1mm 3mm}
+.cov-meta{position:relative;z-index:5;margin-top:6mm;display:flex;gap:2mm;justify-content:center;flex-wrap:wrap}
+.cov-meta span{font-size:7pt;font-weight:800;color:#FFF3DA;background:rgba(255,255,255,.1);
+  border:.3mm solid rgba(242,215,153,.42);padding:1mm 3.4mm;border-radius:10mm;letter-spacing:.06em}
+.cov-line{position:relative;z-index:5;margin-top:5mm;font-size:7.4pt;color:#D7E3F7;line-height:1.8;letter-spacing:.04em;
+  max-width:150mm}
+.cov-foot{position:relative;z-index:6;margin-top:auto;margin-bottom:8mm;font-size:5.9pt;color:#9FB2D2;
+  letter-spacing:.05em;line-height:1.75;background:rgba(8,14,30,.55);border:.3mm solid rgba(255,255,255,.12);
+  padding:1.4mm 4mm;border-radius:2.4mm;max-width:170mm}
+.cover .pfoot{left:9mm;right:9mm;color:#8EA2C4;border-top:.3mm solid rgba(160,180,215,.25)}
+
+/* ---------- cards: base ---------- */
+.card{position:relative;border-radius:2.8mm;border:.42mm solid var(--c);
+  background:linear-gradient(165deg,var(--b1),var(--b2));display:flex;flex-direction:column;
+  overflow:hidden;page-break-inside:avoid;break-inside:avoid;box-shadow:0 .22mm .7mm rgba(40,40,60,.13)}
+.card::before{content:"";position:absolute;inset:.75mm;border:.26mm solid rgba(255,255,255,.85);border-radius:2.1mm;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.cno{font-size:4.5pt;color:#9C8E78;letter-spacing:.03em;font-weight:800}
+.cgrid4{display:grid;grid-template-columns:repeat(4,44mm);gap:2.4mm;justify-content:space-between}
+
+/* character card 44x62 */
+.card.char{width:44mm;height:62mm;padding:1.3mm 1.5mm 1.1mm}
+.char .ct{display:flex;justify-content:space-between;align-items:center;height:5mm;flex:none}
+.char .cno{font-size:4.4pt}
+.char .cset{font-size:4.4pt;color:#fff;background:var(--c);padding:.15mm 1mm;border-radius:1.4mm;font-weight:800;letter-spacing:.05em}
+.char .cart{height:23mm;flex:none;display:flex;align-items:center;justify-content:center;color:var(--c)}
+.char .cart svg{width:19.5mm;height:19.5mm}
+.char .cval{display:flex;align-items:baseline;justify-content:center;gap:1mm;flex:none;line-height:1}
+.char .cval b{font-size:30pt;font-weight:900;color:var(--c);line-height:.9;font-family:var(--sans)}
+.char .cval i{font-style:normal;font-size:5.4pt;font-weight:800;color:#6A6052;letter-spacing:.04em}
+.char .cname{flex:none;text-align:center;font-size:9.6pt;font-weight:900;color:#28304C;letter-spacing:.1em;margin-top:.3mm;line-height:1.15}
+.char .cfoot{flex:none;margin-top:auto;text-align:center;font-size:4.7pt;color:#8B7E6B;border-top:.26mm dashed rgba(0,0,0,.14);
+  padding-top:.55mm;line-height:1.3}
+
+/* tactic card 44x60 */
+.card.tac{width:44mm;height:60mm;padding:1.4mm 1.6mm 1.1mm;--b1:#FFFDF8;--b2:#FBF3E2}
+.tac .ct{display:flex;align-items:center;gap:1mm;height:5.4mm;flex:none}
+.tac .tbadge{display:inline-flex;width:5.4mm;height:5.4mm;border-radius:1.6mm;background:var(--c);color:#fff;
+  align-items:center;justify-content:center;flex:none}
+.tac .tbadge svg{width:3.8mm;height:3.8mm}
+.tac .tname{font-size:9pt;font-weight:900;color:#232C48;letter-spacing:.02em;flex:1;line-height:1.1}
+.tac .cno{font-size:4.2pt}
+.tac .tart{height:15mm;flex:none;display:flex;align-items:center;justify-content:center;color:var(--c)}
+.tac .tart svg{width:13.5mm;height:13.5mm}
+.tac .trule{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:6.5pt;line-height:1.5;
+  color:#3A3442;padding:.4mm .3mm}
+.tac .trule span{display:block;width:100%}
+.tac .tfoot{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:4.4pt;color:#978A76;
+  border-top:.26mm dashed rgba(0,0,0,.13);padding-top:.5mm}
+.tac .ttag{background:var(--c);color:#fff;font-weight:800;padding:.1mm 1.1mm;border-radius:1.2mm;font-size:4.3pt}
+
+/* kalpa card 57x63 */
+.card.kalpa{width:57mm;height:63mm;padding:1.5mm 1.8mm 1.2mm;--c:#8E3A2C;--b1:#FFFCF5;--b2:#FAEEDB;overflow:hidden}
+.kalpa .kt{display:flex;align-items:center;gap:1.2mm;height:6.4mm;flex:none}
+.kalpa .kno{display:inline-flex;align-items:center;justify-content:center;font-size:5.4pt;font-weight:900;color:#fff;
+  background:var(--c);border-radius:1.4mm;padding:.2mm 1.2mm;letter-spacing:.03em;flex:none}
+.kalpa .kname{font-size:11.6pt;font-weight:900;color:#2A2230;letter-spacing:.06em;flex:1;line-height:1.1}
+.kalpa .ktag{font-size:4.8pt;font-weight:800;padding:.15mm 1.2mm;border-radius:1.2mm;flex:none}
+.kalpa .ktag.buff{background:#E4F4EA;color:#1E7A56;border:.25mm solid #9ED1B5}
+.kalpa .ktag.debuff{background:#FBE6E2;color:#A83A2A;border:.25mm solid #E3A79D}
+.kalpa .kmid{display:flex;align-items:center;gap:1.6mm;flex:none;margin:.6mm 0 .4mm}
+.kalpa .ktide{display:flex;align-items:center;gap:1mm;padding:.7mm 1.6mm;border-radius:2mm;
+  background:color-mix(in srgb,var(--ec) 14%,#fff);border:.3mm solid color-mix(in srgb,var(--ec) 55%,#fff);color:var(--ec);
+  font-size:6.4pt;font-weight:900;letter-spacing:.04em}
+.kalpa .ktide svg{width:6.4mm;height:6.4mm}
+.kalpa .ktide i{font-style:normal;font-size:4.6pt;font-weight:800;opacity:.85;display:block;line-height:1.1}
+.kalpa .kart{flex:1;display:flex;align-items:center;justify-content:flex-end;color:var(--ec);opacity:.9}
+.kalpa .kart svg{width:11mm;height:11mm}
+.kalpa .krule{flex:1;display:flex;align-items:center;font-size:8pt;line-height:1.66;color:#3A3240;padding:.4mm 0}
+.kalpa .krule span{display:block;width:100%}
+.kalpa .krule b{color:var(--c);font-size:8.4pt}
+.kalpa .kwm{position:absolute;right:-6mm;bottom:2mm;width:34mm;height:34mm;color:var(--ec);opacity:.085;z-index:0}
+.kalpa>*{position:relative;z-index:1}
+.kalpa .kfoot{flex:none;display:flex;justify-content:space-between;font-size:4.4pt;color:#9A8B74;
+  border-top:.26mm dashed rgba(0,0,0,.13);padding-top:.5mm}
+.kgrid{display:grid;grid-template-columns:repeat(3,57mm);gap:2.6mm 3mm;justify-content:space-between}
+
+/* ---------- board ---------- */
+.board{height:261mm;border:.7mm solid var(--gold);border-radius:4mm;padding:3mm 3.2mm 2.4mm;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,#20315F 0%,#16234A 42%,#0F1833 100%);color:#F2ECDD;display:flex;flex-direction:column}
+.board::after{content:"";position:absolute;inset:1.4mm;border:.28mm dashed rgba(242,215,153,.38);border-radius:2.8mm;pointer-events:none}
+.bd-head{flex:none;display:flex;align-items:baseline;justify-content:space-between;padding:0 1mm 1.2mm;border-bottom:.3mm solid rgba(242,215,153,.45)}
+.bd-head h2{font-family:var(--serif);font-size:16pt;font-weight:900;letter-spacing:.14em;color:#FFF6DF}
+.bd-head h2 span{color:#F2C55C}
+.bd-head p{font-size:5.8pt;letter-spacing:.12em;color:#A9BCDD;font-weight:700}
+.bd-grid{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 82mm minmax(0,1fr);
+  grid-template-rows:30mm 44mm 44mm 52mm 48mm;gap:2mm;margin-top:2mm;
+  grid-template-areas:"clock winter score" "nat react mond" "font react liyue" "sumeru kalpa inazuma" "track track track"}
+.bd-tips{flex:none;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:2mm;margin-top:2mm}
+
+/* nation tile */
+.ntile{border-radius:3mm;border:.5mm solid var(--c);position:relative;overflow:hidden;padding:1.8mm 2mm 1.4mm;
+  background:linear-gradient(160deg,var(--b1),var(--b2));color:#232B44;display:flex;flex-direction:column;min-width:0}
+.ntile .wm{position:absolute;right:-4mm;bottom:-5mm;width:24mm;height:24mm;color:var(--c);opacity:.12;z-index:0}
+.ntile>*{position:relative;z-index:1}
+.nt-h{display:flex;align-items:center;gap:1.2mm;flex:none}
+.nt-h .el{display:inline-flex;width:7.2mm;height:7.2mm;border-radius:2mm;background:var(--c);color:#fff;align-items:center;justify-content:center;flex:none}
+.nt-h .el svg{width:5mm;height:5mm}
+.nt-h b{font-size:12.5pt;font-weight:900;letter-spacing:.08em;line-height:1}
+.nt-h em{font-style:normal;font-size:5.4pt;font-weight:800;color:var(--c);border:.26mm solid var(--c);border-radius:1.4mm;padding:.1mm 1mm;margin-left:auto}
+.nt-g{font-size:6.6pt;font-weight:800;color:#3E3A4A;margin-top:1.2mm;flex:none}
+.nt-hp{display:flex;align-items:baseline;gap:.8mm;margin-top:1.2mm;flex:none;flex-wrap:wrap}
+.nt-hp span{font-size:5.4pt;font-weight:800;color:#7A6C58}
+.nt-hp b{font-size:11.5pt;font-weight:900;color:var(--c);line-height:1}
+.nt-hp .sep{color:#B7A78E;font-size:7pt;margin:0 -.2mm}
+.nt-hp i{font-style:normal;font-size:4.6pt;color:#8F826D;margin-left:.4mm}
+.nt-adj{font-size:5.4pt;color:#6A5F4E;margin-top:auto;flex:none}
+.nt-gno{display:flex;align-items:center;gap:.8mm;margin-top:.8mm;font-size:5.8pt;font-weight:800;color:#7A5A12;flex:none}
+.nt-gno svg{width:3.4mm;height:3.4mm;color:#C9961F}
+
+/* winter palace */
+.winter{grid-area:winter;border-radius:3mm;border:.55mm solid #7FD0EC;position:relative;overflow:hidden;padding:1.8mm 2.4mm;
+  background:linear-gradient(150deg,#F2FCFF,#CDEFFA);color:#1F3145;display:flex;gap:2mm;align-items:center}
+.winter .wico{flex:none;width:13mm;height:13mm;border-radius:50%;background:linear-gradient(160deg,#39B4DA,#1C7FA6);color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1mm rgba(127,208,236,.35)}
+.winter .wico svg{width:8.6mm;height:8.6mm}
+.winter .wtxt{flex:1;min-width:0}
+.winter .wtxt b{font-family:var(--serif);font-size:14pt;font-weight:900;letter-spacing:.12em;color:#143A55;line-height:1.1}
+.winter .wtxt span{display:block;font-size:5.8pt;font-weight:800;color:#1C7FA6;letter-spacing:.05em;margin-top:.4mm}
+.winter .wtxt em{display:block;font-style:normal;font-size:5.4pt;color:#4C6273;margin-top:.8mm;line-height:1.45}
+.winter .wtxt em b{color:#B33A2A}
+
+/* clock track */
+.clockbox{grid-area:clock;border-radius:2.6mm;border:.36mm solid rgba(242,215,153,.45);background:rgba(255,255,255,.06);
+  padding:1.6mm 2mm;display:flex;flex-direction:column;min-width:0}
+.cb-h{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:1mm}
+.cb-h b{font-size:7.4pt;font-weight:900;color:#F2D799;letter-spacing:.08em}
+.cb-h span{font-size:5pt;color:#A9BCDD}
+.clock-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.2mm 1.4mm;flex:1;align-content:center}
+.ck{aspect-ratio:1/.86;border-radius:1.4mm;border:.3mm solid rgba(242,215,153,.5);display:flex;align-items:center;justify-content:center;
+  font-size:7pt;font-weight:900;color:#F7E9C8;background:rgba(255,255,255,.05)}
+.ck.last{border-color:#F2C55C;color:#16234A;background:linear-gradient(160deg,#FFE9AF,#F2C55C)}
+
+/* score box */
+.scorebox{grid-area:score;border-radius:2.6mm;border:.36mm solid rgba(242,215,153,.45);background:rgba(255,255,255,.06);
+  padding:1.6mm 2mm;display:flex;flex-direction:column;min-width:0}
+.scorebox h4{font-size:7.2pt;font-weight:900;color:#F2D799;letter-spacing:.08em;margin-bottom:.9mm;flex:none}
+.scorebox p{font-size:5.5pt;line-height:1.55;color:#D5DFF2;margin-bottom:.5mm}
+.scorebox p b{color:#FFE08A}
+.scorebox p i{font-style:normal;color:#8FD3EA;font-weight:800}
+.scorebox p small{font-size:4.8pt;color:#A9BCDD}
+
+/* reaction box */
+.reactbox{grid-area:react;border-radius:2.8mm;border:.38mm solid rgba(242,215,153,.5);background:#FBF7EC;color:#232B44;
+  padding:1.6mm 2mm 1.4mm;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.reactbox h4{font-size:7.6pt;font-weight:900;color:#1E2A48;letter-spacing:.06em;flex:none;display:flex;justify-content:space-between;align-items:baseline}
+.reactbox h4 span{font-size:4.9pt;color:#8A7A62;font-weight:700}
+.rtab{width:100%;border-collapse:collapse;margin-top:1mm;font-size:5.6pt;line-height:1.32}
+.rtab td{border-bottom:.24mm solid #EADFC8;padding:.52mm .6mm;vertical-align:middle}
+.rtab td.nm{font-weight:900;color:#8E3A2C;white-space:nowrap;width:9mm}
+.rtab td.el{font-weight:800;color:#3A4766;white-space:nowrap;width:20mm}
+.rtab td.ef{color:#3E3846}
+.rtab td.ef b{color:#B33A2A}
+.rnote{font-size:4.8pt;color:#7C6E58;line-height:1.42;margin-top:.8mm;flex:none}
+
+/* kalpa slot */
+.kalpabox{grid-area:kalpa;border-radius:2.8mm;border:.4mm dashed rgba(242,197,92,.65);background:rgba(255,255,255,.045);
+  padding:1.6mm 2mm;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:.6mm;min-width:0}
+.kalpabox b{font-size:7.2pt;color:#F2D799;letter-spacing:.1em}
+.kalpabox span{font-size:5.6pt;color:#C4D2E9;line-height:1.5}
+.kalpabox em{font-style:normal;font-size:5.2pt;color:#F0B9A6;border-top:.28mm solid rgba(255,255,255,.14);padding-top:.7mm;margin-top:.4mm;line-height:1.45}
+
+/* track */
+.trackbox{grid-area:track;border-radius:2.8mm;border:.38mm solid rgba(242,215,153,.5);background:#FBF7EC;color:#232B44;
+  padding:1.4mm 1.8mm 1.2mm;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.trackbox h4{font-size:7.2pt;font-weight:900;color:#1E2A48;letter-spacing:.05em;flex:none;display:flex;justify-content:space-between;align-items:baseline}
+.trackbox h4 span{font-size:4.9pt;color:#8A7A62;font-weight:700}
+.trk{display:grid;grid-template-columns:28mm repeat(31,minmax(0,1fr));gap:.32mm;margin-top:.8mm;align-items:center}
+.trk .lab{font-size:5.6pt;font-weight:900;color:#2A314B;line-height:1.15;white-space:nowrap;overflow:hidden}
+.trk .lab i{font-style:normal;font-weight:700;font-size:4.3pt;color:#8A7A62;margin-left:.6mm}
+.trk .cell{height:5.1mm;border-radius:.8mm;border:.22mm solid #E5D8BE;background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:4.1pt;color:#A99C86;font-weight:700;line-height:1}
+.trk .cell.h2{background:#FDEFC4;color:#7A5A12;font-weight:900;border-color:#D9B45A}
+.trk .cell.h3{background:#FFE1C8;color:#9A4A1C;font-weight:900;border-color:#E0A070}
+.trk .cell.h4{background:#F6C9C0;color:#8E2F20;font-weight:900;border-color:#D98C7E}
+.trk-hdr{display:grid;grid-template-columns:28mm repeat(31,minmax(0,1fr));gap:.32mm;margin-top:.6mm}
+.trk-hdr span{font-size:3.8pt;color:#9A8B74;text-align:center;font-weight:700}
+.trk-hdr .lk{text-align:left;font-size:4.6pt;color:#7A6C58;font-weight:800}
+.trk-legend{display:flex;gap:2.4mm;margin-top:1mm;font-size:4.8pt;color:#6A5E4C;flex:none;align-items:center}
+.trk-legend i{display:inline-block;width:2.6mm;height:2.6mm;border-radius:.5mm;margin-right:.5mm;vertical-align:-.2mm;border:.2mm solid #C9B48A}
+.bdt{border-radius:2mm;border:.3mm solid rgba(242,215,153,.4);background:rgba(255,255,255,.06);padding:1.2mm 1.8mm;
+  font-size:5.4pt;line-height:1.5;color:#D9E2F3}
+.bdt b{color:#F2D799;display:block;font-size:5.8pt;margin-bottom:.2mm;letter-spacing:.04em}
+.bdt .k{display:inline-block;background:rgba(242,197,92,.18);border:.24mm solid rgba(242,197,92,.4);color:#FFE29A;
+  font-weight:800;border-radius:1mm;padding:0 1mm;margin-right:.6mm;font-size:5pt}
+
+/* ---------- player board & cheat sheet ---------- */
+.grid22{display:grid;grid-template-columns:repeat(2,91mm);grid-template-rows:repeat(2,128mm);gap:3mm;justify-content:space-between}
+.pboard{border:.5mm solid var(--gold);border-radius:3mm;background:linear-gradient(170deg,#FFFDF7,#FBF3E2);padding:2.4mm 2.6mm;
+  display:flex;flex-direction:column;position:relative;overflow:hidden;color:#232B44}
+.pboard::after{content:"";position:absolute;inset:1.2mm;border:.24mm dashed #E5D2A8;border-radius:2mm;pointer-events:none}
+.pboard>*{position:relative;z-index:1}
+.pb-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.36mm solid var(--gold);padding-bottom:1mm;flex:none}
+.pb-h b{font-family:var(--serif);font-size:11pt;font-weight:900;letter-spacing:.1em;color:#1E2A48}
+.pb-h span{font-size:5.2pt;color:#8E8068;letter-spacing:.06em}
+.pb-row{display:flex;gap:2mm;margin-top:1.8mm;flex:none}
+.pb-bm{width:25mm;height:25mm;border-radius:50%;border:.45mm dashed #C7A25A;background:radial-gradient(circle,#FFF6DC,#FBEBC4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;text-align:center}
+.pb-bm b{font-size:6.4pt;color:#7A5A12;letter-spacing:.08em}
+.pb-bm span{font-size:4.6pt;color:#9A834F;margin-top:.4mm;line-height:1.3}
+.pb-info{flex:1;min-width:0}
+.pb-info .ttl{font-size:6.2pt;font-weight:900;color:#1E2A48;margin-bottom:.6mm;letter-spacing:.04em}
+.pb-info ul{list-style:none;padding:0}
+.pb-info li{font-size:5.5pt;line-height:1.5;color:#444B60;display:flex;gap:.8mm;align-items:flex-start}
+.pb-info li b{color:#9E3B2E}
+.pb-info li i{font-style:normal;display:inline-flex;width:3.2mm;height:3.2mm;border-radius:50%;background:#1E2A48;color:#fff;
+  font-size:4.2pt;align-items:center;justify-content:center;flex:none;margin-top:.4mm;font-weight:800}
+.pb-sec{margin-top:1.6mm;flex:none}
+.pb-sec .lab{font-size:5.8pt;font-weight:900;color:#1E2A48;letter-spacing:.04em;margin-bottom:.8mm;display:flex;justify-content:space-between;align-items:baseline}
+.pb-sec .lab span{font-size:4.8pt;color:#8E8068;font-weight:700}
+.slots{display:flex;gap:1.6mm}
+.slot{flex:1;height:15mm;border-radius:1.8mm;border:.36mm dashed #CDB58A;background:rgba(255,255,255,.7);display:flex;align-items:center;
+  justify-content:center;font-size:4.8pt;color:#A99A80;text-align:center;line-height:1.3;padding:0 1mm}
+.slot.carry{border-color:#C9A6A0;background:#FDF4F1;color:#A8786E}
+.slot.score{border-color:#D9BC7A;background:#FFF9E8;color:#9A7A2E}
+.pb-merit{margin-top:1.8mm;flex:none}
+.merit-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:1mm}
+.merit-grid div{height:7mm;border-radius:1.2mm;border:.3mm solid #D9C293;background:#FFFDF7;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:4.6pt;color:#8A7858;line-height:1.1}
+.merit-grid div b{font-size:5.8pt;color:#9E3B2E;font-weight:900}
+.merit-note{font-size:4.7pt;color:#8A7C66;margin-top:.6mm;line-height:1.35}
+.pb-foot{margin-top:auto;flex:none;border-top:.3mm dashed #DCC9A2;padding-top:1mm;display:grid;grid-template-columns:repeat(5,1fr);gap:.8mm}
+.pb-foot div{font-size:4.6pt;color:#5E5444;line-height:1.32;text-align:center}
+.pb-foot div b{display:block;font-size:5.4pt;color:#1E2A48;font-weight:900;margin-bottom:.2mm}
+
+/* quick sheet 91x128 */
+.qsheet{border:.5mm solid #1E2A48;border-radius:3mm;background:linear-gradient(170deg,#FFFDF8,#F6EEDC);padding:2.2mm 2.4mm;
+  display:flex;flex-direction:column;position:relative;overflow:hidden;color:#232B44}
+.qsheet::after{content:"";position:absolute;inset:1.1mm;border:.24mm solid #D8C9AC;border-radius:2mm;pointer-events:none}
+.qsheet>*{position:relative;z-index:1}
+.qs-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.4mm solid #1E2A48;padding-bottom:.8mm;flex:none}
+.qs-h b{font-family:var(--serif);font-size:10pt;font-weight:900;letter-spacing:.08em}
+.qs-h span{font-size:4.8pt;color:#8E8068;letter-spacing:.06em}
+.qs-sec{margin-top:1.4mm;flex:none}
+.qs-sec h5{font-size:6pt;font-weight:900;color:#9E3B2E;letter-spacing:.06em;margin-bottom:.5mm;display:flex;align-items:center;gap:.8mm}
+.qs-sec h5::before{content:"";width:2.6mm;height:.7mm;background:#C79A2E;border-radius:.3mm}
+.qs-t{width:100%;border-collapse:collapse;font-size:5.3pt;line-height:1.34}
+.qs-t td{border-bottom:.22mm solid #E6D9C0;padding:.4mm .5mm;vertical-align:middle}
+.qs-t td.nm{font-weight:900;color:#8E3A2C;white-space:nowrap;width:8.4mm}
+.qs-t td.el{font-weight:800;color:#3A4766;white-space:nowrap;width:19mm}
+.qs-t td.ef{color:#3E3846}
+.qs-t td.ef b{color:#B33A2A}
+.qs-t td:first-child{width:9mm;font-weight:900;color:#1E2A48;white-space:nowrap}
+.qs-p{font-size:5.4pt;line-height:1.52;color:#3E3A48}
+.qs-p b{color:#9E3B2E}
+.qs-p .num{display:inline-flex;width:3.4mm;height:3.4mm;border-radius:50%;background:#1E2A48;color:#fff;font-size:4.4pt;
+  align-items:center;justify-content:center;font-weight:800;margin-right:.6mm;vertical-align:-.2mm}
+.qs-form{background:#1E2A48;color:#FFF4DC;border-radius:1.6mm;padding:1mm 1.6mm;font-size:5.5pt;line-height:1.55;margin-top:.8mm}
+.qs-form b{color:#F4C558}
+.qs-form i{font-style:normal;color:#9FD9EA}
+
+/* ---------- backs ---------- */
+.backgrid{display:grid;grid-template-columns:repeat(2,91mm);grid-template-rows:repeat(2,117mm);gap:3mm;justify-content:space-between}
+.back{border-radius:3.4mm;border:.55mm solid #C79A2E;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;color:#F6E7C0;text-align:center;padding:6mm}
+.back::after{content:"";position:absolute;inset:2mm;border:.3mm dashed rgba(242,215,153,.45);border-radius:2.4mm}
+.back>*{position:relative;z-index:1}
+.back .bk-ico{width:26mm;height:26mm;color:#F2C55C;margin-bottom:4mm}
+.back .bk-ico svg{width:100%;height:100%}
+.back h3{font-family:var(--serif);font-size:17pt;font-weight:900;letter-spacing:.16em;color:#FFF6DF}
+.back p{font-size:6.6pt;letter-spacing:.22em;color:#C7B78F;margin-top:2.4mm}
+.back .bk-sub{font-size:6pt;color:#9DB0D2;margin-top:6mm;line-height:1.8;letter-spacing:.04em}
+.back.b1{background:radial-gradient(circle at 50% 38%,#2D4480,#18264F 60%,#0E1732)}
+.back.b2{background:radial-gradient(circle at 50% 38%,#3A3560,#221F44 62%,#13112A)}
+.back.b3{background:radial-gradient(circle at 50% 38%,#5A2E2E,#351A22 62%,#1E0E16)}
+.back.b4{background:radial-gradient(circle at 50% 38%,#1F5560,#123642 62%,#0A1F28)}
+
+/* ---------- tokens page ---------- */
+.gnosis-grid{display:grid;grid-template-columns:repeat(3,60mm);gap:3mm 5mm;justify-content:center;margin-top:1mm}
+.gnosis{width:60mm;height:58mm;display:flex;align-items:center;justify-content:center}
+.gdisc{width:52mm;height:52mm;border-radius:50%;border:.6mm solid var(--c);position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:radial-gradient(circle at 50% 32%,#FFFFFF 0%,var(--b1) 45%,var(--b2) 100%);
+  color:#232B44;box-shadow:0 0 0 1.4mm rgba(255,255,255,.75),0 0 0 1.8mm var(--c)}
+.gdisc::before{content:"";position:absolute;inset:2.2mm;border-radius:50%;border:.3mm dashed var(--c);opacity:.5}
+.gdisc .gi{width:14mm;height:14mm;color:var(--c);margin-top:1mm}
+.gdisc .gi svg{width:100%;height:100%}
+.gdisc b{font-family:var(--serif);font-size:12pt;font-weight:900;letter-spacing:.08em;margin-top:1mm;line-height:1.1}
+.gdisc em{font-style:normal;font-size:5.4pt;font-weight:800;color:var(--c);letter-spacing:.08em;margin-top:.4mm}
+.gdisc .stars{display:flex;gap:.5mm;color:#C9961F;margin-top:.8mm}
+.gdisc .stars svg{width:4mm;height:4mm}
+.gdisc .gid{position:absolute;right:6.5mm;top:8mm;font-size:4.6pt;color:#9A8B74;font-weight:800}
+.gdisc.ice{--c:#2B9EC2;--b1:#F2FCFF;--b2:#CDEFFA;border-width:.75mm;box-shadow:0 0 0 1.6mm rgba(255,255,255,.8),0 0 0 2.1mm #2B9EC2,0 0 6mm rgba(80,180,220,.45)}
+.gdisc.ice b{font-size:13pt}
+.gdisc.ice .bonus{font-size:8.6pt;font-weight:900;color:#1C7FA6;margin-top:.2mm}
+
+/* tokens & sheet page */
+.tokwrap{display:flex;gap:3mm;align-items:flex-start}
+.sheet{flex:1;border:.45mm solid #1E2A48;border-radius:2.6mm;background:#FFFDF8;padding:2.2mm 2.4mm;color:#232B44}
+.sheet h4{font-family:var(--serif);font-size:9pt;font-weight:900;letter-spacing:.1em;border-bottom:.36mm solid #1E2A48;padding-bottom:.8mm;margin-bottom:1.2mm}
+.sheet .tb{font-size:5.6pt}
+.sheet .tb td,.sheet .tb th{padding:.9mm .8mm}
+.sheet .tb td{height:6.6mm}
+.sheet .note{font-size:4.8pt;color:#8A7C66;line-height:1.5;margin-top:1mm}
+.tokrow{display:flex;flex-wrap:wrap;gap:2.4mm;margin-top:1.4mm}
+.tokcol{flex:1;min-width:0}
+.tokcol h4{font-size:6.8pt;font-weight:900;letter-spacing:.06em;color:#1E2A48;border-bottom:.3mm solid var(--gold);
+  padding-bottom:.5mm;margin-bottom:1.2mm;display:flex;justify-content:space-between;align-items:baseline}
+.tokcol h4 span{font-size:4.8pt;color:#8E8068;font-weight:700}
+.piece{width:26mm;height:26mm;border-radius:50%;border:.7mm solid var(--c);background:radial-gradient(circle at 50% 35%,#fff,var(--b1) 55%,var(--b2));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--c);position:relative;box-shadow:0 0 0 1mm rgba(255,255,255,.7),0 0 0 1.3mm var(--c)}
+.piece svg{width:9mm;height:9mm}
+.piece b{font-size:7pt;font-weight:900;line-height:1;margin-top:.5mm}
+.emark{width:21mm;height:21mm;border-radius:50%;border:.5mm solid var(--c);background:radial-gradient(circle at 50% 35%,#fff,var(--b1) 55%,var(--b2));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--c)}
+.emark svg{width:8.4mm;height:8.4mm}
+.emark b{font-size:5.8pt;font-weight:900;margin-top:.3mm;line-height:1}
+.smalltok{width:20mm;height:20mm;border-radius:50%;border:.55mm solid #C79A2E;background:radial-gradient(circle at 50% 35%,#FFFDF4,#F6E7C0);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7A5A12;text-align:center}
+.smalltok svg{width:7mm;height:7mm}
+.smalltok b{font-size:5.6pt;font-weight:900;line-height:1.1;margin-top:.3mm}
+.smalltok.merit{border-color:#B8714E;color:#8E3A2C;background:radial-gradient(circle at 50% 35%,#FFFBF6,#FBE6DA)}
+
+/* ---------- print css ---------- */
+
+@page { size: A4; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body { background: #fff !important; }
+  .pg { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .pg:last-child { page-break-after: auto; break-after: auto; }
+}
+@media print { .print-hint { display: none } }
+</style>
+</head>
+<body>
+<div class="print-hint">
+<strong>⚠️ 重要打印提示（开始前请先读）：</strong>
+<ul>
+<li>使用 <strong>A4 纸张</strong>打印，页边距选<strong>「无」或最小</strong>，缩放保持 <strong>100%</strong>（不要选「适合页面」）。</li>
+<li>在打印对话框中，务必<strong>勾选「背景图形」</strong>（Chrome / Edge：更多设置 → 背景图形），否则卡牌配色与版图底色不会打印。</li>
+<li>角色卡 / 战术卡 / 劫难卡 / 神之心 / 棋子建议使用 <strong>200g 以上卡纸</strong>；版图用普通 A4 纸打印后覆膜更耐用。</li>
+<li>本文件共 <strong>14 页</strong>：P01 封面 · P02 打印指南与 5 分钟讲规则 · P03 版图 · P04 玩家板 ×4 · P05 速查卡 ×4 · P06–P09 角色卡 ×56 · P10 卡背 · P11 战术卡 ×16 · P12 劫难卡 ×12 · P13 神之心 ×7 · P14 棋子与计分单。</li>
+</ul>
+</div>
+<div class="pg pg-cover">
+<div class="cover">
+<div class="cov-stars"><svg viewBox="0 0 210 297" width="210mm" height="297mm" preserveAspectRatio="none"><circle cx="48.7" cy="15.6" r="0.35" fill="#FFF4D6" opacity="0.63"/><circle cx="73.7" cy="181.0" r="0.8" fill="#FFF4D6" opacity="0.42"/><circle cx="10.0" cy="254.4" r="0.8" fill="#FFF4D6" opacity="0.42"/><circle cx="16.7" cy="103.6" r="0.45" fill="#FFF4D6" opacity="0.33"/><circle cx="96.1" cy="215.0" r="0.45" fill="#FFF4D6" opacity="0.82"/><circle cx="125.3" cy="237.5" r="0.6" fill="#FFF4D6" opacity="0.60"/><circle cx="98.4" cy="185.5" r="0.8" fill="#FFF4D6" opacity="0.57"/><circle cx="38.7" cy="167.9" r="0.6" fill="#FFF4D6" opacity="0.62"/><circle cx="10.2" cy="182.6" r="0.35" fill="#FFF4D6" opacity="0.26"/><circle cx="89.8" cy="204.3" r="0.6" fill="#FFF4D6" opacity="0.82"/><circle cx="108.1" cy="229.2" r="0.45" fill="#FFF4D6" opacity="0.29"/><circle cx="135.0" cy="116.6" r="0.8" fill="#FFF4D6" opacity="0.41"/><circle cx="127.3" cy="229.3" r="0.45" fill="#FFF4D6" opacity="0.53"/><circle cx="70.0" cy="241.2" r="0.45" fill="#FFF4D6" opacity="0.48"/><circle cx="82.0" cy="126.8" r="0.6" fill="#FFF4D6" opacity="0.30"/><circle cx="38.0" cy="167.1" r="0.8" fill="#FFF4D6" opacity="0.62"/><circle cx="69.5" cy="187.5" r="0.6" fill="#FFF4D6" opacity="0.38"/><circle cx="154.3" cy="45.7" r="0.35" fill="#FFF4D6" opacity="0.27"/><circle cx="0.9" cy="192.4" r="0.35" fill="#FFF4D6" opacity="0.44"/><circle cx="80.2" cy="132.4" r="0.35" fill="#FFF4D6" opacity="0.56"/><circle cx="148.1" cy="141.5" r="0.8" fill="#FFF4D6" opacity="0.75"/><circle cx="176.2" cy="3.9" r="0.6" fill="#FFF4D6" opacity="0.69"/><circle cx="6.4" cy="38.8" r="0.35" fill="#FFF4D6" opacity="0.45"/><circle cx="158.0" cy="61.3" r="0.45" fill="#FFF4D6" opacity="0.68"/><circle cx="87.7" cy="205.2" r="0.35" fill="#FFF4D6" opacity="0.30"/><circle cx="94.8" cy="233.9" r="0.35" fill="#FFF4D6" opacity="0.82"/><circle cx="206.8" cy="7.9" r="0.35" fill="#FFF4D6" opacity="0.75"/><circle cx="48.2" cy="57.3" r="0.35" fill="#FFF4D6" opacity="0.62"/><circle cx="177.5" cy="207.6" r="0.45" fill="#FFF4D6" opacity="0.41"/><circle cx="104.1" cy="130.9" r="0.35" fill="#FFF4D6" opacity="0.49"/><circle cx="98.6" cy="93.0" r="0.35" fill="#FFF4D6" opacity="0.82"/><circle cx="195.6" cy="95.7" r="0.35" fill="#FFF4D6" opacity="0.50"/><circle cx="36.6" cy="141.7" r="0.45" fill="#FFF4D6" opacity="0.39"/><circle cx="181.6" cy="132.4" r="0.6" fill="#FFF4D6" opacity="0.60"/><circle cx="138.4" cy="69.6" r="0.45" fill="#FFF4D6" opacity="0.66"/><circle cx="30.7" cy="164.4" r="0.45" fill="#FFF4D6" opacity="0.78"/><circle cx="70.1" cy="206.8" r="0.8" fill="#FFF4D6" opacity="0.39"/><circle cx="61.3" cy="29.1" r="0.8" fill="#FFF4D6" opacity="0.54"/><circle cx="55.2" cy="233.5" r="0.45" fill="#FFF4D6" opacity="0.40"/><circle cx="92.3" cy="61.2" r="0.8" fill="#FFF4D6" opacity="0.79"/><circle cx="128.3" cy="294.9" r="0.35" fill="#FFF4D6" opacity="0.29"/><circle cx="58.1" cy="37.0" r="0.8" fill="#FFF4D6" opacity="0.79"/><circle cx="133.4" cy="167.5" r="0.6" fill="#FFF4D6" opacity="0.73"/><circle cx="109.5" cy="209.4" r="0.8" fill="#FFF4D6" opacity="0.67"/><circle cx="153.5" cy="226.9" r="0.35" fill="#FFF4D6" opacity="0.45"/><circle cx="82.5" cy="189.5" r="0.6" fill="#FFF4D6" opacity="0.65"/><circle cx="47.6" cy="211.3" r="0.35" fill="#FFF4D6" opacity="0.81"/><circle cx="45.5" cy="290.7" r="0.6" fill="#FFF4D6" opacity="0.75"/><circle cx="188.3" cy="147.5" r="0.35" fill="#FFF4D6" opacity="0.35"/><circle cx="188.8" cy="271.1" r="0.6" fill="#FFF4D6" opacity="0.77"/><circle cx="193.9" cy="244.8" r="0.35" fill="#FFF4D6" opacity="0.30"/><circle cx="29.3" cy="230.0" r="0.6" fill="#FFF4D6" opacity="0.30"/><circle cx="159.5" cy="254.1" r="0.35" fill="#FFF4D6" opacity="0.74"/><circle cx="127.8" cy="293.7" r="0.6" fill="#FFF4D6" opacity="0.64"/><circle cx="123.8" cy="42.8" r="0.35" fill="#FFF4D6" opacity="0.81"/><circle cx="143.7" cy="72.4" r="0.6" fill="#FFF4D6" opacity="0.33"/><circle cx="155.4" cy="270.7" r="0.45" fill="#FFF4D6" opacity="0.28"/><circle cx="138.3" cy="71.6" r="0.6" fill="#FFF4D6" opacity="0.28"/><circle cx="206.9" cy="27.9" r="0.35" fill="#FFF4D6" opacity="0.42"/><circle cx="51.0" cy="231.5" r="0.35" fill="#FFF4D6" opacity="0.34"/><circle cx="52.0" cy="119.5" r="0.8" fill="#FFF4D6" opacity="0.85"/><circle cx="73.2" cy="226.2" r="0.45" fill="#FFF4D6" opacity="0.44"/><circle cx="84.6" cy="109.4" r="0.8" fill="#FFF4D6" opacity="0.34"/><circle cx="61.8" cy="219.1" r="0.45" fill="#FFF4D6" opacity="0.53"/><circle cx="50.9" cy="259.1" r="0.35" fill="#FFF4D6" opacity="0.69"/><circle cx="21.1" cy="258.4" r="0.6" fill="#FFF4D6" opacity="0.54"/><circle cx="125.0" cy="129.8" r="0.45" fill="#FFF4D6" opacity="0.82"/><circle cx="106.8" cy="150.0" r="0.45" fill="#FFF4D6" opacity="0.29"/><circle cx="15.9" cy="138.4" r="0.6" fill="#FFF4D6" opacity="0.56"/><circle cx="169.6" cy="150.0" r="0.35" fill="#FFF4D6" opacity="0.28"/><circle cx="77.5" cy="50.5" r="0.8" fill="#FFF4D6" opacity="0.52"/><circle cx="103.6" cy="279.1" r="0.8" fill="#FFF4D6" opacity="0.32"/><circle cx="46.4" cy="77.7" r="0.35" fill="#FFF4D6" opacity="0.63"/><circle cx="55.2" cy="115.7" r="0.8" fill="#FFF4D6" opacity="0.72"/><circle cx="133.2" cy="84.9" r="0.8" fill="#FFF4D6" opacity="0.62"/><circle cx="60.4" cy="224.0" r="0.45" fill="#FFF4D6" opacity="0.36"/><circle cx="150.9" cy="141.8" r="0.45" fill="#FFF4D6" opacity="0.30"/><circle cx="59.6" cy="17.7" r="0.8" fill="#FFF4D6" opacity="0.28"/><circle cx="111.5" cy="22.1" r="0.45" fill="#FFF4D6" opacity="0.48"/><circle cx="64.5" cy="0.8" r="0.35" fill="#FFF4D6" opacity="0.79"/><circle cx="130.2" cy="248.5" r="0.6" fill="#FFF4D6" opacity="0.81"/><circle cx="198.6" cy="1.6" r="0.35" fill="#FFF4D6" opacity="0.37"/><circle cx="63.1" cy="249.6" r="0.45" fill="#FFF4D6" opacity="0.81"/><circle cx="133.3" cy="118.0" r="0.8" fill="#FFF4D6" opacity="0.31"/><circle cx="48.1" cy="222.4" r="0.6" fill="#FFF4D6" opacity="0.41"/><circle cx="191.4" cy="203.0" r="0.35" fill="#FFF4D6" opacity="0.66"/><circle cx="73.8" cy="183.9" r="0.8" fill="#FFF4D6" opacity="0.33"/><circle cx="188.5" cy="96.5" r="0.45" fill="#FFF4D6" opacity="0.58"/><circle cx="178.6" cy="129.8" r="0.6" fill="#FFF4D6" opacity="0.32"/><circle cx="164.1" cy="168.6" r="0.45" fill="#FFF4D6" opacity="0.30"/></svg></div>
+<div class="cov-glow"></div>
+<div class="cov-ring"><svg viewBox="0 0 210 210" width="168mm" height="168mm"><circle cx="105" cy="136" r="62" fill="none" stroke="#F2D799" stroke-width="0.5" opacity=".55" stroke-dasharray="2 2.4"/><circle cx="105" cy="136" r="52" fill="none" stroke="#9FB6E6" stroke-width="0.3" opacity=".35"/><g transform="translate(96.40,65.40)"><circle cx="8.6" cy="8.6" r="8.6" fill="#D24A2A" stroke="#FFF6DF" stroke-width="0.6"/><svg x="3.1" y="3.1" width="11" height="11" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></g><g transform="translate(144.87,88.74)"><circle cx="8.6" cy="8.6" r="8.6" fill="#2B78CC" stroke="#FFF6DF" stroke-width="0.6"/><svg x="3.1" y="3.1" width="11" height="11" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></g><g transform="translate(156.85,141.20)"><circle cx="8.6" cy="8.6" r="8.6" fill="#2B9EC2" stroke="#FFF6DF" stroke-width="0.6"/><svg x="3.1" y="3.1" width="11" height="11" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></g><g transform="translate(123.30,183.26)"><circle cx="8.6" cy="8.6" r="8.6" fill="#7645D0" stroke="#FFF6DF" stroke-width="0.6"/><svg x="3.1" y="3.1" width="11" height="11" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></g><g transform="translate(69.50,183.26)"><circle cx="8.6" cy="8.6" r="8.6" fill="#1E9C82" stroke="#FFF6DF" stroke-width="0.6"/><svg x="3.1" y="3.1" width="11" height="11" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></g><g transform="translate(35.95,141.20)"><circle cx="8.6" cy="8.6" r="8.6" fill="#BC8015" stroke="#FFF6DF" stroke-width="0.6"/><svg x="3.1" y="3.1" width="11" height="11" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></g><g transform="translate(47.93,88.74)"><circle cx="8.6" cy="8.6" r="8.6" fill="#4A9636" stroke="#FFF6DF" stroke-width="0.6"/><svg x="3.1" y="3.1" width="11" height="11" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></g><circle cx="105" cy="136" r="24" fill="none" stroke="#F2C55C" stroke-width="0.7" opacity=".8"/><circle cx="105" cy="136" r="19" fill="rgba(242,197,92,.12)" stroke="#F2C55C" stroke-width="0.4" stroke-dasharray="1.6 1.8"/><svg x="91" y="122" width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#F6D77E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 L29.4 17.4 L42 19 L33 27.8 L35.4 40.4 L24 34.2 L12.6 40.4 L15 27.8 L6 19 L18.6 17.4 Z" fill="rgba(246,215,126,.25)"/></svg></svg></div>
+<div class="cov-kicker">T E Y V A T &nbsp; F I N A L E &nbsp; T A B L E T O P</div>
+<div class="cov-t1">原神<span>：</span>七心归座</div>
+<div class="cov-t2">GENSHIN · SEVEN GNOSES ALIGN</div>
+<div class="cov-en">2–4 PLAYERS &nbsp;·&nbsp; 50–70 MIN &nbsp;·&nbsp; 12 ROUNDS &nbsp;·&nbsp; 12+</div>
+<div class="cov-meta"><span>策略</span><span>七国环线</span><span>元素反应</span><span>抢最后一击</span><span>12 轮终焉钟</span></div>
+<div class="cov-line">终焉钟只响 12 下。六枚神之心散落在提瓦特列国，<br>你是奉命而行的执行官——赶路、调息、挑战守卫、凑出元素反应，<br>把神之心送回至冬宫，成为终章的执行官之首。</div>
+<div class="cov-foot">非官方同人桌游 · 与米哈游及其关联公司无关 · 仅供个人打印与朋友娱乐，不得商用<br>PRINT &amp; PLAY · 14 PAGES A4 · v1.0 · 2027-01-02</div>
+<div class="pfoot"><span>原神：七心归座 · 提瓦特环线 · 打印即玩</span><span>01 / 14</span></div>
+</div>
+</div>
+<div class="pg ">
+<div class="phead"><b>打印指南 · 5 分钟讲规则</b><span>PRINT GUIDE & 5-MINUTE TEACH</span></div>
+<div class="lead">本页只用于讲解与布置，<b>不需要打印</b>（或打印 1 份放桌边备查）。所有规则细节见 README.md。</div>
+
+<div class="g2">
+  <div class="box">
+    <h3><i>1</i>打印清单（共 14 页 A4）</h3>
+    <table class="tb"><tr><th class="c">页码</th><th>内容</th><th>纸张</th><th>用途</th></tr><tr><td class="c"><b>P01</b></td><td>封面</td><td>—</td><td>—</td></tr><tr><td class="c"><b>P02</b></td><td>打印指南 + 5 分钟讲规则</td><td>普通纸</td><td>读一遍即可</td></tr><tr><td class="c"><b>P03</b></td><td>游戏版图（七国环线 + 反应表 + 终焉钟 + 讨伐记录轨）</td><td>普通纸 / 覆膜</td><td>1 张，桌面中央</td></tr><tr><td class="c"><b>P04</b></td><td>玩家板 ×4</td><td>卡纸 / 普通纸</td><td>每人 1 张</td></tr><tr><td class="c"><b>P05</b></td><td>速查卡 ×4</td><td>卡纸 / 普通纸</td><td>每人 1 张</td></tr><tr><td class="c"><b>P06–P09</b></td><td>角色卡 ×56（7 元素 × 8 张）</td><td>200g 卡纸</td><td>洗混成角色牌堆</td></tr><tr><td class="c"><b>P10</b></td><td>卡背 ×4（角色 / 战术 / 劫难 / 神之心）</td><td>卡纸</td><td>可选：双面打印或贴背</td></tr><tr><td class="c"><b>P11</b></td><td>战术卡 ×16（8 种 × 2 张）</td><td>200g 卡纸</td><td>洗混成战术牌堆</td></tr><tr><td class="c"><b>P12</b></td><td>劫难卡 ×12（潮汐 + 全局事件）</td><td>200g 卡纸</td><td>洗混成劫难牌堆</td></tr><tr><td class="c"><b>P13</b></td><td>神之心 ×6 + 冰之心 ×1</td><td>200g 卡纸</td><td>按国名放到版图上</td></tr><tr><td class="c"><b>P14</b></td><td>棋子 ×4 + 标记 ×13 + 计分单 ×2</td><td>卡纸</td><td>裁下备用</td></tr></table>
+    <p class="note" style="margin-top:1mm">卡牌尺寸：角色卡 44×62mm · 战术卡 44×60mm · 劫难卡 57×63mm · 神之心 Ø52mm · 玩家板 / 速查卡 91×128mm。P06–P09 每页 16 张（第 4 页 8 张 + 牌库说明），P11 一页 16 张，P12 一页 12 张。</p>
+  </div>
+  <div>
+    <div class="box">
+      <h3><i>2</i>5 分钟讲规则（照着念就能开局）</h3>
+      <ol>
+        <li><b>摆版图</b>：六国围成一圈，至冬宫在最上方中央；六枚神之心放对应国，冰之心放一边。</li>
+        <li><b>洗三副牌</b>：角色卡 56、战术卡 16、劫难卡 12，各成一堆背面朝上。</li>
+        <li><b>选本命</b>：从起始玩家开始轮流从七元素中选 1 种（不可重复），放到玩家板上。</li>
+        <li><b>发起始手牌</b>：每人 4 张角色卡 + 1 张战术卡；棋子都放至冬宫。</li>
+        <li><b>每轮第一步</b>：翻开 1 张劫难卡——上面写着本轮的<b>潮汐元素</b>和<b>劫难效果</b>，整轮有效。</li>
+        <li><b>你的回合</b>：2 个行动点，花在「移动 1 格 / 调息抽 2 张 / 挑战（每回合限 1 次）」。在至冬宫可以 0 行动点<b>呈献</b>携带的神之心。</li>
+        <li><b>挑战</b>：在当前国打出 1–3 张角色卡。每张有效攻击 = 牌面 +1（本命）+1（潮汐）；再选至多 1 个元素反应；加固定修正；扣守卫耐久。</li>
+        <li><b>抢心</b>：把守卫耐久打到 0 的人拿走神之心（携带中，不计分）；送回至冬宫呈献才计分。</li>
+        <li><b>终局</b>：12 张劫难卡翻完，或 6 枚神之心全部呈献。总分 = 神之心分 + 战功 ÷ 6 + 冰之心（+3）。</li>
+      </ol>
+    </div>
+    <div class="box" style="margin-top:2.4mm">
+      <h3><i>3</i>一句话记住怎么算伤害</h3>
+      <div class="callout"><b>有效攻击力</b> = 牌面 + 1（本命元素）+ 1（本轮潮汐元素）→ 选 1 个反应 → 加固定修正（烟熏鸡 +3 / 烈火、回响 +1 / 岩崩 −1 最低 1）→ 扣守卫剩余耐久。<br>实际扣掉多少耐久，就记多少<b>战功</b>（溢出不计）；每 6 点战功终局 = 1 分。</div>
+    </div>
+    <div class="box" style="margin-top:2.4mm">
+      <h3><i>4</i>3 人 / 4 人局别忘了：守卫耐久要加</h3>
+      <div class="callout">守卫耐久 = 版图基础值 + <b>8 ×（人数 − 2）</b>：2 人用基础值 8–13；3 人每国 +8（16–21）；4 人每国 +16（24–29）。版图底部的讨伐记录轨已把三档阈值用三种颜色标好，对照放标记即可，<b>不需要现场计算</b>。</div>
+    </div>
+  </div>
+</div>
+<div class="box" style="margin-top:2.4mm">
+  <h3><i>5</i>开局桌面布置示意</h3>
+  <table class="tb">
+    <tr><th style="width:20%">位置</th><th>放什么</th></tr>
+    <tr><td><b>桌子中央</b></td><td>版图（P03）。至冬宫朝自己，六国围成一圈；终焉钟标记放第 1 格；翻开的劫难卡放版图中央偏下的虚线框。</td></tr>
+    <tr><td><b>版图上方</b></td><td>角色牌堆、战术牌堆、劫难牌堆（背面朝上）；旁边留出角色弃牌堆与战术弃牌堆。</td></tr>
+    <tr><td><b>版图两侧</b></td><td>六枚神之心在各自国家格上；冰之心放在计分单旁备用。</td></tr>
+    <tr><td><b>每位玩家面前</b></td><td>玩家板 1 张 + 速查卡 1 张 + 棋子 1 枚（先放至冬宫）+ 战功标记 1 枚 + 本命元素标记 1 枚 + 初始 4 角色卡 1 战术卡。</td></tr>
+    <tr><td><b>公共区</b></td><td>先手标记、终焉钟标记、计分单 2 张（终局使用）、铅笔。</td></tr>
+  </table>
+</div>
+<div class="box" style="margin-top:2.4mm">
+  <h3><i>6</i>8 个术语（听到就懂）</h3>
+  <table class="tb">
+    <tr><th style="width:16%">术语</th><th>意思</th><th style="width:16%">术语</th><th>意思</th></tr>
+    <tr><td><b>本命元素</b></td><td>开局自选、全局不变的那 1 种元素；该元素的手牌 +1 攻击力</td><td><b>潮汐元素</b></td><td>本轮劫难卡左侧写的元素；本轮全体该元素手牌 +1 攻击力</td></tr>
+    <tr><td><b>战功</b></td><td>你造成的<b>实际</b>扣耐久数（溢出不记）；终局 ÷ 6 向下取整成分</td><td><b>呈献</b></td><td>在至冬宫 0 AP 交付携带的神之心，才真正计分并每枚抽 1 战术卡</td></tr>
+    <tr><td><b>携带中</b></td><td>已拿到手但还没呈献的神之心，<b>每枚 0 分</b>，被击败要弃牌</td><td><b>反应</b></td><td>一次挑战里用两张指定元素凑出的加成，至多 1 个、可选</td></tr>
+  </table>
+</div>
+<div class="box" style="margin-top:2.4mm">
+  <h3><i>7</i>轮次记录表（可复印 1 张放桌边，记录每轮发生了什么）</h3>
+  <table class="tb">
+    <tr><th class="c" style="width:9%">轮次</th><th style="width:15%">劫难卡 / 潮汐</th><th>谁拿了神之心（G0?）</th><th>谁呈献了（枚数 / 总分）</th><th style="width:12%">终焉钟</th></tr>
+    <tr><td class="c"><b>1</b></td><td></td><td></td><td></td><td class="c">1/12</td></tr><tr><td class="c"><b>2</b></td><td></td><td></td><td></td><td class="c">2/12</td></tr><tr><td class="c"><b>3</b></td><td></td><td></td><td></td><td class="c">3/12</td></tr><tr><td class="c"><b>4</b></td><td></td><td></td><td></td><td class="c">4/12</td></tr><tr><td class="c"><b>5</b></td><td></td><td></td><td></td><td class="c">5/12</td></tr><tr><td class="c"><b>6</b></td><td></td><td></td><td></td><td class="c">6/12</td></tr><tr><td class="c"><b>7</b></td><td></td><td></td><td></td><td class="c">7/12</td></tr><tr><td class="c"><b>8</b></td><td></td><td></td><td></td><td class="c">8/12</td></tr><tr><td class="c"><b>9</b></td><td></td><td></td><td></td><td class="c">9/12</td></tr><tr><td class="c"><b>10</b></td><td></td><td></td><td></td><td class="c">10/12</td></tr><tr><td class="c"><b>11</b></td><td></td><td></td><td></td><td class="c">11/12</td></tr><tr><td class="c"><b>12</b></td><td></td><td></td><td></td><td class="c">12/12</td></tr>
+  </table>
+</div>
+
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>02 / 14</span></div>
+</div>
+<div class="pg pg-board">
+<div class="phead"><b>游戏版图</b><span>GAME BOARD · A4 FULL PAGE</span></div>
+<div class="lead">打印 1 张放桌面中央（建议覆膜）。所有守卫耐久、神之心分值、反应表、终焉钟与讨伐记录轨都在这张版图上。</div>
+
+<div class="board">
+  <div class="bd-head">
+    <h2>原神<span>：</span>七心归座</h2>
+    <p>SEVEN GNOSES ALIGN · 提瓦特环线 · 2–4 名执行官 · 终焉钟 12 响</p>
+  </div>
+  <div class="bd-grid">
+    <div class="clockbox">
+      <div class="cb-h"><b>终焉钟 · 12 响</b><span>终焉钟标记每轮 +1</span></div>
+      <div class="clock-grid"><div class="ck">1</div><div class="ck">2</div><div class="ck">3</div><div class="ck">4</div><div class="ck">5</div><div class="ck">6</div><div class="ck">7</div><div class="ck">8</div><div class="ck">9</div><div class="ck">10</div><div class="ck">11</div><div class="ck last">12</div></div>
+      <div class="rnote" style="margin-top:.8mm;color:#B9C7E0">第 12 响结算完，或 6 枚神之心全部呈献 → 终局</div>
+    </div>
+    <div class="winter">
+      <div class="wico"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+      <div class="wtxt">
+        <b>至冬宫</b>
+        <span>起点 · 唯一交付点 · 无守卫（不能挑战）</span>
+        <em>相邻：<b>蒙德 · 纳塔</b>（环线：至冬—蒙德—璃月—稻妻—须弥—枫丹—纳塔—至冬）<br><b>呈献（0 AP）</b>：交付全部携带的神之心，每枚立刻抽 1 张战术卡</em>
+      </div>
+    </div>
+    <div class="scorebox">
+      <h4>终局计分</h4>
+      <p><b>① 神之心分</b>：已呈献神之心卡面分值（3 / 4 / 5）</p>
+      <p><b>② 战功分</b>：累计实际伤害 <b>÷ 6</b>，向下取整</p>
+      <p><b>③ 冰之心 +3</b>：呈献枚数最多者；平手 → 最后呈献更晚者 → 战功高者</p>
+      <p><i>未呈献的神之心 = 0 分</i> <small>· 携带中不计分</small></p>
+    </div>
+
+    <div class="ntile" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<span class="wm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></span>
+<div class="nt-h"><span class="el"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></span><b>纳塔</b><em>G06 · 3 分</em></div>
+<div class="nt-g">守卫：熔岩战魂</div>
+<div class="nt-hp"><span>耐久</span><b>9</b><span class="sep">/</span><b>17</b><span class="sep">/</span><b>25</b><i>2 · 3 · 4 人</i></div>
+<div class="nt-gno"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg> 神之心 3 分 · 距至冬 1 步</div>
+<div class="nt-adj">相邻：枫丹 · 至冬宫</div>
+</div>
+    <div class="reactbox">
+      <h4>元素反应总表 <span>每次挑战至多触发 1 个 · 同一对牌只触发 1 次</span></h4>
+      <table class="rtab"><tr><td class="nm">蒸发</td><td class="el">水 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">融化</td><td class="el">冰 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">超载</td><td class="el">火 + 雷</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">燃烧</td><td class="el">草 + 火</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">冻结</td><td class="el">水 + 冰</td><td class="ef">本次挑战伤害 +2；本次打出的其余角色卡每张 +1</td></tr><tr><td class="nm">感电</td><td class="el">水 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">绽放</td><td class="el">草 + 水</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">激化</td><td class="el">草 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">超导</td><td class="el">冰 + 雷</td><td class="ef">本次挑战伤害 +2，本回合可免费移动 1 格</td></tr><tr><td class="nm">扩散</td><td class="el">风 + 任意</td><td class="ef">本次挑战伤害 +1，本回合可免费移动 1 格</td></tr><tr><td class="nm">结晶</td><td class="el">岩 + 任意</td><td class="ef">本次挑战伤害 +1，抽 1 张角色卡</td></tr></table>
+      <div class="rnote">风 / 岩只能与「火 水 冰 雷 草」配对，<b>风 + 岩不反应</b>；风 + 风、岩 + 岩、同元素两两均无反应。反应是「可选」的。</div>
+    </div>
+    <div class="ntile" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<span class="wm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></span>
+<div class="nt-h"><span class="el"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></span><b>蒙德</b><em>G01 · 3 分</em></div>
+<div class="nt-g">守卫：风魔龙残影</div>
+<div class="nt-hp"><span>耐久</span><b>8</b><span class="sep">/</span><b>16</b><span class="sep">/</span><b>24</b><i>2 · 3 · 4 人</i></div>
+<div class="nt-gno"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg> 神之心 3 分 · 距至冬 1 步</div>
+<div class="nt-adj">相邻：至冬宫 · 璃月</div>
+</div>
+
+    <div class="ntile" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<span class="wm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></span>
+<div class="nt-h"><span class="el"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></span><b>枫丹</b><em>G05 · 4 分</em></div>
+<div class="nt-g">守卫：深水骑士</div>
+<div class="nt-hp"><span>耐久</span><b>11</b><span class="sep">/</span><b>19</b><span class="sep">/</span><b>27</b><i>2 · 3 · 4 人</i></div>
+<div class="nt-gno"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg> 神之心 4 分 · 距至冬 2 步</div>
+<div class="nt-adj">相邻：须弥 · 纳塔</div>
+</div>
+    <div class="ntile" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<span class="wm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></span>
+<div class="nt-h"><span class="el"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></span><b>璃月</b><em>G02 · 4 分</em></div>
+<div class="nt-g">守卫：若陀龙嗣</div>
+<div class="nt-hp"><span>耐久</span><b>10</b><span class="sep">/</span><b>18</b><span class="sep">/</span><b>26</b><i>2 · 3 · 4 人</i></div>
+<div class="nt-gno"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg> 神之心 4 分 · 距至冬 2 步</div>
+<div class="nt-adj">相邻：蒙德 · 稻妻</div>
+</div>
+
+    <div class="ntile" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<span class="wm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></span>
+<div class="nt-h"><span class="el"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></span><b>须弥</b><em>G04 · 5 分</em></div>
+<div class="nt-g">守卫：翠翎恐蕈</div>
+<div class="nt-hp"><span>耐久</span><b>13</b><span class="sep">/</span><b>21</b><span class="sep">/</span><b>29</b><i>2 · 3 · 4 人</i></div>
+<div class="nt-gno"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg> 神之心 5 分 · 距至冬 3 步</div>
+<div class="nt-adj">相邻：稻妻 · 枫丹</div>
+</div>
+    <div class="kalpabox">
+      <b>本轮劫难卡</b>
+      <span>把本轮翻开的劫难卡放在这里。卡面左侧的<b style="color:#F2D799">潮汐元素</b>本轮全体 +1；下方文字即本轮全局规则。</span>
+      <em>环线底边：稻妻 ↔ 须弥　|　劫难牌堆 12 张翻完即终局</em>
+    </div>
+    <div class="ntile" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<span class="wm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></span>
+<div class="nt-h"><span class="el"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></span><b>稻妻</b><em>G03 · 5 分</em></div>
+<div class="nt-g">守卫：雷音权现</div>
+<div class="nt-hp"><span>耐久</span><b>12</b><span class="sep">/</span><b>20</b><span class="sep">/</span><b>28</b><i>2 · 3 · 4 人</i></div>
+<div class="nt-gno"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg> 神之心 5 分 · 距至冬 3 步</div>
+<div class="nt-adj">相邻：璃月 · 须弥</div>
+</div>
+
+    <div class="trackbox">
+      <h4>讨伐记录轨（累计伤害 0–30） <span>任何玩家造成的伤害都在同一行推进；数字格 = 累计伤害，到达耐久即击败</span></h4>
+      <div class="trk-hdr"><span class="lk">守卫 · 耐久（2/3/4人）</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div><div class="trk"><div class="lab">蒙德<i>风魔龙残影 8/16/24</i></div><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell h2">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell h3">16</div><div class="cell">17</div><div class="cell">18</div><div class="cell">19</div><div class="cell">20</div><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell h4">24</div><div class="cell">25</div><div class="cell">26</div><div class="cell">27</div><div class="cell">28</div><div class="cell">29</div><div class="cell">30</div></div><div class="trk"><div class="lab">纳塔<i>熔岩战魂 9/17/25</i></div><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell h2">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell h3">17</div><div class="cell">18</div><div class="cell">19</div><div class="cell">20</div><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell h4">25</div><div class="cell">26</div><div class="cell">27</div><div class="cell">28</div><div class="cell">29</div><div class="cell">30</div></div><div class="trk"><div class="lab">璃月<i>若陀龙嗣 10/18/26</i></div><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell h2">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell h3">18</div><div class="cell">19</div><div class="cell">20</div><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell">25</div><div class="cell h4">26</div><div class="cell">27</div><div class="cell">28</div><div class="cell">29</div><div class="cell">30</div></div><div class="trk"><div class="lab">枫丹<i>深水骑士 11/19/27</i></div><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell h2">11</div><div class="cell">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell">18</div><div class="cell h3">19</div><div class="cell">20</div><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell">25</div><div class="cell">26</div><div class="cell h4">27</div><div class="cell">28</div><div class="cell">29</div><div class="cell">30</div></div><div class="trk"><div class="lab">稻妻<i>雷音权现 12/20/28</i></div><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell h2">12</div><div class="cell">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell">18</div><div class="cell">19</div><div class="cell h3">20</div><div class="cell">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell">25</div><div class="cell">26</div><div class="cell">27</div><div class="cell h4">28</div><div class="cell">29</div><div class="cell">30</div></div><div class="trk"><div class="lab">须弥<i>翠翎恐蕈 13/21/29</i></div><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div><div class="cell">5</div><div class="cell">6</div><div class="cell">7</div><div class="cell">8</div><div class="cell">9</div><div class="cell">10</div><div class="cell">11</div><div class="cell">12</div><div class="cell h2">13</div><div class="cell">14</div><div class="cell">15</div><div class="cell">16</div><div class="cell">17</div><div class="cell">18</div><div class="cell">19</div><div class="cell">20</div><div class="cell h3">21</div><div class="cell">22</div><div class="cell">23</div><div class="cell">24</div><div class="cell">25</div><div class="cell">26</div><div class="cell">27</div><div class="cell">28</div><div class="cell h4">29</div><div class="cell">30</div></div>
+      <div class="trk-legend">
+        <span><i style="background:#FDEFC4"></i>2 人耐久（基础）</span>
+        <span><i style="background:#FFE1C8"></i>3 人耐久（+8）</span>
+        <span><i style="background:#F6C9C0"></i>4 人耐久（+16）</span>
+        <span>· 击败守卫的那一次挑战由<b>最后一击者</b>拿走神之心（携带中）</span>
+      </div>
+    </div>
+  </div>
+  <div class="bd-tips">
+    <div class="bdt"><b>回合 2 行动点</b><span class="k">移动</span>1 AP / 格　<span class="k">调息</span>1 AP 抽 2 张　<span class="k">挑战</span>1 AP（每回合限 1 次）　<span class="k">呈献</span>0 AP（在至冬宫）　<span class="k">战术卡</span>每回合限 1 张</div>
+    <div class="bdt"><b>挑战结算</b>打出 1–3 张角色卡（至少 1 张）→ 每张有效攻击 = 牌面 + 1（本命）+ 1（潮汐）→ 选至多 1 个反应 → 加固定修正（烟熏鸡 +3 / 烈火、回响 +1 / 岩崩 −1 最低 1）→ 扣守卫剩余耐久（取小）→ 实际伤害 = 战功（溢出不记）</div>
+    <div class="bdt"><b>轮末与终局</b>轮末结算「水漫 / 地脉震荡」→ 先手标记左传 → 终焉钟 +1。12 张劫难卡翻完，或 6 枚神之心全部呈献（当前轮结束后）→ 终局计分。</div>
+  </div>
+</div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>03 / 14</span></div>
+</div>
+<div class="pg pg-pb">
+<div class="phead"><b>玩家板 ×4</b><span>PLAYER BOARDS · 4 PLAYERS</span></div>
+<div class="lead">每人 1 张（A / B / C / D 对应四色棋子）。把本命元素标记放在左上圆框里；神之心先放「携带区」，回至冬宫后移到「已呈献」。</div>
+<div class="grid22"><div class="pboard">
+<div class="pb-h"><b>执行官档案 · A</b><span>SEVEN GNOSES ALIGN</span></div>
+<div class="pb-row">
+  <div class="pb-bm"><b>本命元素</b><span>把选定的元素标记<br>放在这个圆里</span></div>
+  <div class="pb-info">
+    <div class="ttl">你的回合 · 2 行动点</div>
+    <ul>
+      <li><i>1</i><span><b>移动</b> 1 AP：沿环线走 1 格（至冬—蒙德—璃月—稻妻—须弥—枫丹—纳塔）</span></li>
+      <li><i>2</i><span><b>调息</b> 1 AP：抽 2 张角色卡</span></li>
+      <li><i>3</i><span><b>挑战</b> 1 AP：在当前国打 1–3 张角色卡；<b>每回合限 1 次</b></span></li>
+      <li><i>0</i><span><b>呈献</b> 0 AP：在至冬宫交付全部携带神之心，每枚抽 1 战术卡</span></li>
+      <li><i>0</i><span><b>战术卡</b>：每回合限 1 张；手牌上限 6（回合末检查）</span></li>
+    </ul>
+  </div>
+</div>
+<div class="pb-sec">
+  <div class="lab">携带中的神之心 <span>不计分 · 回至冬宫呈献才计分</span></div>
+  <div class="slots"><div class="slot carry">携带区</div><div class="slot carry">携带区</div></div>
+</div>
+<div class="pb-sec">
+  <div class="lab">已呈献神之心 <span>计分：卡面分值 3 / 4 / 5</span></div>
+  <div class="slots"><div class="slot score">3 分</div><div class="slot score">4 分</div><div class="slot score">5 分</div></div>
+</div>
+<div class="pb-merit">
+  <div class="lab" style="font-size:5.8pt;font-weight:900;color:#1E2A48;margin-bottom:.7mm;display:flex;justify-content:space-between"><span>战功轨（累计实际伤害 0–60）</span><span style="font-size:4.8pt;color:#8E8068;font-weight:700">每满 6 点 = 1 分</span></div>
+  <div class="merit-grid">
+    <div><b>6</b>1分</div><div><b>12</b>2分</div><div><b>18</b>3分</div><div><b>24</b>4分</div><div><b>30</b>5分</div>
+    <div><b>36</b>6分</div><div><b>42</b>7分</div><div><b>48</b>8分</div><div><b>54</b>9分</div><div><b>60</b>10分</div>
+  </div>
+  <div class="merit-note">实际扣掉多少守卫耐久就记多少战功（溢出伤害不计）；战功标记走到哪格，代表「满 6 的倍数」的分。余数写在计分单上。</div>
+</div>
+<div class="pb-foot">
+  <div><b>① 翻劫难</b>潮汐 + 事件</div>
+  <div><b>② 行动</b>2 AP</div>
+  <div><b>③ 轮末</b>水漫 / 震荡</div>
+  <div><b>④ 传先手</b>左传</div>
+  <div><b>⑤ 钟 +1</b>12 响终局</div>
+</div>
+</div><div class="pboard">
+<div class="pb-h"><b>执行官档案 · B</b><span>SEVEN GNOSES ALIGN</span></div>
+<div class="pb-row">
+  <div class="pb-bm"><b>本命元素</b><span>把选定的元素标记<br>放在这个圆里</span></div>
+  <div class="pb-info">
+    <div class="ttl">你的回合 · 2 行动点</div>
+    <ul>
+      <li><i>1</i><span><b>移动</b> 1 AP：沿环线走 1 格（至冬—蒙德—璃月—稻妻—须弥—枫丹—纳塔）</span></li>
+      <li><i>2</i><span><b>调息</b> 1 AP：抽 2 张角色卡</span></li>
+      <li><i>3</i><span><b>挑战</b> 1 AP：在当前国打 1–3 张角色卡；<b>每回合限 1 次</b></span></li>
+      <li><i>0</i><span><b>呈献</b> 0 AP：在至冬宫交付全部携带神之心，每枚抽 1 战术卡</span></li>
+      <li><i>0</i><span><b>战术卡</b>：每回合限 1 张；手牌上限 6（回合末检查）</span></li>
+    </ul>
+  </div>
+</div>
+<div class="pb-sec">
+  <div class="lab">携带中的神之心 <span>不计分 · 回至冬宫呈献才计分</span></div>
+  <div class="slots"><div class="slot carry">携带区</div><div class="slot carry">携带区</div></div>
+</div>
+<div class="pb-sec">
+  <div class="lab">已呈献神之心 <span>计分：卡面分值 3 / 4 / 5</span></div>
+  <div class="slots"><div class="slot score">3 分</div><div class="slot score">4 分</div><div class="slot score">5 分</div></div>
+</div>
+<div class="pb-merit">
+  <div class="lab" style="font-size:5.8pt;font-weight:900;color:#1E2A48;margin-bottom:.7mm;display:flex;justify-content:space-between"><span>战功轨（累计实际伤害 0–60）</span><span style="font-size:4.8pt;color:#8E8068;font-weight:700">每满 6 点 = 1 分</span></div>
+  <div class="merit-grid">
+    <div><b>6</b>1分</div><div><b>12</b>2分</div><div><b>18</b>3分</div><div><b>24</b>4分</div><div><b>30</b>5分</div>
+    <div><b>36</b>6分</div><div><b>42</b>7分</div><div><b>48</b>8分</div><div><b>54</b>9分</div><div><b>60</b>10分</div>
+  </div>
+  <div class="merit-note">实际扣掉多少守卫耐久就记多少战功（溢出伤害不计）；战功标记走到哪格，代表「满 6 的倍数」的分。余数写在计分单上。</div>
+</div>
+<div class="pb-foot">
+  <div><b>① 翻劫难</b>潮汐 + 事件</div>
+  <div><b>② 行动</b>2 AP</div>
+  <div><b>③ 轮末</b>水漫 / 震荡</div>
+  <div><b>④ 传先手</b>左传</div>
+  <div><b>⑤ 钟 +1</b>12 响终局</div>
+</div>
+</div><div class="pboard">
+<div class="pb-h"><b>执行官档案 · C</b><span>SEVEN GNOSES ALIGN</span></div>
+<div class="pb-row">
+  <div class="pb-bm"><b>本命元素</b><span>把选定的元素标记<br>放在这个圆里</span></div>
+  <div class="pb-info">
+    <div class="ttl">你的回合 · 2 行动点</div>
+    <ul>
+      <li><i>1</i><span><b>移动</b> 1 AP：沿环线走 1 格（至冬—蒙德—璃月—稻妻—须弥—枫丹—纳塔）</span></li>
+      <li><i>2</i><span><b>调息</b> 1 AP：抽 2 张角色卡</span></li>
+      <li><i>3</i><span><b>挑战</b> 1 AP：在当前国打 1–3 张角色卡；<b>每回合限 1 次</b></span></li>
+      <li><i>0</i><span><b>呈献</b> 0 AP：在至冬宫交付全部携带神之心，每枚抽 1 战术卡</span></li>
+      <li><i>0</i><span><b>战术卡</b>：每回合限 1 张；手牌上限 6（回合末检查）</span></li>
+    </ul>
+  </div>
+</div>
+<div class="pb-sec">
+  <div class="lab">携带中的神之心 <span>不计分 · 回至冬宫呈献才计分</span></div>
+  <div class="slots"><div class="slot carry">携带区</div><div class="slot carry">携带区</div></div>
+</div>
+<div class="pb-sec">
+  <div class="lab">已呈献神之心 <span>计分：卡面分值 3 / 4 / 5</span></div>
+  <div class="slots"><div class="slot score">3 分</div><div class="slot score">4 分</div><div class="slot score">5 分</div></div>
+</div>
+<div class="pb-merit">
+  <div class="lab" style="font-size:5.8pt;font-weight:900;color:#1E2A48;margin-bottom:.7mm;display:flex;justify-content:space-between"><span>战功轨（累计实际伤害 0–60）</span><span style="font-size:4.8pt;color:#8E8068;font-weight:700">每满 6 点 = 1 分</span></div>
+  <div class="merit-grid">
+    <div><b>6</b>1分</div><div><b>12</b>2分</div><div><b>18</b>3分</div><div><b>24</b>4分</div><div><b>30</b>5分</div>
+    <div><b>36</b>6分</div><div><b>42</b>7分</div><div><b>48</b>8分</div><div><b>54</b>9分</div><div><b>60</b>10分</div>
+  </div>
+  <div class="merit-note">实际扣掉多少守卫耐久就记多少战功（溢出伤害不计）；战功标记走到哪格，代表「满 6 的倍数」的分。余数写在计分单上。</div>
+</div>
+<div class="pb-foot">
+  <div><b>① 翻劫难</b>潮汐 + 事件</div>
+  <div><b>② 行动</b>2 AP</div>
+  <div><b>③ 轮末</b>水漫 / 震荡</div>
+  <div><b>④ 传先手</b>左传</div>
+  <div><b>⑤ 钟 +1</b>12 响终局</div>
+</div>
+</div><div class="pboard">
+<div class="pb-h"><b>执行官档案 · D</b><span>SEVEN GNOSES ALIGN</span></div>
+<div class="pb-row">
+  <div class="pb-bm"><b>本命元素</b><span>把选定的元素标记<br>放在这个圆里</span></div>
+  <div class="pb-info">
+    <div class="ttl">你的回合 · 2 行动点</div>
+    <ul>
+      <li><i>1</i><span><b>移动</b> 1 AP：沿环线走 1 格（至冬—蒙德—璃月—稻妻—须弥—枫丹—纳塔）</span></li>
+      <li><i>2</i><span><b>调息</b> 1 AP：抽 2 张角色卡</span></li>
+      <li><i>3</i><span><b>挑战</b> 1 AP：在当前国打 1–3 张角色卡；<b>每回合限 1 次</b></span></li>
+      <li><i>0</i><span><b>呈献</b> 0 AP：在至冬宫交付全部携带神之心，每枚抽 1 战术卡</span></li>
+      <li><i>0</i><span><b>战术卡</b>：每回合限 1 张；手牌上限 6（回合末检查）</span></li>
+    </ul>
+  </div>
+</div>
+<div class="pb-sec">
+  <div class="lab">携带中的神之心 <span>不计分 · 回至冬宫呈献才计分</span></div>
+  <div class="slots"><div class="slot carry">携带区</div><div class="slot carry">携带区</div></div>
+</div>
+<div class="pb-sec">
+  <div class="lab">已呈献神之心 <span>计分：卡面分值 3 / 4 / 5</span></div>
+  <div class="slots"><div class="slot score">3 分</div><div class="slot score">4 分</div><div class="slot score">5 分</div></div>
+</div>
+<div class="pb-merit">
+  <div class="lab" style="font-size:5.8pt;font-weight:900;color:#1E2A48;margin-bottom:.7mm;display:flex;justify-content:space-between"><span>战功轨（累计实际伤害 0–60）</span><span style="font-size:4.8pt;color:#8E8068;font-weight:700">每满 6 点 = 1 分</span></div>
+  <div class="merit-grid">
+    <div><b>6</b>1分</div><div><b>12</b>2分</div><div><b>18</b>3分</div><div><b>24</b>4分</div><div><b>30</b>5分</div>
+    <div><b>36</b>6分</div><div><b>42</b>7分</div><div><b>48</b>8分</div><div><b>54</b>9分</div><div><b>60</b>10分</div>
+  </div>
+  <div class="merit-note">实际扣掉多少守卫耐久就记多少战功（溢出伤害不计）；战功标记走到哪格，代表「满 6 的倍数」的分。余数写在计分单上。</div>
+</div>
+<div class="pb-foot">
+  <div><b>① 翻劫难</b>潮汐 + 事件</div>
+  <div><b>② 行动</b>2 AP</div>
+  <div><b>③ 轮末</b>水漫 / 震荡</div>
+  <div><b>④ 传先手</b>左传</div>
+  <div><b>⑤ 钟 +1</b>12 响终局</div>
+</div>
+</div></div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>04 / 14</span></div>
+</div>
+<div class="pg pg-qs">
+<div class="phead"><b>速查卡 ×4</b><span>CHEAT SHEETS · 4 PLAYERS</span></div>
+<div class="lead">每人 1 张放在手边。上半是回合与挑战，下半是 11 条元素反应与计分公式；劫难卡的具体文字直接看翻开的卡面。</div>
+<div class="grid22"><div class="qsheet">
+<div class="qs-h"><b>提瓦特行动速查</b><span>QUICK REFERENCE</span></div>
+<div class="qs-sec">
+  <h5>回合流程（12 轮）</h5>
+  <div class="qs-p"><span class="num">1</span>翻 1 张劫难卡：本轮潮汐元素 + 劫难效果　<span class="num">2</span>从先手起每人 1 回合（2 AP）　<span class="num">3</span>轮末结算（水漫弃牌 / 震荡回 1）　<span class="num">4</span>先手左传　<span class="num">5</span>终焉钟 +1；12 响或 6 心全部呈献 → 终局</div>
+</div>
+<div class="qs-sec">
+  <h5>你的回合 · 2 行动点</h5>
+  <table class="qs-t">
+    <tr><td>移动</td><td colspan="2">1 AP：沿环线走 1 格（每格都要停下）</td></tr>
+    <tr><td>调息</td><td colspan="2">1 AP：抽 2 张角色卡（手牌上限 6，回合末检查）</td></tr>
+    <tr><td>挑战</td><td colspan="2">1 AP：在当前国打 1–3 张角色卡；<b>每回合限 1 次</b></td></tr>
+    <tr><td>呈献</td><td colspan="2">0 AP（在至冬宫）：交付全部携带神之心，每枚抽 1 张战术卡</td></tr>
+    <tr><td>战术</td><td colspan="2">0 AP：每回合限 1 张；战术卡无手牌上限</td></tr>
+  </table>
+</div>
+<div class="qs-sec">
+  <h5>挑战七步</h5>
+  <div class="qs-p"><b>①</b> 打 1–3 张角色卡 → <b>②</b> 每张有效攻击 = 牌面 +1（本命）+1（潮汐）→ <b>③</b> 选至多 1 个反应 → <b>④</b> 加固定修正（烟熏鸡 +3 / 烈火、回响 +1 / 岩崩 −1 最低 1）→ <b>⑤</b> 扣守卫剩余耐久（取小）→ <b>⑥</b> 实际伤害 = 战功（溢出不记）→ <b>⑦</b> 耐久归零者拿走神之心（携带中）；抽牌 / 免费移动立刻结算。</div>
+</div>
+<div class="qs-sec">
+  <h5>元素反应速查（11 种 · 每次挑战至多 1 个）</h5>
+  <table class="qs-t"><tr><td class="nm">蒸发</td><td class="el">水 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">融化</td><td class="el">冰 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">超载</td><td class="el">火 + 雷</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">燃烧</td><td class="el">草 + 火</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">冻结</td><td class="el">水 + 冰</td><td class="ef">本次挑战伤害 +2；本次打出的其余角色卡每张 +1</td></tr><tr><td class="nm">感电</td><td class="el">水 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">绽放</td><td class="el">草 + 水</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">激化</td><td class="el">草 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">超导</td><td class="el">冰 + 雷</td><td class="ef">本次挑战伤害 +2，本回合可免费移动 1 格</td></tr><tr><td class="nm">扩散</td><td class="el">风 + 任意</td><td class="ef">本次挑战伤害 +1，本回合可免费移动 1 格</td></tr><tr><td class="nm">结晶</td><td class="el">岩 + 任意</td><td class="ef">本次挑战伤害 +1，抽 1 张角色卡</td></tr></table>
+  <div class="qs-p" style="font-size:4.9pt;color:#7C6E58;margin-top:.4mm">风 / 岩只与「火 水 冰 雷 草」配对；风 + 岩不反应；风 + 风、岩 + 岩、同元素两两无反应。</div>
+</div>
+<div class="qs-sec">
+  <h5>终局计分</h5>
+  <div class="qs-form">总分 = <b>已呈献神之心</b>（3/4/5）+ <b>战功 ÷ 6</b>（向下取整）+ <b>冰之心 +3</b><br><i>冰之心</i>：呈献枚数最多者；平手 → 最后呈献更晚者 → 战功高者 → 并列。未呈献神之心 = 0 分。</div>
+</div>
+</div><div class="qsheet">
+<div class="qs-h"><b>提瓦特行动速查</b><span>QUICK REFERENCE</span></div>
+<div class="qs-sec">
+  <h5>回合流程（12 轮）</h5>
+  <div class="qs-p"><span class="num">1</span>翻 1 张劫难卡：本轮潮汐元素 + 劫难效果　<span class="num">2</span>从先手起每人 1 回合（2 AP）　<span class="num">3</span>轮末结算（水漫弃牌 / 震荡回 1）　<span class="num">4</span>先手左传　<span class="num">5</span>终焉钟 +1；12 响或 6 心全部呈献 → 终局</div>
+</div>
+<div class="qs-sec">
+  <h5>你的回合 · 2 行动点</h5>
+  <table class="qs-t">
+    <tr><td>移动</td><td colspan="2">1 AP：沿环线走 1 格（每格都要停下）</td></tr>
+    <tr><td>调息</td><td colspan="2">1 AP：抽 2 张角色卡（手牌上限 6，回合末检查）</td></tr>
+    <tr><td>挑战</td><td colspan="2">1 AP：在当前国打 1–3 张角色卡；<b>每回合限 1 次</b></td></tr>
+    <tr><td>呈献</td><td colspan="2">0 AP（在至冬宫）：交付全部携带神之心，每枚抽 1 张战术卡</td></tr>
+    <tr><td>战术</td><td colspan="2">0 AP：每回合限 1 张；战术卡无手牌上限</td></tr>
+  </table>
+</div>
+<div class="qs-sec">
+  <h5>挑战七步</h5>
+  <div class="qs-p"><b>①</b> 打 1–3 张角色卡 → <b>②</b> 每张有效攻击 = 牌面 +1（本命）+1（潮汐）→ <b>③</b> 选至多 1 个反应 → <b>④</b> 加固定修正（烟熏鸡 +3 / 烈火、回响 +1 / 岩崩 −1 最低 1）→ <b>⑤</b> 扣守卫剩余耐久（取小）→ <b>⑥</b> 实际伤害 = 战功（溢出不记）→ <b>⑦</b> 耐久归零者拿走神之心（携带中）；抽牌 / 免费移动立刻结算。</div>
+</div>
+<div class="qs-sec">
+  <h5>元素反应速查（11 种 · 每次挑战至多 1 个）</h5>
+  <table class="qs-t"><tr><td class="nm">蒸发</td><td class="el">水 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">融化</td><td class="el">冰 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">超载</td><td class="el">火 + 雷</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">燃烧</td><td class="el">草 + 火</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">冻结</td><td class="el">水 + 冰</td><td class="ef">本次挑战伤害 +2；本次打出的其余角色卡每张 +1</td></tr><tr><td class="nm">感电</td><td class="el">水 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">绽放</td><td class="el">草 + 水</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">激化</td><td class="el">草 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">超导</td><td class="el">冰 + 雷</td><td class="ef">本次挑战伤害 +2，本回合可免费移动 1 格</td></tr><tr><td class="nm">扩散</td><td class="el">风 + 任意</td><td class="ef">本次挑战伤害 +1，本回合可免费移动 1 格</td></tr><tr><td class="nm">结晶</td><td class="el">岩 + 任意</td><td class="ef">本次挑战伤害 +1，抽 1 张角色卡</td></tr></table>
+  <div class="qs-p" style="font-size:4.9pt;color:#7C6E58;margin-top:.4mm">风 / 岩只与「火 水 冰 雷 草」配对；风 + 岩不反应；风 + 风、岩 + 岩、同元素两两无反应。</div>
+</div>
+<div class="qs-sec">
+  <h5>终局计分</h5>
+  <div class="qs-form">总分 = <b>已呈献神之心</b>（3/4/5）+ <b>战功 ÷ 6</b>（向下取整）+ <b>冰之心 +3</b><br><i>冰之心</i>：呈献枚数最多者；平手 → 最后呈献更晚者 → 战功高者 → 并列。未呈献神之心 = 0 分。</div>
+</div>
+</div><div class="qsheet">
+<div class="qs-h"><b>提瓦特行动速查</b><span>QUICK REFERENCE</span></div>
+<div class="qs-sec">
+  <h5>回合流程（12 轮）</h5>
+  <div class="qs-p"><span class="num">1</span>翻 1 张劫难卡：本轮潮汐元素 + 劫难效果　<span class="num">2</span>从先手起每人 1 回合（2 AP）　<span class="num">3</span>轮末结算（水漫弃牌 / 震荡回 1）　<span class="num">4</span>先手左传　<span class="num">5</span>终焉钟 +1；12 响或 6 心全部呈献 → 终局</div>
+</div>
+<div class="qs-sec">
+  <h5>你的回合 · 2 行动点</h5>
+  <table class="qs-t">
+    <tr><td>移动</td><td colspan="2">1 AP：沿环线走 1 格（每格都要停下）</td></tr>
+    <tr><td>调息</td><td colspan="2">1 AP：抽 2 张角色卡（手牌上限 6，回合末检查）</td></tr>
+    <tr><td>挑战</td><td colspan="2">1 AP：在当前国打 1–3 张角色卡；<b>每回合限 1 次</b></td></tr>
+    <tr><td>呈献</td><td colspan="2">0 AP（在至冬宫）：交付全部携带神之心，每枚抽 1 张战术卡</td></tr>
+    <tr><td>战术</td><td colspan="2">0 AP：每回合限 1 张；战术卡无手牌上限</td></tr>
+  </table>
+</div>
+<div class="qs-sec">
+  <h5>挑战七步</h5>
+  <div class="qs-p"><b>①</b> 打 1–3 张角色卡 → <b>②</b> 每张有效攻击 = 牌面 +1（本命）+1（潮汐）→ <b>③</b> 选至多 1 个反应 → <b>④</b> 加固定修正（烟熏鸡 +3 / 烈火、回响 +1 / 岩崩 −1 最低 1）→ <b>⑤</b> 扣守卫剩余耐久（取小）→ <b>⑥</b> 实际伤害 = 战功（溢出不记）→ <b>⑦</b> 耐久归零者拿走神之心（携带中）；抽牌 / 免费移动立刻结算。</div>
+</div>
+<div class="qs-sec">
+  <h5>元素反应速查（11 种 · 每次挑战至多 1 个）</h5>
+  <table class="qs-t"><tr><td class="nm">蒸发</td><td class="el">水 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">融化</td><td class="el">冰 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">超载</td><td class="el">火 + 雷</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">燃烧</td><td class="el">草 + 火</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">冻结</td><td class="el">水 + 冰</td><td class="ef">本次挑战伤害 +2；本次打出的其余角色卡每张 +1</td></tr><tr><td class="nm">感电</td><td class="el">水 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">绽放</td><td class="el">草 + 水</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">激化</td><td class="el">草 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">超导</td><td class="el">冰 + 雷</td><td class="ef">本次挑战伤害 +2，本回合可免费移动 1 格</td></tr><tr><td class="nm">扩散</td><td class="el">风 + 任意</td><td class="ef">本次挑战伤害 +1，本回合可免费移动 1 格</td></tr><tr><td class="nm">结晶</td><td class="el">岩 + 任意</td><td class="ef">本次挑战伤害 +1，抽 1 张角色卡</td></tr></table>
+  <div class="qs-p" style="font-size:4.9pt;color:#7C6E58;margin-top:.4mm">风 / 岩只与「火 水 冰 雷 草」配对；风 + 岩不反应；风 + 风、岩 + 岩、同元素两两无反应。</div>
+</div>
+<div class="qs-sec">
+  <h5>终局计分</h5>
+  <div class="qs-form">总分 = <b>已呈献神之心</b>（3/4/5）+ <b>战功 ÷ 6</b>（向下取整）+ <b>冰之心 +3</b><br><i>冰之心</i>：呈献枚数最多者；平手 → 最后呈献更晚者 → 战功高者 → 并列。未呈献神之心 = 0 分。</div>
+</div>
+</div><div class="qsheet">
+<div class="qs-h"><b>提瓦特行动速查</b><span>QUICK REFERENCE</span></div>
+<div class="qs-sec">
+  <h5>回合流程（12 轮）</h5>
+  <div class="qs-p"><span class="num">1</span>翻 1 张劫难卡：本轮潮汐元素 + 劫难效果　<span class="num">2</span>从先手起每人 1 回合（2 AP）　<span class="num">3</span>轮末结算（水漫弃牌 / 震荡回 1）　<span class="num">4</span>先手左传　<span class="num">5</span>终焉钟 +1；12 响或 6 心全部呈献 → 终局</div>
+</div>
+<div class="qs-sec">
+  <h5>你的回合 · 2 行动点</h5>
+  <table class="qs-t">
+    <tr><td>移动</td><td colspan="2">1 AP：沿环线走 1 格（每格都要停下）</td></tr>
+    <tr><td>调息</td><td colspan="2">1 AP：抽 2 张角色卡（手牌上限 6，回合末检查）</td></tr>
+    <tr><td>挑战</td><td colspan="2">1 AP：在当前国打 1–3 张角色卡；<b>每回合限 1 次</b></td></tr>
+    <tr><td>呈献</td><td colspan="2">0 AP（在至冬宫）：交付全部携带神之心，每枚抽 1 张战术卡</td></tr>
+    <tr><td>战术</td><td colspan="2">0 AP：每回合限 1 张；战术卡无手牌上限</td></tr>
+  </table>
+</div>
+<div class="qs-sec">
+  <h5>挑战七步</h5>
+  <div class="qs-p"><b>①</b> 打 1–3 张角色卡 → <b>②</b> 每张有效攻击 = 牌面 +1（本命）+1（潮汐）→ <b>③</b> 选至多 1 个反应 → <b>④</b> 加固定修正（烟熏鸡 +3 / 烈火、回响 +1 / 岩崩 −1 最低 1）→ <b>⑤</b> 扣守卫剩余耐久（取小）→ <b>⑥</b> 实际伤害 = 战功（溢出不记）→ <b>⑦</b> 耐久归零者拿走神之心（携带中）；抽牌 / 免费移动立刻结算。</div>
+</div>
+<div class="qs-sec">
+  <h5>元素反应速查（11 种 · 每次挑战至多 1 个）</h5>
+  <table class="qs-t"><tr><td class="nm">蒸发</td><td class="el">水 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">融化</td><td class="el">冰 + 火</td><td class="ef">这两张角色卡的有效攻击力 ×2</td></tr><tr><td class="nm">超载</td><td class="el">火 + 雷</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">燃烧</td><td class="el">草 + 火</td><td class="ef">本次挑战伤害 +3</td></tr><tr><td class="nm">冻结</td><td class="el">水 + 冰</td><td class="ef">本次挑战伤害 +2；本次打出的其余角色卡每张 +1</td></tr><tr><td class="nm">感电</td><td class="el">水 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">绽放</td><td class="el">草 + 水</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">激化</td><td class="el">草 + 雷</td><td class="ef">本次挑战伤害 +2，抽 1 张角色卡</td></tr><tr><td class="nm">超导</td><td class="el">冰 + 雷</td><td class="ef">本次挑战伤害 +2，本回合可免费移动 1 格</td></tr><tr><td class="nm">扩散</td><td class="el">风 + 任意</td><td class="ef">本次挑战伤害 +1，本回合可免费移动 1 格</td></tr><tr><td class="nm">结晶</td><td class="el">岩 + 任意</td><td class="ef">本次挑战伤害 +1，抽 1 张角色卡</td></tr></table>
+  <div class="qs-p" style="font-size:4.9pt;color:#7C6E58;margin-top:.4mm">风 / 岩只与「火 水 冰 雷 草」配对；风 + 岩不反应；风 + 风、岩 + 岩、同元素两两无反应。</div>
+</div>
+<div class="qs-sec">
+  <h5>终局计分</h5>
+  <div class="qs-form">总分 = <b>已呈献神之心</b>（3/4/5）+ <b>战功 ÷ 6</b>（向下取整）+ <b>冰之心 +3</b><br><i>冰之心</i>：呈献枚数最多者；平手 → 最后呈献更晚者 → 战功高者 → 并列。未呈献神之心 = 0 分。</div>
+</div>
+</div></div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>05 / 14</span></div>
+</div>
+<div class="pg pg-cards">
+<div class="phead"><b>角色卡（资源卡）</b><span>CHARACTER CARDS · C01–C16</span></div>
+<div class="lead">每张牌：左上为编号，右上为「元素 · 角色卡」，中间大数字是牌面攻击力。有效攻击力 = 牌面 + 1（本命）+ 1（本轮潮汐）。</div>
+<div class="cgrid4"><div class="card char" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<div class="ct"><span class="cno">C01</span><span class="cset">火 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">火 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<div class="ct"><span class="cno">C02</span><span class="cset">火 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">火 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<div class="ct"><span class="cno">C03</span><span class="cset">火 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">火 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<div class="ct"><span class="cno">C04</span><span class="cset">火 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">火 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<div class="ct"><span class="cno">C05</span><span class="cset">火 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">火 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<div class="ct"><span class="cno">C06</span><span class="cset">火 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">火 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<div class="ct"><span class="cno">C07</span><span class="cset">火 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">火 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<div class="ct"><span class="cno">C08</span><span class="cset">火 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">火 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<div class="ct"><span class="cno">C09</span><span class="cset">水 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">水 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<div class="ct"><span class="cno">C10</span><span class="cset">水 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">水 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<div class="ct"><span class="cno">C11</span><span class="cset">水 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">水 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<div class="ct"><span class="cno">C12</span><span class="cset">水 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">水 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<div class="ct"><span class="cno">C13</span><span class="cset">水 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">水 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<div class="ct"><span class="cno">C14</span><span class="cset">水 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">水 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<div class="ct"><span class="cno">C15</span><span class="cset">水 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">水 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<div class="ct"><span class="cno">C16</span><span class="cset">水 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">水 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div></div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>06 / 14</span></div>
+</div>
+<div class="pg pg-cards">
+<div class="phead"><b>角色卡（资源卡）</b><span>CHARACTER CARDS · C17–C32</span></div>
+<div class="lead">每张牌：左上为编号，右上为「元素 · 角色卡」，中间大数字是牌面攻击力。有效攻击力 = 牌面 + 1（本命）+ 1（本轮潮汐）。</div>
+<div class="cgrid4"><div class="card char" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA">
+<div class="ct"><span class="cno">C17</span><span class="cset">冰 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">冰 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA">
+<div class="ct"><span class="cno">C18</span><span class="cset">冰 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">冰 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA">
+<div class="ct"><span class="cno">C19</span><span class="cset">冰 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">冰 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA">
+<div class="ct"><span class="cno">C20</span><span class="cset">冰 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">冰 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA">
+<div class="ct"><span class="cno">C21</span><span class="cset">冰 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">冰 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA">
+<div class="ct"><span class="cno">C22</span><span class="cset">冰 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">冰 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA">
+<div class="ct"><span class="cno">C23</span><span class="cset">冰 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">冰 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA">
+<div class="ct"><span class="cno">C24</span><span class="cset">冰 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">冰 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<div class="ct"><span class="cno">C25</span><span class="cset">雷 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">雷 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<div class="ct"><span class="cno">C26</span><span class="cset">雷 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">雷 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<div class="ct"><span class="cno">C27</span><span class="cset">雷 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">雷 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<div class="ct"><span class="cno">C28</span><span class="cset">雷 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">雷 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<div class="ct"><span class="cno">C29</span><span class="cset">雷 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">雷 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<div class="ct"><span class="cno">C30</span><span class="cset">雷 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">雷 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<div class="ct"><span class="cno">C31</span><span class="cset">雷 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">雷 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<div class="ct"><span class="cno">C32</span><span class="cset">雷 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">雷 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div></div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>07 / 14</span></div>
+</div>
+<div class="pg pg-cards">
+<div class="phead"><b>角色卡（资源卡）</b><span>CHARACTER CARDS · C33–C48</span></div>
+<div class="lead">每张牌：左上为编号，右上为「元素 · 角色卡」，中间大数字是牌面攻击力。有效攻击力 = 牌面 + 1（本命）+ 1（本轮潮汐）。</div>
+<div class="cgrid4"><div class="card char" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<div class="ct"><span class="cno">C33</span><span class="cset">风 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">风 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<div class="ct"><span class="cno">C34</span><span class="cset">风 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">风 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<div class="ct"><span class="cno">C35</span><span class="cset">风 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">风 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<div class="ct"><span class="cno">C36</span><span class="cset">风 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">风 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<div class="ct"><span class="cno">C37</span><span class="cset">风 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">风 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<div class="ct"><span class="cno">C38</span><span class="cset">风 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">风 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<div class="ct"><span class="cno">C39</span><span class="cset">风 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">风 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<div class="ct"><span class="cno">C40</span><span class="cset">风 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">风 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<div class="ct"><span class="cno">C41</span><span class="cset">岩 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">岩 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<div class="ct"><span class="cno">C42</span><span class="cset">岩 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">岩 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<div class="ct"><span class="cno">C43</span><span class="cset">岩 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">岩 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<div class="ct"><span class="cno">C44</span><span class="cset">岩 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">岩 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<div class="ct"><span class="cno">C45</span><span class="cset">岩 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">岩 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<div class="ct"><span class="cno">C46</span><span class="cset">岩 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">岩 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<div class="ct"><span class="cno">C47</span><span class="cset">岩 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">岩 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<div class="ct"><span class="cno">C48</span><span class="cset">岩 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">岩 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div></div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>08 / 14</span></div>
+</div>
+<div class="pg pg-cards">
+<div class="phead"><b>角色卡（资源卡）</b><span>CHARACTER CARDS · C49–C56 + DECK INFO</span></div>
+<div class="lead">最后 8 张草元素角色卡 + 牌库一览。裁切后把 C01–C56 洗混成一堆作为角色牌堆。</div>
+<div class="cgrid4"><div class="card char" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<div class="ct"><span class="cno">C49</span><span class="cset">草 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">草 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<div class="ct"><span class="cno">C50</span><span class="cset">草 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">草 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<div class="ct"><span class="cno">C51</span><span class="cset">草 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="cval"><b>1</b><i>攻击力</i></div>
+<div class="cname">草 · 攻 1</div>
+<div class="cfoot">牌面 <b>1</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<div class="ct"><span class="cno">C52</span><span class="cset">草 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">草 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<div class="ct"><span class="cno">C53</span><span class="cset">草 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">草 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<div class="ct"><span class="cno">C54</span><span class="cset">草 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="cval"><b>2</b><i>攻击力</i></div>
+<div class="cname">草 · 攻 2</div>
+<div class="cfoot">牌面 <b>2</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<div class="ct"><span class="cno">C55</span><span class="cset">草 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">草 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div><div class="card char" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<div class="ct"><span class="cno">C56</span><span class="cset">草 · 角色卡</span></div>
+<div class="cart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="cval"><b>3</b><i>攻击力</i></div>
+<div class="cname">草 · 攻 3</div>
+<div class="cfoot">牌面 <b>3</b> · 本命 / 潮汐各 +1</div>
+</div></div><div style="margin-top:3mm"><div class="box" style="padding:2.4mm 2.8mm">
+<h3><i>i</i>角色牌库 · 56 张一览</h3>
+<table class="tb">
+<tr><th>元素</th><th class="c">攻 1</th><th class="c">攻 2</th><th class="c">攻 3</th><th class="c">小计</th><th>编号</th></tr>
+<tr><td><b>🔥 火</b></td><td class="c">3</td><td class="c">3</td><td class="c">2</td><td class="c">8</td><td>C01–C08</td></tr>
+<tr><td><b>💧 水</b></td><td class="c">3</td><td class="c">3</td><td class="c">2</td><td class="c">8</td><td>C09–C16</td></tr>
+<tr><td><b>❄️ 冰</b></td><td class="c">3</td><td class="c">3</td><td class="c">2</td><td class="c">8</td><td>C17–C24</td></tr>
+<tr><td><b>⚡ 雷</b></td><td class="c">3</td><td class="c">3</td><td class="c">2</td><td class="c">8</td><td>C25–C32</td></tr>
+<tr><td><b>🌪️ 风</b></td><td class="c">3</td><td class="c">3</td><td class="c">2</td><td class="c">8</td><td>C33–C40</td></tr>
+<tr><td><b>🪨 岩</b></td><td class="c">3</td><td class="c">3</td><td class="c">2</td><td class="c">8</td><td>C41–C48</td></tr>
+<tr><td><b>🌿 草</b></td><td class="c">3</td><td class="c">3</td><td class="c">2</td><td class="c">8</td><td>C49–C56</td></tr>
+<tr><td colspan="4"><b>合计</b></td><td class="c"><b>56</b></td><td>—</td></tr>
+</table>
+<p style="margin-top:1.4mm;font-size:6pt;line-height:1.6;color:#44506C">
+<b>开局</b>：每人抽 4 张。<b>调息</b>（1 AP）：抽 2 张。<b>回合末</b>：手牌超过 6 张弃到 6 张。<br>
+<b>弃牌 / 洗回</b>：打出的角色卡进弃牌堆；牌堆抽空时把弃牌堆洗混作为新牌堆。<br>
+<b>提示</b>：风、岩是万能搭子（扩散 / 结晶，可配任意元素）；火、水、冰、雷、草之间有多组强力反应，留好对子。</p>
+</div>
+<div class="box" style="margin-top:2.6mm;padding:2.4mm 2.8mm">
+<h3><i>ii</i>开局 4 张手牌怎么打 · 3 个例子（假设本命=火、本轮潮汐=水）</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.4mm">
+  <div class="callout"><b>例 1：两组对子，先看面板</b><br>手牌 火2 火1 水2 冰3。对同国守卫打「火2 + 水2」→ 火2 = 2+1（本命）= 3，水2 = 2+1（潮汐）= 3，合计 6；蒸发（两张 ×2）→ <b>12 点</b>，2 人局能一次打掉稻妻的 12 点耐久。</div>
+  <div class="callout"><b>例 2：两张同元素不如一张异元素凑反应</b><br>手牌 水1 水2 火3 风1。打「水1 + 水2」= (1+1)+(2+1) = 5 点；改成「火3 + 水1」→ 蒸发：(3+1)+(1+1) = 6，×2 = <b>12 点</b>。水2 留着下轮还能再配一次。</div>
+  <div class="callout"><b>例 3：一张高攻单打，省牌</b><br>手牌 火3 雷1 岩2 岩1。想抢最后一击就直接「火3」= 3+1（本命）= <b>4 点</b>；守卫只剩 4 点耐久时这就是最省的打法——留 3 张手牌，下回合还能再挑战。</div>
+</div>
+<p class="note" style="margin-top:1.4mm">记法：<b>先凑对子（两张能反应）→ 再算有效攻击（牌面 + 本命 + 潮汐）→ 最后乘倍率或加固定值</b>。同一回合只挑战 1 次，所以「留牌给下一次挑战」往往比打光更划算（每次挑战至少要打出 1 张）。</p>
+</div></div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>09 / 14</span></div>
+</div>
+<div class="pg pg-backs">
+<div class="phead"><b>卡背 ×4（可选）</b><span>CARD BACKS · OPTIONAL</span></div>
+<div class="lead">可选：用较厚卡纸单面打印后裁下，贴在对应牌堆的背面；或直接把卡背页与卡牌页双面打印（需自行对齐）。不打印卡背也不影响游戏。</div>
+<div class="backgrid"><div class="back b1"><div class="bk-ico"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg></div><h3>角色卡背</h3><p>CHARACTER CARDS</p><div class="bk-sub">56 张 · 7 元素 × 8 张<br>七心归座</div></div><div class="back b2"><div class="bk-ico"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10 H36 L44 20 L24 42 L4 20 Z"/><path d="M4 20 H44 M12 10 L18 20 L24 42 M36 10 L30 20 L24 42"/></svg></div><h3>战术卡背</h3><p>TACTIC CARDS</p><div class="bk-sub">16 张 · 8 种 × 2 张<br>七心归座</div></div><div class="back b3"><div class="bk-ico"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg></div><h3>劫难卡背</h3><p>KALPA CARDS</p><div class="bk-sub">12 张 · 12 轮终焉钟<br>七心归座</div></div><div class="back b4"><div class="bk-ico"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div><h3>神之心卡背</h3><p>GNOSIS TOKENS</p><div class="bk-sub">6 枚 + 冰之心 1 枚<br>七心归座</div></div></div><div class="box" style="margin-top:2.8mm">
+  <h3><i>i</i>双面打印对位（可选，不打印卡背也完全能玩）</h3>
+  <div class="callout"><b>方案 A · 贴背（最稳）</b>：卡背按 44×62 / 44×60 / 57×63mm 裁下，固体胶贴在对应牌堆背面；同一牌堆只用同一种卡背。<br>
+  <b>方案 B · 双面打印</b>：先单面打印卡牌页，再翻面打印本页（长边翻转）；走纸有 1–2mm 误差，先用普通纸试印 1 张确认正反不串位再上卡纸。<br>
+  <b>替代</b>：三副牌堆张数本就不同（56 / 16 / 12），用不同颜色的纸或用笔在背面画记号即可区分；神之心摊在版图上，不需要卡背。</div>
+</div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>10 / 14</span></div>
+</div>
+<div class="pg pg-tac">
+<div class="phead"><b>战术卡（工具卡）</b><span>TACTIC CARDS · F01–F16 · 8 TYPES × 2</span></div>
+<div class="lead">开局每人 1 张，之后每呈献 1 枚神之心抽 1 张。每回合至多使用 1 张，不消耗行动点。</div>
+<div class="cgrid4"><div class="card tac" style="--c:#1E9C82">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40 C14 24 26 12 42 8 C40 24 28 36 12 38"/><path d="M8 40 L30 18"/><path d="M16 34 L18 26 M24 27 L26 19 M32 21 L34 14"/></svg></span><span class="tname">风之翼</span><span class="cno">F01</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40 C14 24 26 12 42 8 C40 24 28 36 12 38"/><path d="M8 40 L30 18"/><path d="M16 34 L18 26 M24 27 L26 19 M32 21 L34 14"/></svg></div>
+<div class="trule"><span>本回合立刻免费移动至多 2 格。</span></div>
+<div class="tfoot"><span class="ttag">移动 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#1E9C82">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40 C14 24 26 12 42 8 C40 24 28 36 12 38"/><path d="M8 40 L30 18"/><path d="M16 34 L18 26 M24 27 L26 19 M32 21 L34 14"/></svg></span><span class="tname">风之翼</span><span class="cno">F02</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40 C14 24 26 12 42 8 C40 24 28 36 12 38"/><path d="M8 40 L30 18"/><path d="M16 34 L18 26 M24 27 L26 19 M32 21 L34 14"/></svg></div>
+<div class="trule"><span>本回合立刻免费移动至多 2 格。</span></div>
+<div class="tfoot"><span class="ttag">移动 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#1E9C82">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 45 C24 45 10 29 10 19 A14 14 0 0 1 38 19 C38 29 24 45 24 45 Z"/><circle cx="24" cy="19" r="5"/></svg></span><span class="tname">传送锚点</span><span class="cno">F03</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 45 C24 45 10 29 10 19 A14 14 0 0 1 38 19 C38 29 24 45 24 45 Z"/><circle cx="24" cy="19" r="5"/></svg></div>
+<div class="trule"><span>立刻将你的棋子移动到任意一国（含至冬宫）；本回合不能再移动。</span></div>
+<div class="tfoot"><span class="ttag">移动 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#1E9C82">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 45 C24 45 10 29 10 19 A14 14 0 0 1 38 19 C38 29 24 45 24 45 Z"/><circle cx="24" cy="19" r="5"/></svg></span><span class="tname">传送锚点</span><span class="cno">F04</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 45 C24 45 10 29 10 19 A14 14 0 0 1 38 19 C38 29 24 45 24 45 Z"/><circle cx="24" cy="19" r="5"/></svg></div>
+<div class="trule"><span>立刻将你的棋子移动到任意一国（含至冬宫）；本回合不能再移动。</span></div>
+<div class="tfoot"><span class="ttag">移动 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#2B78CC">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6 H31 M19 6 V18 L9 36 A4 4 0 0 0 13 42 H35 A4 4 0 0 0 39 36 L29 18 V6"/><path d="M14 30 H34"/><circle cx="21" cy="35" r="1.6" fill="currentColor" stroke="none"/><circle cx="28" cy="33" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="tname">参量质变仪</span><span class="cno">F05</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6 H31 M19 6 V18 L9 36 A4 4 0 0 0 13 42 H35 A4 4 0 0 0 39 36 L29 18 V6"/><path d="M14 30 H34"/><circle cx="21" cy="35" r="1.6" fill="currentColor" stroke="none"/><circle cx="28" cy="33" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+<div class="trule"><span>弃掉至少 1 张角色卡，然后抽「弃牌数 + 1」张角色卡。</span></div>
+<div class="tfoot"><span class="ttag">补牌 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#2B78CC">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6 H31 M19 6 V18 L9 36 A4 4 0 0 0 13 42 H35 A4 4 0 0 0 39 36 L29 18 V6"/><path d="M14 30 H34"/><circle cx="21" cy="35" r="1.6" fill="currentColor" stroke="none"/><circle cx="28" cy="33" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="tname">参量质变仪</span><span class="cno">F06</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6 H31 M19 6 V18 L9 36 A4 4 0 0 0 13 42 H35 A4 4 0 0 0 39 36 L29 18 V6"/><path d="M14 30 H34"/><circle cx="21" cy="35" r="1.6" fill="currentColor" stroke="none"/><circle cx="28" cy="33" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+<div class="trule"><span>弃掉至少 1 张角色卡，然后抽「弃牌数 + 1」张角色卡。</span></div>
+<div class="tfoot"><span class="ttag">补牌 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#2B78CC">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33 C9 27 11 19 18 17 C22 9 32 9 36 15 C42 19 38 29 30 29 C25 36 19 38 15 33 Z"/><path d="M15 33 L8 42"/><circle cx="25" cy="19" r="2.2" fill="currentColor" stroke="none"/></svg></span><span class="tname">甜甜花酿鸡</span><span class="cno">F07</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33 C9 27 11 19 18 17 C22 9 32 9 36 15 C42 19 38 29 30 29 C25 36 19 38 15 33 Z"/><path d="M15 33 L8 42"/><circle cx="25" cy="19" r="2.2" fill="currentColor" stroke="none"/></svg></div>
+<div class="trule"><span>立刻抽 2 张角色卡。</span></div>
+<div class="tfoot"><span class="ttag">补牌 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#2B78CC">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33 C9 27 11 19 18 17 C22 9 32 9 36 15 C42 19 38 29 30 29 C25 36 19 38 15 33 Z"/><path d="M15 33 L8 42"/><circle cx="25" cy="19" r="2.2" fill="currentColor" stroke="none"/></svg></span><span class="tname">甜甜花酿鸡</span><span class="cno">F08</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 33 C9 27 11 19 18 17 C22 9 32 9 36 15 C42 19 38 29 30 29 C25 36 19 38 15 33 Z"/><path d="M15 33 L8 42"/><circle cx="25" cy="19" r="2.2" fill="currentColor" stroke="none"/></svg></div>
+<div class="trule"><span>立刻抽 2 张角色卡。</span></div>
+<div class="tfoot"><span class="ttag">补牌 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#D24A2A">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10 H36 L44 20 L24 42 L4 20 Z"/><path d="M4 20 H44 M12 10 L18 20 L24 42 M36 10 L30 20 L24 42"/></svg></span><span class="tname">元素共鸣石</span><span class="cno">F09</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10 H36 L44 20 L24 42 L4 20 Z"/><path d="M4 20 H44 M12 10 L18 20 L24 42 M36 10 L30 20 L24 42"/></svg></div>
+<div class="trule"><span>本次挑战中，将你打出的 1 张角色卡视为任意元素（影响本命 / 潮汐加成与反应判定）。</span></div>
+<div class="tfoot"><span class="ttag">挑战 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#D24A2A">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10 H36 L44 20 L24 42 L4 20 Z"/><path d="M4 20 H44 M12 10 L18 20 L24 42 M36 10 L30 20 L24 42"/></svg></span><span class="tname">元素共鸣石</span><span class="cno">F10</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10 H36 L44 20 L24 42 L4 20 Z"/><path d="M4 20 H44 M12 10 L18 20 L24 42 M36 10 L30 20 L24 42"/></svg></div>
+<div class="trule"><span>本次挑战中，将你打出的 1 张角色卡视为任意元素（影响本命 / 潮汐加成与反应判定）。</span></div>
+<div class="tfoot"><span class="ttag">挑战 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#D24A2A">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 C38 8 42 16 38 23 L22 39 A8 8 0 1 1 12 29 L28 13 C28 10 29 8 30 8 Z"/><path d="M16 32 A3.6 3.6 0 1 0 21 37"/></svg></span><span class="tname">北地烟熏鸡</span><span class="cno">F11</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 C38 8 42 16 38 23 L22 39 A8 8 0 1 1 12 29 L28 13 C28 10 29 8 30 8 Z"/><path d="M16 32 A3.6 3.6 0 1 0 21 37"/></svg></div>
+<div class="trule"><span>本次挑战伤害 +3。</span></div>
+<div class="tfoot"><span class="ttag">挑战 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#D24A2A">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 C38 8 42 16 38 23 L22 39 A8 8 0 1 1 12 29 L28 13 C28 10 29 8 30 8 Z"/><path d="M16 32 A3.6 3.6 0 1 0 21 37"/></svg></span><span class="tname">北地烟熏鸡</span><span class="cno">F12</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 C38 8 42 16 38 23 L22 39 A8 8 0 1 1 12 29 L28 13 C28 10 29 8 30 8 Z"/><path d="M16 32 A3.6 3.6 0 1 0 21 37"/></svg></div>
+<div class="trule"><span>本次挑战伤害 +3。</span></div>
+<div class="tfoot"><span class="ttag">挑战 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#BC8015">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg></span><span class="tname">女皇敕令</span><span class="cno">F13</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg></div>
+<div class="trule"><span>本回合立刻获得 1 个额外行动点（仍只能挑战 1 次）。</span></div>
+<div class="tfoot"><span class="ttag">行动 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#BC8015">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg></span><span class="tname">女皇敕令</span><span class="cno">F14</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg></div>
+<div class="trule"><span>本回合立刻获得 1 个额外行动点（仍只能挑战 1 次）。</span></div>
+<div class="tfoot"><span class="ttag">行动 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#5C3FA8">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 A18 18 0 1 0 42 34 A14 14 0 0 1 32 6 Z"/><path d="M34 14 L36 18 L40 19 L37 22 L38 26 L34 24 L30 26 L31 22 L28 19 L32 18 Z" fill="currentColor" stroke="none"/></svg></span><span class="tname">深渊低语</span><span class="cno">F15</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 A18 18 0 1 0 42 34 A14 14 0 0 1 32 6 Z"/><path d="M34 14 L36 18 L40 19 L37 22 L38 26 L34 24 L30 26 L31 22 L28 19 L32 18 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="trule"><span>指定一名对手：其下个回合只有 1 个行动点。</span></div>
+<div class="tfoot"><span class="ttag">干扰 · 战术卡</span><span>每回合限 1 张</span></div>
+</div><div class="card tac" style="--c:#5C3FA8">
+<div class="ct"><span class="tbadge"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 A18 18 0 1 0 42 34 A14 14 0 0 1 32 6 Z"/><path d="M34 14 L36 18 L40 19 L37 22 L38 26 L34 24 L30 26 L31 22 L28 19 L32 18 Z" fill="currentColor" stroke="none"/></svg></span><span class="tname">深渊低语</span><span class="cno">F16</span></div>
+<div class="tart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 A18 18 0 1 0 42 34 A14 14 0 0 1 32 6 Z"/><path d="M34 14 L36 18 L40 19 L37 22 L38 26 L34 24 L30 26 L31 22 L28 19 L32 18 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="trule"><span>指定一名对手：其下个回合只有 1 个行动点。</span></div>
+<div class="tfoot"><span class="ttag">干扰 · 战术卡</span><span>每回合限 1 张</span></div>
+</div></div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>11 / 14</span></div>
+</div>
+<div class="pg pg-kalpa">
+<div class="phead"><b>劫难卡（陷阱卡）</b><span>KALPA CARDS · K01–K12 · ONE PER ROUND</span></div>
+<div class="lead">每轮开始翻 1 张：左侧「潮汐」决定本轮全体 +1 的元素，下方「劫难」是本轮全局规则。12 张翻完即终局。</div>
+<div class="kgrid"><div class="card kalpa" style="--ec:#1E9C82">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="kt"><span class="kno">K01</span><span class="kname">风起</span><span class="ktag buff">增益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg><span>风潮汐<i>本轮所有风元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+</div>
+<div class="krule"><span><b>「疾风」</b>本轮每回合第一次移动不消耗行动点。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 01/12</span></div>
+</div><div class="card kalpa" style="--ec:#BC8015">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="kt"><span class="kno">K02</span><span class="kname">岩崩</span><span class="ktag debuff">减益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg><span>岩潮汐<i>本轮所有岩元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+</div>
+<div class="krule"><span><b>「落石」</b>本轮所有挑战伤害 -1（最低 1）。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 02/12</span></div>
+</div><div class="card kalpa" style="--ec:#7645D0">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="kt"><span class="kno">K03</span><span class="kname">雷暴</span><span class="ktag buff">增益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg><span>雷潮汐<i>本轮所有雷元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+</div>
+<div class="krule"><span><b>「雷暴」</b>本轮含雷元素的反应额外 +1 伤害。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 03/12</span></div>
+</div><div class="card kalpa" style="--ec:#2B9EC2">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="kt"><span class="kno">K04</span><span class="kname">冰封</span><span class="ktag debuff">减益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg><span>冰潮汐<i>本轮所有冰元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+</div>
+<div class="krule"><span><b>「冰封」</b>本轮所有玩家每回合只有 1 个行动点。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 04/12</span></div>
+</div><div class="card kalpa" style="--ec:#2B78CC">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<div class="kt"><span class="kno">K05</span><span class="kname">水漫</span><span class="ktag debuff">减益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg><span>水潮汐<i>本轮所有水元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+</div>
+<div class="krule"><span><b>「水漫」</b>本轮结束时，持有神之心且不在至冬宫的玩家各弃 1 张角色卡。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 05/12</span></div>
+</div><div class="card kalpa" style="--ec:#D24A2A">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="kt"><span class="kno">K06</span><span class="kname">烈火</span><span class="ktag buff">增益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg><span>火潮汐<i>本轮所有火元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+</div>
+<div class="krule"><span><b>「烈火」</b>本轮所有挑战伤害 +1。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 06/12</span></div>
+</div><div class="card kalpa" style="--ec:#4A9636">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<div class="kt"><span class="kno">K07</span><span class="kname">草长</span><span class="ktag buff">增益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg><span>草潮汐<i>本轮所有草元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+</div>
+<div class="krule"><span><b>「草长」</b>本轮每位玩家回合结束时抽 1 张角色卡。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 07/12</span></div>
+</div><div class="card kalpa" style="--ec:#2B9EC2">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="kt"><span class="kno">K08</span><span class="kname">寒潮</span><span class="ktag debuff">减益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg><span>冰潮汐<i>本轮所有冰元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+</div>
+<div class="krule"><span><b>「寒潮」</b>本轮反应与劫难卡带来的免费移动全部失效（战术卡「风之翼」不受影响）。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 08/12</span></div>
+</div><div class="card kalpa" style="--ec:#1E9C82">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<div class="kt"><span class="kno">K09</span><span class="kname">狂风</span><span class="ktag buff">增益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg><span>风潮汐<i>本轮所有风元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+</div>
+<div class="krule"><span><b>「狂风」</b>本轮每次挑战后，挑战者可免费移动 1 格（可以不移动）。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 09/12</span></div>
+</div><div class="card kalpa" style="--ec:#BC8015">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<div class="kt"><span class="kno">K10</span><span class="kname">地脉震荡</span><span class="ktag debuff">减益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg><span>岩潮汐<i>本轮所有岩元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+</div>
+<div class="krule"><span><b>「震荡」</b>本轮结束时，每个已受伤但未被击败的守卫恢复 1 点耐久。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 10/12</span></div>
+</div><div class="card kalpa" style="--ec:#7645D0">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<div class="kt"><span class="kno">K11</span><span class="kname">感电风暴</span><span class="ktag buff">增益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg><span>雷潮汐<i>本轮所有雷元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+</div>
+<div class="krule"><span><b>「感电风暴」</b>本轮带「抽牌」效果的反应额外多抽 1 张（即抽 2 张）。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 11/12</span></div>
+</div><div class="card kalpa" style="--ec:#2B9EC2">
+<div class="kwm"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<div class="kt"><span class="kno">K12</span><span class="kname">终焉回响</span><span class="ktag buff">增益</span></div>
+<div class="kmid">
+  <div class="ktide"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg><span>冰潮汐<i>本轮所有冰元素角色卡 +1</i></span></div>
+  <div class="kart"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+</div>
+<div class="krule"><span><b>「回响」</b>本轮每回合行动点 +1（共 3 点），且所有挑战伤害 +1。</span></div>
+<div class="kfoot"><span>劫难卡 · 翻开后整轮生效</span><span>终焉钟 · 12/12</span></div>
+</div></div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>12 / 14</span></div>
+</div>
+<div class="pg pg-gnosis">
+<div class="phead"><b>神之心 ×6 + 冰之心 ×1</b><span>GNOSIS TOKENS · TREASURE CARDS G01–G07</span></div>
+<div class="lead">六枚神之心（3 / 4 / 5 分）是主要得分来源；冰之心（+3 分）是终局奖励。裁下后按国名放到版图上。</div>
+<div class="gnosis-grid"><div class="gnosis"><div class="gdisc" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8">
+<span class="gid">G01</span>
+<div class="gi"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg></div>
+<b>蒙德神之心</b>
+<em>风 · 3 分</em>
+<div class="stars"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg></div>
+</div></div><div class="gnosis"><div class="gdisc" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2">
+<span class="gid">G06</span>
+<div class="gi"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg></div>
+<b>纳塔神之心</b>
+<em>火 · 3 分</em>
+<div class="stars"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg></div>
+</div></div><div class="gnosis"><div class="gdisc" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4">
+<span class="gid">G02</span>
+<div class="gi"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg></div>
+<b>璃月神之心</b>
+<em>岩 · 4 分</em>
+<div class="stars"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg></div>
+</div></div><div class="gnosis"><div class="gdisc" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF">
+<span class="gid">G05</span>
+<div class="gi"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg></div>
+<b>枫丹神之心</b>
+<em>水 · 4 分</em>
+<div class="stars"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg></div>
+</div></div><div class="gnosis"><div class="gdisc" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF">
+<span class="gid">G03</span>
+<div class="gi"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg></div>
+<b>稻妻神之心</b>
+<em>雷 · 5 分</em>
+<div class="stars"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg></div>
+</div></div><div class="gnosis"><div class="gdisc" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF">
+<span class="gid">G04</span>
+<div class="gi"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg></div>
+<b>须弥神之心</b>
+<em>草 · 5 分</em>
+<div class="stars"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5.5 L29.6 17.2 L42.5 18.8 L32.8 27.6 L35.5 40.5 L24 34.1 L12.5 40.5 L15.2 27.6 L5.5 18.8 L18.4 17.2 Z" fill="currentColor" stroke="none"/></svg></div>
+</div></div><div class="gnosis"><div class="gdisc ice">
+<span class="gid">G07</span>
+<div class="gi"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg></div>
+<b>冰之心</b>
+<em>终局奖励</em>
+<div class="bonus">+3 分</div>
+</div></div></div>
+<div class="box" style="margin-top:3mm">
+  <h3><i>i</i>神之心与冰之心怎么用</h3>
+  <table class="tb">
+    <tr><th>步骤</th><th>说明</th></tr>
+    <tr><td><b>1. 初始摆放</b></td><td>把 G01–G06 六枚神之心分别放在版图对应国家的格子上（蒙德 G01、璃月 G02、稻妻 G03、须弥 G04、枫丹 G05、纳塔 G06）。G07 冰之心放在一旁备用。</td></tr>
+    <tr><td><b>2. 击败守卫</b></td><td>某国守卫的累计伤害达到耐久时，造成<b>最后一击</b>的玩家立刻拿走该国神之心，放在玩家板的「携带区」——携带中<b>不计分</b>。</td></tr>
+    <tr><td><b>3. 呈献</b></td><td>棋子在至冬宫时，你的回合内随时（0 AP）把携带的全部神之心移到「已呈献区」：按卡面 3 / 4 / 5 分计分，每呈献 1 枚立刻抽 1 张战术卡，并记住「最后呈献轮次」。</td></tr>
+    <tr><td><b>4. 冰之心</b></td><td>终局时授予<b>呈献神之心枚数最多</b>的玩家 +3 分；并列依次比较：最后呈献轮次更晚者 → 战功更高者 → 并列冠军。</td></tr>
+    <tr><td><b>5. 未呈献</b></td><td>终局时仍在守卫身上或被玩家携带的神之心一律 <b>0 分</b>。</td></tr>
+  </table>
+  <p class="note" style="margin-top:1.2mm">打印建议：200g 白卡纸，沿圆外白边裁下；若不想裁圆，可保留方形白底。G01–G06 共 6 枚分值 3+3+4+4+5+5 = 24 分，加上冰之心 3 分，全局共 27 分可争。</p>
+</div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>13 / 14</span></div>
+</div>
+<div class="pg pg-tok">
+<div class="phead"><b>棋子 · 标记 · 计分单</b><span>PIECES, MARKERS & SCORE SHEETS</span></div>
+<div class="lead">执行官棋子 ×4、本命元素标记 ×7、先手 / 终焉钟 / 战功标记 ×6、终局计分单 ×2。全部沿轮廓裁下。</div>
+<div class="tokwrap"><div class="sheet">
+<h4>终局计分单</h4>
+<table class="tb">
+<tr><th>执行官</th><th class="c">已呈献神之心</th><th class="c">神之心分</th><th class="c">累计战功</th><th class="c">战功分 ÷6</th><th class="c">冰之心</th><th class="c">总分</th></tr>
+<tr><td><b>A</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>B</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>C</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>D</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p class="note"><b>神之心分</b>：已呈献神之心 3/4/5 分相加。<b>战功分</b>：累计实际伤害 ÷ 6，向下取整（例：35 → 5 分）。<br>
+<b>冰之心 +3</b>：呈献枚数最多者；并列 → 最后呈献轮次更晚者 → 战功更高者 → 并列冠军。<br>
+<b>平局判定</b>：总分相同 → 呈献枚数多者 → 战功高者 → 并列冠军。未呈献神之心 = 0 分。</p>
+</div><div class="sheet">
+<h4>终局计分单</h4>
+<table class="tb">
+<tr><th>执行官</th><th class="c">已呈献神之心</th><th class="c">神之心分</th><th class="c">累计战功</th><th class="c">战功分 ÷6</th><th class="c">冰之心</th><th class="c">总分</th></tr>
+<tr><td><b>A</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>B</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>C</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><b>D</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p class="note"><b>神之心分</b>：已呈献神之心 3/4/5 分相加。<b>战功分</b>：累计实际伤害 ÷ 6，向下取整（例：35 → 5 分）。<br>
+<b>冰之心 +3</b>：呈献枚数最多者；并列 → 最后呈献轮次更晚者 → 战功更高者 → 并列冠军。<br>
+<b>平局判定</b>：总分相同 → 呈献枚数多者 → 战功高者 → 并列冠军。未呈献神之心 = 0 分。</p>
+</div></div>
+<div class="tokcol" style="margin-top:3.2mm">
+  <h4>执行官棋子 ×4 <span>裁下后放在版图上代表位置（开局都在至冬宫）</span></h4>
+  <div class="tokrow"><div class="piece" style="--c:#D24A2A;--b1:#FFF3ED;--b2:#FFD8CB"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg><b>执行官 A</b></div><div class="piece" style="--c:#2B78CC;--b1:#EEF6FF;--b2:#D2E6FF"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg><b>执行官 B</b></div><div class="piece" style="--c:#1E9C82;--b1:#EAF9F4;--b2:#C7EFE4"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg><b>执行官 C</b></div><div class="piece" style="--c:#B07A10;--b1:#FFF9EA;--b2:#FFE8B5"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38 L4 14 L16 23 L24 8 L32 23 L44 14 L42 38 Z"/><path d="M8 43 H40"/><circle cx="24" cy="28" r="2.2" fill="currentColor" stroke="none"/></svg><b>执行官 D</b></div></div>
+</div>
+<div class="tokcol" style="margin-top:2.8mm">
+  <h4>本命元素标记 ×7 <span>开局选定本命后放在玩家板上</span></h4>
+  <div class="tokrow"><div class="emark" style="--c:#D24A2A;--b1:#FFF5F0;--b2:#FFDED2"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 C29 13 37 17 35 28 A11 11 0 0 1 13 28 C12 22 16 18 18 13 C20 17 22 19 24 22 C26 18 26 11 24 5 Z"/><path d="M24 31 C21 34 21 38 24 40 C27 38 27 34 24 31 Z" fill="currentColor" stroke="none"/></svg><b>火</b></div><div class="emark" style="--c:#2B78CC;--b1:#F1F8FF;--b2:#D7EAFF"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 C16 17 11 23 11 30 A13 13 0 0 0 37 30 C37 23 32 17 24 6 Z"/><path d="M18 31 C18 35 21 38 25 38"/></svg><b>水</b></div><div class="emark" style="--c:#2B9EC2;--b1:#F0FBFF;--b2:#D3F0FA"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 V44 M6.7 14 L41.3 34 M41.3 14 L6.7 34"/><path d="M19.5 9 L24 13.5 L28.5 9 M19.5 39 L24 34.5 L28.5 39"/><path d="M10.5 19.5 L15.5 19 L14.5 24 M37.5 28.5 L32.5 29 L33.5 24"/><path d="M37.5 19.5 L32.5 19 L33.5 14.5 M10.5 28.5 L15.5 29 L14.5 24"/></svg><b>冰</b></div><div class="emark" style="--c:#7645D0;--b1:#F6F0FF;--b2:#E4D8FF"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4 L10 26 H21 L18 44 L38 20 H26 Z" fill="currentColor" stroke="none"/></svg><b>雷</b></div><div class="emark" style="--c:#1E9C82;--b1:#ECFAF6;--b2:#CCF2E8"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H28 A6 6 0 1 0 22 12"/><path d="M6 26 H36 A7 7 0 1 1 29 33"/><path d="M8 34 H20 A5 5 0 1 1 15 39"/></svg><b>风</b></div><div class="emark" style="--c:#BC8015;--b1:#FFFAEE;--b2:#FFEDC4"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 L41 18 L34 42 H14 L7 18 Z"/><path d="M7 18 H41 M24 4 L14 42 M24 4 L34 42"/></svg><b>岩</b></div><div class="emark" style="--c:#4A9636;--b1:#F2FBED;--b2:#D9F2CF"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 22 22 10 40 8 C40 26 28 38 10 40 Z"/><path d="M10 40 C18 30 26 22 36 14"/></svg><b>草</b></div></div>
+</div>
+<div class="tokcol" style="margin-top:2.8mm">
+  <h4>其他标记 ×6 <span>先手标记 1 · 终焉钟标记 1 · 战功标记 4</span></h4>
+  <div class="tokrow"><div class="smalltok"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6 V43"/><path d="M12 9 H39 L33 17 L39 25 H12"/><path d="M7 43 H18"/></svg><b>先手</b></div>
+<div class="smalltok"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 12 V24 L33 30"/><path d="M24 3 V6 M24 42 V45 M3 24 H6 M42 24 H45"/></svg><b>终焉钟</b></div>
+<div class="smalltok merit"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39 L35 13 M31 9 L39 17"/><path d="M39 39 L13 13 M17 9 L9 17"/><path d="M26 30 L30 26 M22 30 L18 26"/></svg><b>战功 A</b></div>
+<div class="smalltok merit"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39 L35 13 M31 9 L39 17"/><path d="M39 39 L13 13 M17 9 L9 17"/><path d="M26 30 L30 26 M22 30 L18 26"/></svg><b>战功 B</b></div>
+<div class="smalltok merit"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39 L35 13 M31 9 L39 17"/><path d="M39 39 L13 13 M17 9 L9 17"/><path d="M26 30 L30 26 M22 30 L18 26"/></svg><b>战功 C</b></div>
+<div class="smalltok merit"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39 L35 13 M31 9 L39 17"/><path d="M39 39 L13 13 M17 9 L9 17"/><path d="M26 30 L30 26 M22 30 L18 26"/></svg><b>战功 D</b></div></div>
+</div>
+<div class="box" style="margin-top:3mm">
+  <h3><i>i</i>裁切与收纳建议</h3>
+  <p>棋子与标记沿圆形外缘裁下即可。四枚执行官棋子颜色对应玩家板上的 <b>A（红）/ B（蓝）/ C（绿）/ D（金）</b>；若没有卡纸，可用四色纽扣 / 乐高小人 / 硬币代替。战功标记每人 1 枚放在玩家板战功轨上，余数用铅笔写在计分单。</p>
+</div>
+<div class="box" style="margin-top:2.4mm">
+  <h3><i>ii</i>开箱核对 &amp; 每个标记怎么用</h3>
+  <table class="tb">
+    <tr><th style="width:22%">件数</th><th class="c" style="width:9%">数量</th><th>在本局里做什么</th><th style="width:12%">规则章节</th></tr>
+    <tr><td><b>执行官棋子</b></td><td class="c">4</td><td>标记你在七国环线上的位置，开局全部放至冬宫；每次移动 / 传送锚点后挪动</td><td>6.3 / 6.5</td></tr>
+    <tr><td><b>本命元素标记</b></td><td class="c">7</td><td>放在玩家板左上角的圆圈里，全局不再更换；该元素手牌永久 +1 攻击力</td><td>6.2</td></tr>
+    <tr><td><b>先手标记</b></td><td class="c">1</td><td>放在当前先手玩家面前；每轮结束时递给左手边玩家</td><td>6.1 / 6.8</td></tr>
+    <tr><td><b>终焉钟标记</b></td><td class="c">1</td><td>放在版图终焉钟轨的当前格，每轮末 +1；走到第 12 响后本轮结束即终局</td><td>6.8</td></tr>
+    <tr><td><b>战功标记</b></td><td class="c">4</td><td>每人 1 枚放在玩家板战功轨上记录累计实际伤害（超出 30 的余数记在计分单）</td><td>6.4 / 6.9</td></tr>
+    <tr><td><b>终局计分单</b></td><td class="c">2</td><td>终局时一人读、一人填；神之心分 + 战功分 + 冰之心，可留作下一局对照</td><td>6.9</td></tr>
+  </table>
+</div>
+<div class="pfoot"><span>原神：七心归座 · 非官方同人桌游 · 打印即玩</span><span>14 / 14</span></div>
+</div>
+</body>
+</html>
